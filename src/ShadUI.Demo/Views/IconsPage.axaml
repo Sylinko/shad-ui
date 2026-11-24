@@ -1,0 +1,333 @@
+<UserControl
+    x:Class="ShadUI.Demo.Views.IconsPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:ShadUI.Demo.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:shadui="clr-namespace:ShadUI;assembly=ShadUI"
+    xmlns:viewModels="clr-namespace:ShadUI.Demo.ViewModels"
+    x:Name="Root"
+    d:DesignWidth="800"
+    x:DataType="viewModels:IconsViewModel"
+    mc:Ignorable="d">
+    <DockPanel LastChildFill="True">
+        <StackPanel
+            MaxWidth="{StaticResource PageMaxWidth}"
+            Margin="{StaticResource PageMargin}"
+            DockPanel.Dock="Top"
+            Spacing="4">
+            <Grid ColumnDefinitions="* Auto">
+                <TextBlock Classes="h2" Text="Tabler Icons" />
+                <StackPanel
+                    Grid.Column="1"
+                    Orientation="Horizontal"
+                    Spacing="8">
+                    <Button
+                        Width="28"
+                        Height="28"
+                        Background="{DynamicResource GhostHoverColor}"
+                        Classes="Icon NoPadding"
+                        Command="{Binding BackPageCommand}">
+                        <Viewbox Margin="6">
+                            <TextBlock Classes="LucideIcon" Text="&#57420;" />
+                        </Viewbox>
+                    </Button>
+                    <Button
+                        Width="28"
+                        Height="28"
+                        Background="{DynamicResource GhostHoverColor}"
+                        Classes="Icon NoPadding"
+                        Command="{Binding NextPageCommand}">
+                        <Viewbox Margin="6">
+                            <TextBlock Classes="LucideIcon" Text="&#57421;" />
+                        </Viewbox>
+                    </Button>
+                </StackPanel>
+            </Grid>
+            <TextBlock
+                Classes="p"
+                Text="Indexed binary Tabler icon library with Lucide slot compatibility, outline/filled typed controls, and on-demand StreamGeometry decoding."
+                TextWrapping="Wrap" />
+        </StackPanel>
+        <ScrollViewer>
+            <StackPanel
+                MaxWidth="{StaticResource PageMaxWidth}"
+                Margin="{StaticResource PageMargin}"
+                Spacing="32">
+                <controls:ControlBlock Title="Usage &amp; Variants" Xaml="{Binding UsageDemoCode}">
+                    <StackPanel HorizontalAlignment="Center" Spacing="20">
+                        <StackPanel
+                            HorizontalAlignment="Center"
+                            Orientation="Horizontal"
+                            Spacing="24">
+                            <StackPanel HorizontalAlignment="Center" Spacing="6">
+                                <TablerIcon
+                                    HorizontalAlignment="Center"
+                                    Kind="Heart"
+                                    Size="28" />
+                                <TextBlock Classes="Caption" Text="TablerIcon" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Spacing="6">
+                                <TablerIcon
+                                    HorizontalAlignment="Center"
+                                    Foreground="#EF4444"
+                                    IsFilled="True"
+                                    Kind="Heart"
+                                    Size="28" />
+                                <TextBlock Classes="Caption" Text="IsFilled=True" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Spacing="6">
+                                <TablerOutlineIcon
+                                    HorizontalAlignment="Center"
+                                    Kind="BellRinging"
+                                    Size="28" />
+                                <TextBlock Classes="Caption" Text="TablerOutlineIcon" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Spacing="6">
+                                <TablerFilledIcon
+                                    HorizontalAlignment="Center"
+                                    Foreground="#F59E0B"
+                                    Kind="BellRinging"
+                                    Size="28" />
+                                <TextBlock Classes="Caption" Text="TablerFilledIcon" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Spacing="6">
+                                <TablerOutlineIcon
+                                    HorizontalAlignment="Center"
+                                    Kind="Dice5"
+                                    Size="28" />
+                                <TextBlock Classes="Caption" Text="Fill + Stroke" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center" Spacing="6">
+                                <TablerOutlineIcon
+                                    HorizontalAlignment="Center"
+                                    Kind="Percentage60"
+                                    Size="28" />
+                                <TextBlock Classes="Caption" Text="Mixed Fill" />
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel
+                            HorizontalAlignment="Center"
+                            Orientation="Horizontal"
+                            Spacing="12">
+                            <Button
+                                shadui:ButtonAssist.Icon="{TablerIconContent Sparkles, IsFilled=True, Size=16}"
+                                Classes="Primary"
+                                Content="Filled Markup" />
+                            <Button
+                                shadui:ButtonAssist.Icon="{TablerOutlineIconContent Search, Size=16}"
+                                Classes="Outline"
+                                Content="Outline Markup" />
+                            <Button
+                                shadui:ButtonAssist.Icon="{TablerFilledIconContent PlayerPlay, Size=16}"
+                                Classes="Secondary"
+                                Content="Typed Filled" />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:ControlBlock>
+
+                <StackPanel Spacing="12">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Classes="h4" Text="Icon Explorer" />
+                        <shadui:Badge
+                            VerticalAlignment="Center"
+                            Classes="Secondary"
+                            Content="{Binding FilteredIcons.Count, StringFormat='{}{0} icons'}" />
+                    </StackPanel>
+
+                    <shadui:Card Padding="16">
+                        <StackPanel Spacing="16">
+                            <WrapPanel Orientation="Horizontal">
+                                <TextBox
+                                    Width="260"
+                                    Margin="0,0,12,8"
+                                    InnerLeftContent="{TablerOutlineIconContent Search, Size=16}"
+                                    PlaceholderText="Search by name or enum id..."
+                                    Text="{Binding SearchQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                <ComboBox
+                                    Width="180"
+                                    Margin="0,0,12,8"
+                                    SelectedIndex="{Binding SelectedFilterIndex, Mode=TwoWay}">
+                                    <ComboBoxItem Content="All Icons (5,491)" />
+                                    <ComboBoxItem Content="Filled Supported (1,054)" />
+                                </ComboBox>
+                                <StackPanel
+                                    Margin="0,0,16,8"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal"
+                                    Spacing="8">
+                                    <ToggleSwitch IsChecked="{Binding IsFilledPreview, Mode=TwoWay}" />
+                                    <TextBlock VerticalAlignment="Center" Text="IsFilled" />
+                                </StackPanel>
+                                <StackPanel
+                                    Margin="0,0,16,8"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal"
+                                    Spacing="8">
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        Classes="Caption"
+                                        Text="{Binding IconSize, StringFormat='Size: {0:0}px'}" />
+                                    <Slider
+                                        Width="110"
+                                        IsSnapToTickEnabled="True"
+                                        Maximum="40"
+                                        Minimum="16"
+                                        TickFrequency="2"
+                                        Value="{Binding IconSize, Mode=TwoWay}" />
+                                </StackPanel>
+                                <StackPanel
+                                    Margin="0,0,0,8"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal"
+                                    Spacing="8">
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        Classes="Caption"
+                                        Text="{Binding StrokeWidth, StringFormat='Stroke: {0:0.0}'}" />
+                                    <Slider
+                                        Width="110"
+                                        IsSnapToTickEnabled="True"
+                                        Maximum="3.0"
+                                        Minimum="1.0"
+                                        TickFrequency="0.2"
+                                        Value="{Binding StrokeWidth, Mode=TwoWay}" />
+                                </StackPanel>
+                            </WrapPanel>
+
+                            <Border
+                                Padding="12"
+                                Background="{DynamicResource CardBackgroundColor}"
+                                BorderBrush="{DynamicResource BorderColor}"
+                                BorderThickness="1"
+                                CornerRadius="{DynamicResource MdCornerRadius}"
+                                IsVisible="{Binding SelectedIcon, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+                                    <StackPanel
+                                        VerticalAlignment="Center"
+                                        Orientation="Horizontal"
+                                        Spacing="12">
+                                        <Border
+                                            Width="48"
+                                            Height="48"
+                                            Background="{DynamicResource GhostHoverColor}"
+                                            CornerRadius="{DynamicResource MdCornerRadius}">
+                                            <TablerIcon
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                Kind="{Binding SelectedIcon.Kind}"
+                                                Size="28"
+                                                StrokeWidth="{Binding StrokeWidth}" />
+                                        </Border>
+                                        <Border
+                                            Width="48"
+                                            Height="48"
+                                            Background="{DynamicResource GhostHoverColor}"
+                                            CornerRadius="{DynamicResource MdCornerRadius}">
+                                            <TablerIcon
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                IsFilled="True"
+                                                Kind="{Binding SelectedIcon.Kind}"
+                                                Size="28" />
+                                        </Border>
+                                    </StackPanel>
+                                    <StackPanel
+                                        Grid.Column="1"
+                                        VerticalAlignment="Center"
+                                        Spacing="4">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <TextBlock Classes="Large" Text="{Binding SelectedIcon.Name}" />
+                                            <shadui:Badge
+                                                VerticalAlignment="Center"
+                                                Classes="Outline"
+                                                Content="{Binding SelectedIcon.Id, StringFormat='ID: {0}'}" />
+                                            <shadui:Badge
+                                                VerticalAlignment="Center"
+                                                Classes="Secondary"
+                                                Content="Has Filled"
+                                                IsVisible="{Binding SelectedIcon.HasFilled}" />
+                                        </StackPanel>
+                                        <TextBlock
+                                            Classes="Caption"
+                                            FontFamily="{StaticResource JetbrainsFont}"
+                                            Text="{Binding SelectedOutlineSnippet}" />
+                                    </StackPanel>
+                                    <StackPanel
+                                        Grid.Column="2"
+                                        VerticalAlignment="Center"
+                                        Orientation="Horizontal"
+                                        Spacing="8">
+                                        <Button
+                                            shadui:ButtonAssist.Icon="{TablerOutlineIconContent Copy, Size=14}"
+                                            Classes="Outline"
+                                            Command="{Binding CopySnippetCommand}"
+                                            CommandParameter="{Binding SelectedOutlineSnippet}"
+                                            Content="Copy Outline" />
+                                        <Button
+                                            shadui:ButtonAssist.Icon="{TablerOutlineIconContent Copy, Size=14}"
+                                            Classes="Secondary"
+                                            Command="{Binding CopySnippetCommand}"
+                                            CommandParameter="{Binding SelectedFilledSnippet}"
+                                            Content="Copy Filled"
+                                            IsEnabled="{Binding SelectedIcon.HasFilled}" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <ListBox
+                                Height="500"
+                                BorderBrush="{DynamicResource BorderColor}"
+                                BorderThickness="1"
+                                CornerRadius="{DynamicResource MdCornerRadius}"
+                                ItemsSource="{Binding FilteredIcons}"
+                                ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                SelectedItem="{Binding SelectedIcon, Mode=TwoWay}">
+                                <ListBox.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <shadui:VirtualizingWrapPanel ItemHeight="84" ItemWidth="104" />
+                                    </ItemsPanelTemplate>
+                                </ListBox.ItemsPanel>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="viewModels:TablerIconItem">
+                                        <Grid
+                                            Width="92"
+                                            Height="72"
+                                            Margin="2"
+                                            Background="Transparent"
+                                            RowDefinitions="*,Auto"
+                                            ToolTip.Tip="{Binding Name}">
+                                            <Ellipse
+                                                Width="6"
+                                                Height="6"
+                                                Margin="4"
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Top"
+                                                Fill="{DynamicResource PrimaryColor}"
+                                                IsVisible="{Binding HasFilled}" />
+                                            <TablerIcon
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                IsFilled="{Binding #Root.((viewModels:IconsViewModel)DataContext).IsFilledPreview}"
+                                                Kind="{Binding Kind}"
+                                                Size="{Binding #Root.((viewModels:IconsViewModel)DataContext).IconSize}"
+                                                StrokeWidth="{Binding #Root.((viewModels:IconsViewModel)DataContext).StrokeWidth}" />
+                                            <TextBlock
+                                                Grid.Row="1"
+                                                HorizontalAlignment="Center"
+                                                Classes="Caption"
+                                                FontSize="10"
+                                                Text="{Binding Name}"
+                                                TextTrimming="CharacterEllipsis" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </StackPanel>
+                    </shadui:Card>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

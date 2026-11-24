@@ -32,7 +32,7 @@ public sealed partial class InputViewModel : ViewModelBase, INavigable
     [RelayCommand]
     private void BackPage()
     {
-        _pageManager.Navigate<DialogViewModel>();
+        _pageManager.Navigate<IconsViewModel>();
     }
 
     [RelayCommand]

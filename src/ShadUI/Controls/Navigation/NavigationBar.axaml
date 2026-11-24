@@ -98,9 +98,9 @@
                 Cursor="Hand"
                 IsChecked="{TemplateBinding IsExpanded, Mode=TwoWay}"
                 Theme="{DynamicResource NavigationTogglerTheme}">
-                <LucideIcon
+                <TablerIcon
                   Foreground="{DynamicResource ForegroundColor}"
-                  Kind="PanelLeft" Size="18"/>
+                  Kind="LayoutSidebar" Size="18"/>
               </ToggleButton>
             </Border>
 

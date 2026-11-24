@@ -24,7 +24,7 @@
                 <Setter Property="VerticalAlignment" Value="Center"/>
                 <Setter Property="CornerRadius" Value="{DynamicResource FullCornerRadius}"/>
 
-                <Style Selector="^ LucideIcon">
+                <Style Selector="^ TablerIcon">
                   <Setter Property="Size" Value="{DynamicResource FontSizeL}"/>
                   <Setter Property="Foreground" Value="{DynamicResource BadgeForegroundColor}"/>
                 </Style>
@@ -65,7 +65,7 @@
                 <Border
                   Classes="Icon"
                   Background="{DynamicResource InfoColor60}">
-                  <LucideIcon Kind="RefreshCw"/>
+                  <TablerIcon Kind="Refresh"/>
                 </Border>
                 <TextBlock
                   Classes="Text" Margin="14,0,0,0">
@@ -97,7 +97,7 @@
                 <Border
                   Classes="Icon"
                   Background="{DynamicResource SuccessColor60}">
-                  <LucideIcon Kind="Check"/>
+                  <TablerIcon Kind="Check"/>
                 </Border>
                 <StackPanel
                   DockPanel.Dock="Right" Margin="14,0,0,0"

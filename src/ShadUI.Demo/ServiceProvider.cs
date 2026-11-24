@@ -33,6 +33,7 @@ namespace ShadUI.Demo;
 [Transient<ColorViewModel>]
 [Transient<DashboardViewModel>]
 [Transient<DialogViewModel>]
+[Transient<IconsViewModel>]
 [Transient<InputViewModel>]
 [Transient<FormInputViewModel>]
 [Transient<NumericViewModel>]

@@ -26,6 +26,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ShadUI\ShadUI.csproj" />
+    <ProjectReference Include="..\Tabler.Avalonia\Tabler.Avalonia.csproj" />
   </ItemGroup>
 
 </Project>

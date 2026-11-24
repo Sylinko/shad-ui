@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>Tabler.Avalonia</PackageId>
+    <Description>Tabler Icons for Avalonia with on-demand indexed binary artwork decoding and Lucide slot compatibility.</Description>
+    <PackageTags>avalonia;avaloniaui;icons;tabler;tabler-icons;vector-icons</PackageTags>
+    <Authors>Sylinko</Authors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <MinVerDefaultPreReleaseIdentifiers>preview</MinVerDefaultPreReleaseIdentifiers>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="MinVer" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource
+      Include="Assets\TablerIcons.bin"
+      Condition="Exists('Assets\TablerIcons.bin')"
+      LogicalName="TablerIcons.bin" />
+    <None Include="Catalog\**" Pack="false" />
+  </ItemGroup>
+</Project>

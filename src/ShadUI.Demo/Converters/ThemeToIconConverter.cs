@@ -1,17 +1,17 @@
 ﻿
 using System.Globalization;
 using Avalonia.Data.Converters;
-using Lucide.Avalonia;
+using Tabler.Avalonia;
 
 namespace ShadUI.Demo.Converters;
 
 public class ThemeToIconConverter : IValueConverter
 {
-    private static readonly Dictionary<ThemeMode, LucideIcon> ThemeIconDictionary = new()
+    private static readonly Dictionary<ThemeMode, TablerIcon> ThemeIconDictionary = new()
         {
-            [ThemeMode.System] = new LucideIcon { Kind = LucideIconKind.SunMoon, StrokeWidth = 1.5, Size = 18 },
-            [ThemeMode.Light]  = new LucideIcon { Kind = LucideIconKind.Sun,     StrokeWidth = 1.5, Size = 18 },
-            [ThemeMode.Dark]   = new LucideIcon { Kind = LucideIconKind.Moon,    StrokeWidth = 1.5, Size = 18 },
+            [ThemeMode.System] = new TablerIcon { Kind = TablerIconKind.SunMoon, StrokeWidth = 1.5, Size = 18 },
+            [ThemeMode.Light]  = new TablerIcon { Kind = TablerIconKind.Sun,     StrokeWidth = 1.5, Size = 18 },
+            [ThemeMode.Dark]   = new TablerIcon { Kind = TablerIconKind.Moon,    StrokeWidth = 1.5, Size = 18 },
         };
 
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)

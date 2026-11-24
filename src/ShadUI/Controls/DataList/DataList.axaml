@@ -29,7 +29,7 @@
                 <ContentPresenter/>
                 <Button
                   x:Name="PART_AddButton" Classes="Ghost Compact"
-                  shadui:ButtonAssist.Icon="{LucideIconContent Plus}"
+                  shadui:ButtonAssist.Icon="{TablerIconContent Plus}"
                   shadui:ButtonAssist.IconSize="{DynamicResource FontSizeL}"/>
               </StackPanel>
               <ScrollViewer

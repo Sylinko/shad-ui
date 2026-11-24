@@ -5,7 +5,7 @@ using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Presenters;
 using Avalonia.Layout;
 using Avalonia.VisualTree;
-using Lucide.Avalonia;
+using Tabler.Avalonia;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
@@ -21,13 +21,13 @@ public class NavigationBarItem : ContentControl
     /// <summary>
     ///     Icon property.
     /// </summary>
-    public static readonly StyledProperty<LucideIconKind?> IconProperty =
-        AvaloniaProperty.Register<NavigationBarItem, LucideIconKind?>(nameof(Icon));
+    public static readonly StyledProperty<TablerIconKind?> IconProperty =
+        AvaloniaProperty.Register<NavigationBarItem, TablerIconKind?>(nameof(Icon));
 
     /// <summary>
     ///     Gets or sets the icon of the menu item.
     /// </summary>
-    public LucideIconKind? Icon
+    public TablerIconKind? Icon
     {
         get => GetValue(IconProperty);
         set => SetValue(IconProperty, value);

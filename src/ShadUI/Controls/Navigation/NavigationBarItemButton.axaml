@@ -33,7 +33,8 @@
             x:Name="PART_StackPanelContainer"
             Margin="{TemplateBinding Padding}"
             IsHitTestVisible="False" Spacing="4">
-            <LucideIcon
+            <TablerIcon
+              x:Name="PART_Icon"
               Foreground="{TemplateBinding Foreground}"
               IsVisible="{Binding $parent[shadui:NavigationBarItem].Icon, Converter={x:Static ObjectConverters.IsNotNull}, FallbackValue={x:False}}"
               Kind="{Binding $parent[shadui:NavigationBarItem].Icon}"
@@ -97,12 +98,18 @@
     </Style>
     <Style Selector="^:checked">
       <Setter Property="Foreground" Value="{DynamicResource PrimaryColor}"/>
+      <Style Selector="^ /template/ TablerIcon#PART_Icon">
+        <Setter Property="IsFilled" Value="True"/>
+      </Style>
       <Style Selector="^ /template/ Border#BackgroundBorder">
         <Setter Property="Background" Value="{DynamicResource SelectionColor}"/>
       </Style>
     </Style>
     <Style Selector="^[IsChildrenChecked=True]">
       <Setter Property="Foreground" Value="{DynamicResource PrimaryColor}"/>
+      <Style Selector="^ /template/ TablerIcon#PART_Icon">
+        <Setter Property="IsFilled" Value="True"/>
+      </Style>
       <Style Selector="^ /template/ Border#BackgroundBorder">
         <Setter Property="Background" Value="{DynamicResource SelectionColor}"/>
       </Style>

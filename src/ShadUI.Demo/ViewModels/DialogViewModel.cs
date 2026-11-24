@@ -32,7 +32,7 @@ public sealed partial class DialogViewModel : ViewModelBase, INavigable
     [RelayCommand]
     private void NextPage()
     {
-        _pageManager.Navigate<InputViewModel>();
+        _pageManager.Navigate<IconsViewModel>();
     }
 
     private string WrapCode(string code)

@@ -4,7 +4,7 @@
   <Design.PreviewWith>
     <MenuItem
       Header="Menu Item"
-      Icon="{LucideIconContent Check}"
+      Icon="{TablerIconContent Check}"
       InputGesture="Ctrl+Shift+M"/>
   </Design.PreviewWith>
 

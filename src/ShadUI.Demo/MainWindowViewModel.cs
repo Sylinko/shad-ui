@@ -24,6 +24,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase
     private readonly CheckBoxViewModel _checkBoxViewModel;
     private readonly CheckUpdateViewModel _checkUpdateViewModel;
     private readonly DialogViewModel _dialogViewModel;
+    private readonly IconsViewModel _iconsViewModel;
     private readonly TimeViewModel _timeViewModel;
     private readonly InputViewModel _inputViewModel;
     private readonly NumericViewModel _numericViewModel;
@@ -57,6 +58,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase
         CheckBoxViewModel checkBoxViewModel,
         CheckUpdateViewModel checkUpdateViewModel,
         DialogViewModel dialogViewModel,
+        IconsViewModel iconsViewModel,
         InputViewModel inputViewModel,
         NumericViewModel numericViewModel,
         MenuViewModel menuViewModel,
@@ -86,6 +88,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase
         _checkBoxViewModel = checkBoxViewModel;
         _checkUpdateViewModel = checkUpdateViewModel;
         _dialogViewModel = dialogViewModel;
+        _iconsViewModel = iconsViewModel;
         _inputViewModel = inputViewModel;
         _numericViewModel = numericViewModel;
         _menuViewModel = menuViewModel;
@@ -147,6 +150,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase
             "data-table" => _dataTableViewModel,
             "date" => _dateViewModel,
             "dialog" => _dialogViewModel,
+            "icons" => _iconsViewModel,
             "input" => _inputViewModel,
             "menu" => _menuViewModel,
             "numeric" => _numericViewModel,
@@ -235,6 +239,12 @@ public sealed partial class MainWindowViewModel : ViewModelBase
     private void OpenDialogs()
     {
         SwitchPage(_dialogViewModel);
+    }
+
+    [RelayCommand]
+    private void OpenIcons()
+    {
+        SwitchPage(_iconsViewModel);
     }
 
     [RelayCommand]

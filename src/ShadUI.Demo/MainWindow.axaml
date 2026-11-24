@@ -65,19 +65,19 @@
         Route="dashboard"
         ToolTip="Dashboard"/>
       <shadui:NavigationBarItem
-        Content="Theming" Icon="PaintbrushVertical"
+        Content="Theming" Icon="Paint"
         IsChecked="True" Route="theme" ToolTip="Theming"/>
       <shadui:NavigationBarItem
-        Content="Typography" Icon="Type"
+        Content="Typography" Icon="Typography"
         Route="typography" ToolTip="Typography"/>
       <shadui:NavigationBarItem
-        Content="Avatar" Icon="CircleUser"
+        Content="Avatar" Icon="UserCircle"
         Route="avatar" ToolTip="Avatar"/>
       <shadui:NavigationBarItem
         Content="Badge" Icon="Award"
         Route="badge" ToolTip="Badge"/>
       <shadui:NavigationBarItem
-        Content="Button" Icon="MousePointerClick"
+        Content="Button" Icon="Click"
         Route="button" ToolTip="Button"/>
       <shadui:NavigationBarItem
         Content="Card" Icon="CreditCard"
@@ -86,13 +86,13 @@
         Content="CheckBox" Icon="SquareCheck"
         Route="checkbox" ToolTip="CheckBox"/>
       <shadui:NavigationBarItem
-        Content="CheckUpdate" Icon="BadgeCheck"
+        Content="CheckUpdate" Icon="RosetteDiscountCheck"
         Route="checkupdate" ToolTip="CheckUpdate"/>
       <shadui:NavigationBarItem
         Content="Color" Icon="Palette"
         Route="color" ToolTip="Color"/>
       <shadui:NavigationBarItem
-        Content="ComboBox" Icon="ChevronsUpDown"
+        Content="ComboBox" Icon="Selector"
         Route="combobox" ToolTip="ComboBox"/>
       <shadui:NavigationBarItem
         Content="Data Table" Icon="Table"
@@ -101,10 +101,13 @@
         Content="Date Control" Icon="Calendar"
         Route="date" ToolTip="Date"/>
       <shadui:NavigationBarItem
-        Content="Dialog" Icon="PanelTop"
+        Content="Dialog" Icon="LayoutNavbar"
         Route="dialog" ToolTip="Dialog"/>
       <shadui:NavigationBarItem
-        Content="Input" Icon="TextCursorInput"
+        Content="Icons" Icon="Sparkles"
+        Route="icons" ToolTip="Icons"/>
+      <shadui:NavigationBarItem
+        Content="Input" Icon="Forms"
         Route="input" ToolTip="Input"/>
       <shadui:NavigationBarItem
         Content="Menu" Icon="Menu"
@@ -113,10 +116,10 @@
         Content="Numeric Input" Icon="Calculator"
         Route="numeric" ToolTip="Numeric Input"/>
       <shadui:NavigationBarItem
-        Content="NavigationBar" Icon="PanelLeft"
+        Content="NavigationBar" Icon="LayoutSidebar"
         Route="NavigationBar" ToolTip="NavigationBar"/>
       <shadui:NavigationBarItem
-        Content="Slider" Icon="SlidersHorizontal"
+        Content="Slider" Icon="AdjustmentsHorizontal"
         Route="slider" ToolTip="Slider"/>
       <shadui:NavigationBarItem
         Content="Switch" Icon="ToggleLeft"
@@ -125,7 +128,7 @@
         Content="Tab Control" Icon="AppWindow"
         Route="tab-control" ToolTip="Tab Control"/>
       <shadui:NavigationBarItem
-        Content="Time" Icon="Clock4"
+        Content="Time" Icon="ClockHour4"
         Route="time" ToolTip="Time"/>
       <shadui:NavigationBarItem
         Content="Toast" Icon="Bell"
@@ -137,7 +140,7 @@
         Content="Tooltip" Icon="MessageCircle"
         Route="tooltip" ToolTip="Tooltip"/>
       <shadui:NavigationBarItem
-        Content="Miscellaneous" Icon="Shapes"
+        Content="Miscellaneous" Icon="Category"
         Route="miscellaneous" ToolTip="Miscellaneous"/>
       <shadui:NavigationBar.Footer>
         <Menu Classes="Single">
