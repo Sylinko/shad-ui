@@ -13,6 +13,8 @@ namespace ShadUI;
 /// <remarks>
 /// Owns both template elements' opacity masks while enabled and attached to the visual tree.
 /// All state and subscriptions are confined to the UI thread. Nested masks multiply their alpha at the corners.
+/// Masks are only present while an edge is actually faded; otherwise they are cleared so content is not forced
+/// into an intermediate opacity-mask layer.
 /// </remarks>
 public sealed class ScrollEdgeFadeBehavior : Behavior<Panel>
 {
@@ -171,7 +173,12 @@ public sealed class ScrollEdgeFadeBehavior : Behavior<Panel>
         // Inactive is distinct from an opaque destination so disabling cancels an in-flight transition once.
         if (state == previousState) return;
 
-        SetMask(target, masks[state == InactiveState ? 0 : state], previousState >= 0 && state != InactiveState);
+        // A fully opaque mask has no visual effect, but any OpacityMask forces descendants into an intermediate
+        // layer. That costs an extra offscreen pass and stops Avalonia backdrop effects from sampling in the
+        // default retained cache mode, so the mask is cleared whenever no edge needs fading.
+        var mask = state is InactiveState or 0 ? null : masks[state];
+        var shouldAnimate = mask is not null && previousState is >= 0 and not InactiveState and not 0;
+        SetMask(target, mask, shouldAnimate);
         previousState = state;
     }
 

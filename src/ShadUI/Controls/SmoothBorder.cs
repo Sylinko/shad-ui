@@ -44,7 +44,9 @@ public enum ClipToBoundsMode
 /// - ClipToBoundsMode.FastInner uses Avalonia's native rounded-rectangle clipping as a cheaper fallback.
 /// - Uniform BorderThickness remains the fastest drawing path except when exact Inner clipping is active,
 ///   where the border is filled as a ring so its inner edge exactly matches the content clip.
-/// - BoxShadow intentionally uses a normal RoundedRect because blur hides the small geometric difference.
+/// - BoxShadow is cast from a cheap RoundedRect and clipped to the outside of the smooth outline, so no
+///   unshaded gap appears between the circular and continuous corners. A SmoothBorder with ClipToBounds draws
+///   no outer shadow, because the bounds clip would cut it into square corner fragments.
 /// </summary>
 public class SmoothBorder : Control, ICustomHitTest
 {
@@ -93,6 +95,8 @@ public class SmoothBorder : Control, ICustomHitTest
     private StreamGeometry? _centerGeometry;
     private StreamGeometry? _innerGeometry;
     private StreamGeometry? _borderGeometry;
+    private StreamGeometry? _shadowClipGeometry;
+    private double _shadowClipInflate;
 
     private Size _geometrySize;
     private Thickness _geometryThickness;
@@ -267,16 +271,13 @@ public class SmoothBorder : Control, ICustomHitTest
     {
         EnsureGeometry(Bounds.Size);
 
-        // Shadow deliberately uses a normal rounded rectangle. It is cheaper, and after blur the
-        // difference from the continuous outline is effectively invisible.
-        if (BoxShadow.Count > 0)
-        {
-            context.DrawRectangle(
-                null,
-                null,
-                new RoundedRect(new Rect(Bounds.Size), SanitizeCornerRadius(CornerRadius)),
-                BoxShadow);
-        }
+        // Shadow uses a cheap rounded-rectangle box shadow, clipped to the outside of the smooth outline.
+        // Visual.ClipToBounds also clips this control's own drawing to its rectangular bounds, which would leave
+        // only the shadow inside the four corner regions and show up as hard square corners. Like a clipping
+        // Border, a clipping SmoothBorder therefore draws no outer shadow; wrap it in a non-clipping SmoothBorder
+        // to combine both.
+        if (BoxShadow.Count > 0 && !ClipToBounds)
+            DrawBoxShadow(context);
 
         var thickness = GetLayoutThickness();
         var hasBorder = HasVisibleThickness(thickness) && BorderBrush is not null;
@@ -434,6 +435,81 @@ public class SmoothBorder : Control, ICustomHitTest
         }
 
         return true;
+    }
+
+    /// <summary>
+    /// Draws <see cref="BoxShadow"/> without leaving an unshaded sliver at smooth corners.
+    /// </summary>
+    /// <remarks>
+    /// Avalonia removes an outer box shadow inside the rounded rectangle it is drawn for. A circular corner of the
+    /// requested radius bulges past the continuous corner, so using it directly leaves a thin gap between the two
+    /// outlines that shows as a hard, square-looking corner whenever the shadow is offset or the surface is
+    /// translucent. Instead the shadow is cast from a rounded rectangle whose circular corners lie inside the
+    /// smooth outline, and is then clipped to the exact outside of that outline. Inset shadows keep the plain path.
+    /// </remarks>
+    private void DrawBoxShadow(DrawingContext context)
+    {
+        var bounds = new Rect(Bounds.Size);
+        var radius = SanitizeCornerRadius(CornerRadius);
+        var smoothing = Clamp01(CornerSmoothing);
+
+        if (smoothing <= Epsilon || IsZeroCornerRadius(radius) || _outerGeometry is null || HasInsetShadow(BoxShadow))
+        {
+            context.DrawRectangle(null, null, new RoundedRect(bounds, radius), BoxShadow);
+            return;
+        }
+
+        // A circle tangent to both edges at the smooth corner's start point, (1 + smoothing) * radius from the
+        // vertex, cuts deeper into the corner than the continuous curve and therefore stays inside it.
+        var maxRadius = Math.Min(bounds.Width, bounds.Height) * 0.5;
+        var scale = 1 + smoothing;
+        var shadowRadius = new CornerRadius(
+            Math.Min(radius.TopLeft * scale, maxRadius),
+            Math.Min(radius.TopRight * scale, maxRadius),
+            Math.Min(radius.BottomRight * scale, maxRadius),
+            Math.Min(radius.BottomLeft * scale, maxRadius));
+
+        using (context.PushGeometryClip(GetShadowClipGeometry(bounds)))
+            context.DrawRectangle(null, null, new RoundedRect(bounds, shadowRadius), BoxShadow);
+    }
+
+    private Geometry GetShadowClipGeometry(Rect bounds)
+    {
+        var inflate = 0.0;
+        foreach (var shadow in BoxShadow)
+            inflate = Math.Max(inflate, Math.Abs(shadow.OffsetX) + Math.Abs(shadow.OffsetY) + shadow.Blur + Math.Max(0, shadow.Spread));
+
+        if (_shadowClipGeometry is not null && Math.Abs(_shadowClipInflate - inflate) <= Epsilon)
+            return _shadowClipGeometry;
+
+        // Even-odd ring: everything around the control minus the exact smooth outer outline.
+        var geometry = new StreamGeometry();
+        using (var ctx = geometry.Open())
+        {
+            ctx.SetFillRule(FillRule.EvenOdd);
+            var outer = bounds.Inflate(inflate + 1);
+            ctx.BeginFigure(outer.TopLeft, true);
+            ctx.LineTo(outer.TopRight);
+            ctx.LineTo(outer.BottomRight);
+            ctx.LineTo(outer.BottomLeft);
+            ctx.EndFigure(true);
+            AppendSmoothRectFigure(ctx, bounds, SanitizeCornerRadius(CornerRadius), Clamp01(CornerSmoothing));
+        }
+
+        _shadowClipGeometry = geometry;
+        _shadowClipInflate = inflate;
+        return geometry;
+    }
+
+    private static bool HasInsetShadow(BoxShadows shadows)
+    {
+        foreach (var shadow in shadows)
+        {
+            if (shadow.IsInset)
+                return true;
+        }
+
+        return false;
     }
 
     private Geometry? GetBackgroundGeometry()
@@ -613,6 +689,7 @@ public class SmoothBorder : Control, ICustomHitTest
         _geometryThickness = thickness;
         _geometryRadius = radius;
         _geometrySmoothing = smoothing;
+        _shadowClipGeometry = null;
 
         if (size.Width <= Epsilon || size.Height <= Epsilon)
         {
