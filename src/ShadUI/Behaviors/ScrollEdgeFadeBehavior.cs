@@ -135,28 +135,31 @@ public sealed class ScrollEdgeFadeBehavior : Behavior<Panel>
 
     private void UpdateMasks()
     {
-        if (_scrollViewer is not { } viewer || AssociatedObject is not { } panel || _presenter is not { } presenter) return;
+        if (_scrollViewer is not { } scrollViewer || AssociatedObject is not { } panel || _presenter is not { } presenter) return;
 
         UpdateMask(
             panel,
-            viewer.HorizontalScrollBarVisibility,
-            viewer.Offset.X,
-            viewer.Extent.Width,
-            viewer.Viewport.Width,
+            scrollViewer,
+            scrollViewer.HorizontalScrollBarVisibility,
+            scrollViewer.Offset.X,
+            scrollViewer.Extent.Width,
+            scrollViewer.Viewport.Width,
             HorizontalMasks,
             ref _horizontalState);
         UpdateMask(
             presenter,
-            viewer.VerticalScrollBarVisibility,
-            viewer.Offset.Y,
-            viewer.Extent.Height,
-            viewer.Viewport.Height,
+            scrollViewer,
+            scrollViewer.VerticalScrollBarVisibility,
+            scrollViewer.Offset.Y,
+            scrollViewer.Extent.Height,
+            scrollViewer.Viewport.Height,
             VerticalMasks,
             ref _verticalState);
     }
 
     private static void UpdateMask(
         Control target,
+        ScrollViewer scrollViewer,
         ScrollBarVisibility visibility,
         double offset,
         double extent,
@@ -166,7 +169,7 @@ public sealed class ScrollEdgeFadeBehavior : Behavior<Panel>
     {
         // Offset, extent, and viewport can use logical scrolling units; only compare them with each other.
         var maximum = Math.Max(0, extent - viewport);
-        var isDisabled = visibility == ScrollBarVisibility.Disabled;
+        var isDisabled = !ScrollViewerAssist.GetIsScrollEdgeFadeEnabled(scrollViewer) || visibility == ScrollBarVisibility.Disabled;
         var hasRange = maximum > BoundaryTolerance;
         var state = !isDisabled && hasRange ? (offset > BoundaryTolerance ? 1 : 0) | (offset < maximum - BoundaryTolerance ? 2 : 0) : InactiveState;
 
