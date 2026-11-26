@@ -110,7 +110,6 @@
 
             <shadui:SmoothBorder
               x:Name="PART_ItemsBorder"
-              Padding="{TemplateBinding Padding}"
               VerticalAlignment="Top"
               Background="{DynamicResource TransparentColor}"
               CornerRadius="{TemplateBinding CornerRadius}">
@@ -127,9 +126,15 @@
               <ScrollViewer
                 Classes.Stack="{TemplateBinding IsExpanded, Converter={x:Static BoolConverters.Not}}"
                 HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden">
-                <ItemsPresenter
-                  x:Name="PART_ItemsPresenter" Grid.IsSharedSizeScope="True"
-                  ItemsPanel="{TemplateBinding ItemsPanel}"/>
+                <shadui:SelectionIndicatorHost
+                  x:Name="PART_SelectionIndicatorHost"
+                  Margin="{TemplateBinding Padding}"
+                  IndicatorTheme="{DynamicResource NavigationBarSelectionIndicatorTheme}"
+                  OverflowMargin="2">
+                  <ItemsPresenter
+                    x:Name="PART_ItemsPresenter" Grid.IsSharedSizeScope="True"
+                    ItemsPanel="{TemplateBinding ItemsPanel}"/>
+                </shadui:SelectionIndicatorHost>
               </ScrollViewer>
             </shadui:SmoothBorder>
           </DockPanel>

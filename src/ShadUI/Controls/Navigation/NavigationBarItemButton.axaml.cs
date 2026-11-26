@@ -36,9 +36,18 @@ internal class NavigationBarItemButton : RadioButton
     public static readonly StyledProperty<double> IconSizeProperty =
         AvaloniaProperty.Register<NavigationBarItemButton, double>(nameof(IconSize));
 
+    public static readonly StyledProperty<bool> IsSelectionIndicatorSuppressedProperty =
+        AvaloniaProperty.Register<NavigationBarItemButton, bool>(nameof(IsSelectionIndicatorSuppressed));
+
     public double IconSize
     {
         get => GetValue(IconSizeProperty);
         set => SetValue(IconSizeProperty, value);
+    }
+
+    public bool IsSelectionIndicatorSuppressed
+    {
+        get => GetValue(IsSelectionIndicatorSuppressedProperty);
+        set => SetValue(IsSelectionIndicatorSuppressedProperty, value);
     }
 }

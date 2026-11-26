@@ -1,0 +1,65 @@
+<ResourceDictionary
+  xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:shadui="clr-namespace:ShadUI;assembly=ShadUI">
+  <ControlTheme
+    x:Key="{x:Type shadui:SelectionIndicator}"
+    TargetType="shadui:SelectionIndicator">
+    <Setter Property="Background" Value="{DynamicResource SelectionColor}"/>
+    <Setter Property="CornerSmoothing" Value="0.6"/>
+    <Setter Property="ClipToBounds" Value="False"/>
+    <Setter Property="IsHitTestVisible" Value="False"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel
+          x:Name="PART_RootPanel" ClipToBounds="False"
+          RenderTransformOrigin="50%,50%">
+          <Panel.Transitions>
+            <Transitions>
+              <TransformOperationsTransition
+                Property="RenderTransform" Duration="0:0:0.10"/>
+            </Transitions>
+          </Panel.Transitions>
+
+          <shadui:SmoothBorder
+            x:Name="PART_Surface"
+            Background="{TemplateBinding Background}"
+            BorderBrush="{TemplateBinding BorderBrush}"
+            BorderThickness="{TemplateBinding BorderThickness}"
+            BoxShadow="{TemplateBinding BoxShadow}"
+            ClipToBounds="False"
+            CornerRadius="{TemplateBinding CornerRadius}"
+            CornerSmoothing="{TemplateBinding CornerSmoothing}"/>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:pressed /template/ Panel#PART_RootPanel">
+      <Setter Property="RenderTransform" Value="scale(0.97, 0.96)"/>
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme
+    x:Key="TabSelectionIndicatorTheme"
+    BasedOn="{StaticResource {x:Type shadui:SelectionIndicator}}"
+    TargetType="shadui:SelectionIndicator">
+    <Setter Property="Background" Value="{DynamicResource SelectedTabBackgroundColor}"/>
+  </ControlTheme>
+
+  <ControlTheme
+    x:Key="TabListBoxSelectionIndicatorTheme"
+    BasedOn="{StaticResource {x:Type shadui:SelectionIndicator}}"
+    TargetType="shadui:SelectionIndicator">
+    <Setter Property="Background" Value="{DynamicResource SelectionColor}"/>
+    <Setter Property="BoxShadow" Value="{DynamicResource Shadow}"/>
+  </ControlTheme>
+
+  <ControlTheme
+    x:Key="NavigationBarSelectionIndicatorTheme"
+    BasedOn="{StaticResource {x:Type shadui:SelectionIndicator}}"
+    TargetType="shadui:SelectionIndicator">
+    <Setter Property="Background" Value="{DynamicResource SelectionColor}"/>
+    <Style Selector="^:pressed /template/ Panel#PART_RootPanel">
+      <Setter Property="RenderTransform" Value="scale(0.95, 0.95)"/>
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

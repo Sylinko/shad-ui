@@ -106,9 +106,7 @@
     </Style>
     <Style Selector="^:selected">
       <Setter Property="FontWeight" Value="DemiBold"/>
-      <Style Selector="^ /template/ shadui|SmoothBorder#BackgroundBorder">
-        <Setter Property="Background" Value="{DynamicResource SelectedTabBackgroundColor}"/>
-      </Style>
+      <Setter Property="shadui:SelectionIndicator.IsSelected" Value="True"/>
     </Style>
     <Style Selector="^[TabStripPlacement=Right]">
       <Setter Property="HorizontalContentAlignment" Value="Right"/>

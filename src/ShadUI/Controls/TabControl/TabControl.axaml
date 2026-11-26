@@ -55,6 +55,7 @@
 
   <ControlTheme
     x:Key="TabControlTheme" TargetType="TabControl">
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}"/>
     <Setter Property="Background" Value="{DynamicResource SelectionColor}"/>
     <Setter Property="CornerRadius" Value="{DynamicResource 2XlCornerRadius}"/>
@@ -73,7 +74,7 @@
           RowDefinitions="Auto,*" RowSpacing="8">
           <LayoutTransformControl
             x:Name="LayoutTransform" Grid.Row="0"
-            Grid.Column="0"
+            Grid.Column="0" ClipToBounds="False"
             DockPanel.Dock="{TemplateBinding TabStripPlacement}"
             HorizontalAlignment="{TemplateBinding HorizontalAlignment}">
             <shadui:SmoothBorder
@@ -82,9 +83,14 @@
               BorderBrush="{TemplateBinding BorderBrush}"
               BorderThickness="{TemplateBinding BorderThickness}"
               CornerRadius="{TemplateBinding CornerRadius}">
-              <ItemsPresenter
-                x:Name="PART_ItemsPresenter"
-                ItemsPanel="{TemplateBinding ItemsPanel}"/>
+              <shadui:SelectionIndicatorHost
+                x:Name="PART_SelectionIndicatorHost"
+                IndicatorTheme="{DynamicResource TabSelectionIndicatorTheme}"
+                OverflowMargin="2">
+                <ItemsPresenter
+                  x:Name="PART_ItemsPresenter"
+                  ItemsPanel="{TemplateBinding ItemsPanel}"/>
+              </shadui:SelectionIndicatorHost>
             </shadui:SmoothBorder>
           </LayoutTransformControl>
 

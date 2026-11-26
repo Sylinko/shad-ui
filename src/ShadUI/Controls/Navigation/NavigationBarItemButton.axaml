@@ -5,6 +5,7 @@
     x:Key="{x:Type shadui:NavigationBarItemButton}"
     TargetType="shadui:NavigationBarItemButton">
     <Setter Property="IconSize" Value="{DynamicResource FontSizeXl}"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource FullCornerRadius}"/>
     <Setter Property="Template">
       <ControlTemplate>
         <Panel
@@ -19,7 +20,7 @@
           <Border
             x:Name="BackgroundBorder"
             Background="{TemplateBinding Background}"
-            CornerRadius="{DynamicResource FullCornerRadius}"
+            CornerRadius="{TemplateBinding CornerRadius}"
             IsHitTestVisible="False">
             <Border.Transitions>
               <Transitions>
@@ -102,16 +103,20 @@
         <Setter Property="IsFilled" Value="True"/>
       </Style>
       <Style Selector="^ /template/ Border#BackgroundBorder">
-        <Setter Property="Background" Value="{DynamicResource SelectionColor}"/>
+        <Setter Property="Background" Value="{DynamicResource TransparentColor}"/>
       </Style>
+    </Style>
+    <Style Selector="^:checked[IsSelectionIndicatorSuppressed=False]">
+      <Setter Property="shadui:SelectionIndicator.IsSelected" Value="True"/>
     </Style>
     <Style Selector="^[IsChildrenChecked=True]">
       <Setter Property="Foreground" Value="{DynamicResource PrimaryColor}"/>
+      <Setter Property="shadui:SelectionIndicator.IsSelected" Value="True"/>
       <Style Selector="^ /template/ TablerIcon#PART_Icon">
         <Setter Property="IsFilled" Value="True"/>
       </Style>
       <Style Selector="^ /template/ Border#BackgroundBorder">
-        <Setter Property="Background" Value="{DynamicResource SelectionColor}"/>
+        <Setter Property="Background" Value="{DynamicResource TransparentColor}"/>
       </Style>
     </Style>
     <Style Selector="^:pressed /template/ Panel#RootPanel">
