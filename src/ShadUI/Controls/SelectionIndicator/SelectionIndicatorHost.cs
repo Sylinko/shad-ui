@@ -1,7 +1,9 @@
+using System.Diagnostics.CodeAnalysis;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
+using Avalonia.Media;
 using Avalonia.Metadata;
 using Avalonia.Styling;
 using Avalonia.Threading;
@@ -166,8 +168,8 @@ public class SelectionIndicatorHost : Control
     private const double FadeRatePerSecond = 16.0;
     private const double MotionVelocityScale = 950.0;
 
-    private readonly SelectionIndicator _indicator;
-    private readonly IndicatorLayer _indicatorLayer;
+    private SelectionIndicator? _indicator;
+    private IndicatorLayer? _indicatorLayer;
     private readonly List<Control> _selectedAnchors = [];
 
     private TopLevel? _topLevel;
@@ -204,6 +206,11 @@ public class SelectionIndicatorHost : Control
     private bool _isReconcileQueued;
     private bool _isFrameRequested;
     private bool _isLayoutSubscribed;
+    private bool _isArranging;
+
+    private bool ShouldSubscribeLayout =>
+        this.IsAttachedToVisualTree() &&
+        (_selectedAnchors.Count > 0 || _state != IndicatorState.Dormant || _isSelectionDirty);
 
     static SelectionIndicatorHost()
     {
@@ -216,15 +223,52 @@ public class SelectionIndicatorHost : Control
     /// </summary>
     public SelectionIndicatorHost()
     {
+    }
+
+    [MemberNotNull(nameof(_indicator), nameof(_indicatorLayer))]
+    private void EnsureIndicatorLayer()
+    {
+        if (_indicator is not null && _indicatorLayer is not null)
+        {
+            return;
+        }
+
         _indicator = new SelectionIndicator
         {
+            Theme = IndicatorTheme,
             IsVisible = false,
             Opacity = 0,
         };
         _indicatorLayer = new IndicatorLayer(_indicator);
 
-        LogicalChildren.Add(_indicatorLayer);
-        VisualChildren.Add(_indicatorLayer);
+        // Always keep the indicator underlay beneath Child even when Child was attached earlier.
+        LogicalChildren.Insert(0, _indicatorLayer);
+        VisualChildren.Insert(0, _indicatorLayer);
+
+        if (this.IsAttachedToVisualTree() && !_isArranging)
+        {
+            InvalidateArrange();
+        }
+    }
+
+    private void UpdateLayoutSubscription()
+    {
+        var shouldSubscribe = ShouldSubscribeLayout;
+        if (shouldSubscribe == _isLayoutSubscribed)
+        {
+            return;
+        }
+
+        if (shouldSubscribe)
+        {
+            LayoutUpdated += HandleLayoutUpdated;
+            _isLayoutSubscribed = true;
+        }
+        else
+        {
+            LayoutUpdated -= HandleLayoutUpdated;
+            _isLayoutSubscribed = false;
+        }
     }
 
     internal void RegisterSelectedAnchor(Control anchor)
@@ -287,13 +331,14 @@ public class SelectionIndicatorHost : Control
             _topLevel.PropertyChanged += HandleTopLevelPropertyChanged;
         }
 
-        if (!_isLayoutSubscribed)
+        if (_selectedAnchors.Count > 0)
         {
-            LayoutUpdated += HandleLayoutUpdated;
-            _isLayoutSubscribed = true;
+            MarkSelectionDirty();
         }
-
-        MarkSelectionDirty();
+        else
+        {
+            UpdateLayoutSubscription();
+        }
     }
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
@@ -306,14 +351,9 @@ public class SelectionIndicatorHost : Control
             _topLevel = null;
         }
 
-        if (_isLayoutSubscribed)
-        {
-            LayoutUpdated -= HandleLayoutUpdated;
-            _isLayoutSubscribed = false;
-        }
-
         DetachPressedAnchor();
         ResetToDormant();
+        UpdateLayoutSubscription();
     }
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
@@ -336,7 +376,10 @@ public class SelectionIndicatorHost : Control
         }
         else if (change.Property == IndicatorThemeProperty)
         {
-            _indicator.Theme = change.GetNewValue<ControlTheme?>();
+            if (_indicator is not null)
+            {
+                _indicator.Theme = change.GetNewValue<ControlTheme?>();
+            }
         }
         else if (change.Property == IsAnimationEnabledProperty && !IsAnimationEnabled && _state == IndicatorState.Transitioning)
         {
@@ -350,7 +393,7 @@ public class SelectionIndicatorHost : Control
 
     protected override Size MeasureOverride(Size availableSize)
     {
-        _indicatorLayer.Measure(availableSize);
+        _indicatorLayer?.Measure(availableSize);
 
         var child = Child;
         if (child is null)
@@ -365,25 +408,42 @@ public class SelectionIndicatorHost : Control
     protected override Size ArrangeOverride(Size finalSize)
     {
         var bounds = new Rect(finalSize);
-        Child?.Arrange(bounds);
+        _isArranging = true;
+        try
+        {
+            Child?.Arrange(bounds);
 
-        if (_isSelectionDirty)
-        {
-            ReconcileSelection();
-        }
-        else if (_state == IndicatorState.Pinned)
-        {
-            SyncPinnedLayout();
-        }
-        else if (_state == IndicatorState.Transitioning)
-        {
-            RefreshTransitionTarget();
-        }
+            if (_isSelectionDirty)
+            {
+                ReconcileSelection();
+            }
+            else if (_state == IndicatorState.Pinned)
+            {
+                SyncPinnedLayout();
+            }
+            else if (_state == IndicatorState.Transitioning)
+            {
+                RefreshTransitionTarget();
+            }
 
-        // Arrange the isolated indicator layer after Child so pinned layout updates take effect
-        // in the exact same arrange pass without triggering a second layout cycle.
-        _indicatorLayer.Arrange(bounds);
-        _hasCompletedInitialLayout = true;
+            // Arrange the isolated indicator layer after Child so pinned layout updates take effect
+            // in the exact same arrange pass without triggering a second layout cycle.
+            if (_indicatorLayer is not null)
+            {
+                if (!_indicatorLayer.IsMeasureValid)
+                {
+                    _indicatorLayer.Measure(finalSize);
+                }
+
+                _indicatorLayer.Arrange(bounds);
+            }
+
+            _hasCompletedInitialLayout = true;
+        }
+        finally
+        {
+            _isArranging = false;
+        }
 
         return finalSize;
     }
@@ -401,7 +461,7 @@ public class SelectionIndicatorHost : Control
         {
             ResetForHiddenHost();
         }
-        else
+        else if (_selectedAnchors.Count > 0)
         {
             MarkSelectionDirty();
         }
@@ -414,6 +474,8 @@ public class SelectionIndicatorHost : Control
             return;
         }
 
+        // During Transitioning, StepTransition already calls RefreshTransitionTarget() every frame;
+        // skipping here prevents redundant TransformToVisual work when the indicator layer arranges.
         if (_isSelectionDirty)
         {
             ReconcileSelection();
@@ -422,15 +484,12 @@ public class SelectionIndicatorHost : Control
         {
             SyncPinnedLayout();
         }
-        else if (_state == IndicatorState.Transitioning)
-        {
-            RefreshTransitionTarget();
-        }
     }
 
     private void MarkSelectionDirty()
     {
         _isSelectionDirty = true;
+        UpdateLayoutSubscription();
 
         if (_isReconcileQueued || !this.IsAttachedToVisualTree())
         {
@@ -480,7 +539,7 @@ public class SelectionIndicatorHost : Control
         }
 
         var previousAnchor = _activeAnchor;
-        var hasPreviousRect = _hasValidRect && _indicator.IsVisible && _visibilityAlpha > AlphaEpsilon;
+        var hasPreviousRect = _hasValidRect && _indicator is { IsVisible: true } && _visibilityAlpha > AlphaEpsilon;
         _activeAnchor = candidate;
         AttachPressedAnchor(candidate);
 
@@ -546,6 +605,8 @@ public class SelectionIndicatorHost : Control
 
     private void EnterPinnedState(Rect rect, CornerRadius cornerRadius)
     {
+        EnsureIndicatorLayer();
+
         _state = IndicatorState.Pinned;
         _lastFrameTime = null;
         _fromRect = rect;
@@ -568,10 +629,13 @@ public class SelectionIndicatorHost : Control
         _indicator.IsVisible = true;
         _indicator.CornerRadius = cornerRadius;
         _indicatorLayer.SetIndicatorRect(rect);
+        UpdateLayoutSubscription();
     }
 
     private void ApplyPinnedGeometry(Rect rect, CornerRadius cornerRadius)
     {
+        EnsureIndicatorLayer();
+
         var rectChanged = !RectsApproximatelyEqual(_visualRect, rect, LayoutSyncEpsilon);
         var radiusChanged = _targetCornerRadius != cornerRadius;
 
@@ -633,6 +697,8 @@ public class SelectionIndicatorHost : Control
 
     private void BeginTransition(Rect targetRect, CornerRadius targetRadius)
     {
+        EnsureIndicatorLayer();
+
         var startRect = _hasValidRect ? _visualRect : targetRect;
         var startRadius = ClampCornerRadius(_indicator.CornerRadius, startRect);
 
@@ -663,16 +729,24 @@ public class SelectionIndicatorHost : Control
         _lastFrameTime = null;
         _indicator.IsVisible = true;
         _indicator.SetMovingState(true);
+        UpdateLayoutSubscription();
         RequestNextFrame();
     }
 
     private void BeginFadeOut()
     {
+        if (_indicator is null)
+        {
+            HideImmediately();
+            return;
+        }
+
         _state = IndicatorState.FadingOut;
         _targetAlpha = 0.0;
         _lastFrameTime = null;
         _indicator.MotionIntensity = 0.0;
         _indicator.SetMovingState(false);
+        UpdateLayoutSubscription();
         RequestNextFrame();
     }
 
@@ -783,6 +857,12 @@ public class SelectionIndicatorHost : Control
 
     private void StepFadeOut(double dt)
     {
+        if (_indicator is null)
+        {
+            HideImmediately();
+            return;
+        }
+
         var decay = Math.Exp(-FadeRatePerSecond * dt);
         _visibilityAlpha = _targetAlpha + (_visibilityAlpha - _targetAlpha) * decay;
 
@@ -798,6 +878,12 @@ public class SelectionIndicatorHost : Control
 
     private void StepTransition(double dt)
     {
+        if (_indicator is null || _indicatorLayer is null)
+        {
+            HideImmediately();
+            return;
+        }
+
         // Keep the target rect fresh in case layout shifted slightly during flight (for example,
         // TabItem switching FontWeight to DemiBold or the window resizing mid-animation).
         RefreshTransitionTarget();
@@ -1029,11 +1115,17 @@ public class SelectionIndicatorHost : Control
         _hasValidRect = false;
         _visibilityAlpha = 0.0;
         _targetAlpha = 0.0;
-        _indicator.MotionIntensity = 0.0;
-        _indicator.SetMovingState(false);
-        _indicator.SetPressedState(false);
-        _indicator.Opacity = 0.0;
-        _indicator.IsVisible = false;
+
+        if (_indicator is not null)
+        {
+            _indicator.MotionIntensity = 0.0;
+            _indicator.SetMovingState(false);
+            _indicator.SetPressedState(false);
+            _indicator.Opacity = 0.0;
+            _indicator.IsVisible = false;
+        }
+
+        UpdateLayoutSubscription();
     }
 
     private void ResetForHiddenHost()
@@ -1078,25 +1170,25 @@ public class SelectionIndicatorHost : Control
         _pressedAnchor.RemoveHandler(PointerReleasedEvent, HandleAnchorPointerReleased);
         _pressedAnchor.RemoveHandler(PointerCaptureLostEvent, HandleAnchorPointerCaptureLost);
         _pressedAnchor = null;
-        _indicator.SetPressedState(false);
+        _indicator?.SetPressedState(false);
     }
 
     private void HandleAnchorPointerPressed(object? sender, PointerPressedEventArgs e)
     {
         if (_state == IndicatorState.Pinned && e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
         {
-            _indicator.SetPressedState(true);
+            _indicator?.SetPressedState(true);
         }
     }
 
     private void HandleAnchorPointerReleased(object? sender, PointerReleasedEventArgs e)
     {
-        _indicator.SetPressedState(false);
+        _indicator?.SetPressedState(false);
     }
 
     private void HandleAnchorPointerCaptureLost(object? sender, PointerCaptureLostEventArgs e)
     {
-        _indicator.SetPressedState(false);
+        _indicator?.SetPressedState(false);
     }
 
     private bool TryGetAnchorGeometry(Control anchor, out Rect rect, out CornerRadius cornerRadius)
@@ -1209,6 +1301,12 @@ public class SelectionIndicatorHost : Control
             Math.Abs(a.Height - b.Height) <= epsilon;
     }
 
+    private static bool SizesApproximatelyEqual(Size a, Size b, double epsilon)
+    {
+        return Math.Abs(a.Width - b.Width) <= epsilon &&
+            Math.Abs(a.Height - b.Height) <= epsilon;
+    }
+
     private enum IndicatorState
     {
         Dormant,
@@ -1218,17 +1316,19 @@ public class SelectionIndicatorHost : Control
     }
 
     /// <summary>
-    /// Isolated single-child underlay layer so per-frame indicator arrangement never invalidates
-    /// the host's <see cref="Child"/> (<c>ItemsPresenter</c>).
+    /// Isolated single-child underlay layer so translation updates move via <see cref="TranslateTransform"/>
+    /// without layout invalidation and size changes never invalidate the host's <see cref="Child"/>.
     /// </summary>
     private sealed class IndicatorLayer : Control
     {
         private readonly SelectionIndicator _indicator;
-        private Rect _indicatorRect;
+        private readonly TranslateTransform _transform = new();
+        private Size _indicatorSize;
 
         public IndicatorLayer(SelectionIndicator indicator)
         {
             _indicator = indicator;
+            _indicator.RenderTransform = _transform;
             IsHitTestVisible = false;
             ClipToBounds = false;
 
@@ -1238,12 +1338,23 @@ public class SelectionIndicatorHost : Control
 
         public void SetIndicatorRect(Rect rect)
         {
-            if (RectsApproximatelyEqual(_indicatorRect, rect, 0.01) && _indicator.Bounds == rect)
+            if (Math.Abs(_transform.X - rect.X) > 0.01)
+            {
+                _transform.X = rect.X;
+            }
+
+            if (Math.Abs(_transform.Y - rect.Y) > 0.01)
+            {
+                _transform.Y = rect.Y;
+            }
+
+            if (SizesApproximatelyEqual(_indicatorSize, rect.Size, 0.01) &&
+                SizesApproximatelyEqual(_indicator.Bounds.Size, rect.Size, 0.01))
             {
                 return;
             }
 
-            _indicatorRect = rect;
+            _indicatorSize = rect.Size;
             InvalidateArrange();
         }
 
@@ -1251,13 +1362,13 @@ public class SelectionIndicatorHost : Control
 
         protected override Size ArrangeOverride(Size finalSize)
         {
-            if (_indicatorRect is not { Width: > 0, Height: > 0 })
+            if (_indicatorSize is not { Width: > 0, Height: > 0 })
             {
                 return finalSize;
             }
 
-            _indicator.Measure(_indicatorRect.Size);
-            _indicator.Arrange(_indicatorRect);
+            _indicator.Measure(_indicatorSize);
+            _indicator.Arrange(new Rect(_indicatorSize));
             return finalSize;
         }
     }

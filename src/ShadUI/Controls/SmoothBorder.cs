@@ -260,7 +260,7 @@ public class SmoothBorder : Control, ICustomHitTest
             change.Property == ClipToBoundsModeProperty ||
             change.Property == BorderThicknessProperty)
         {
-            if (Bounds is { Width: > Epsilon, Height: > Epsilon })
+            if (ClipToBounds && Bounds is { Width: > Epsilon, Height: > Epsilon })
                 EnsureGeometry(Bounds.Size);
 
             UpdateContentClip();

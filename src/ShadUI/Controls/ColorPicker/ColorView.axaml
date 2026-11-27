@@ -3,9 +3,6 @@
   xmlns:controls="using:Avalonia.Controls" xmlns:primitives="using:Avalonia.Controls.Primitives"
   xmlns:shadui="clr-namespace:ShadUI" x:ClassModifier="internal">
 
-  <ResourceDictionary.MergedDictionaries>
-    <ResourceInclude Source="Common.axaml"/>
-  </ResourceDictionary.MergedDictionaries>
 
   <ControlTheme
     x:Key="{x:Type ColorView}"

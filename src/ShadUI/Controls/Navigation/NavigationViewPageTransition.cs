@@ -7,6 +7,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using ShadUI.Extensions;
 
 // ReSharper disable once CheckNamespace
 namespace ShadUI;
@@ -200,6 +201,9 @@ public class NavigationViewPageTransition : IPageTransition
                 to.IsVisible = true;
             });
 
+        var isFromHidden = false;
+        var hasAppliedToHidden = false;
+
         void ApplyFrame(double progress)
         {
             var clampedProgress = Math.Clamp(progress, 0d, 1d);
@@ -210,14 +214,38 @@ public class NavigationViewPageTransition : IPageTransition
             session.CurrentDividerX = currentDividerX;
 
             var paneClipWidth = Math.Max(0d, currentDividerX);
+            toNav.UpdateTransitionSurface(currentDividerX);
 
-            var exitLinear = Math.Clamp(clampedProgress / exitEnd, 0d, 1d);
-            var exitEased = FadeEasing.Ease(exitLinear);
-            var fromOpacity = 1d - exitEased;
-            var fromPaneOffset = -PaneSlideOffset * exitEased;
-            var fromContentOffset = ContentExitOffset * exitEased;
+            if (!isFromHidden)
+            {
+                var exitLinear = Math.Clamp(clampedProgress / exitEnd, 0d, 1d);
+                var exitEased = FadeEasing.Ease(exitLinear);
+                var fromOpacity = 1d - exitEased;
+                var fromPaneOffset = -PaneSlideOffset * exitEased;
+                var fromContentOffset = ContentExitOffset * exitEased;
+
+                fromNav.UpdatePaneTransition(paneClipWidth, fromOpacity, fromPaneOffset);
+                fromNav.UpdateContentTransition(currentDividerX, fromOpacity, fromContentOffset);
+
+                if (fromOpacity <= 0d)
+                {
+                    isFromHidden = true;
+                }
+            }
 
             var enterLinear = Math.Clamp((clampedProgress - enterStart) / enterSpan, 0d, 1d);
+            if (enterLinear <= 0d)
+            {
+                if (!hasAppliedToHidden)
+                {
+                    toNav.UpdatePaneTransition(paneClipWidth, 0d, PaneSlideOffset);
+                    toNav.UpdateContentTransition(currentDividerX, 0d, ContentEnterOffset);
+                    hasAppliedToHidden = true;
+                }
+
+                return;
+            }
+
             var enterFadeEased = FadeEasing.Ease(enterLinear);
             var enterSlideEased = ContentEnterEasing.Ease(enterLinear);
             var toPaneOffset = PaneSlideOffset * (1d - enterFadeEased);
@@ -229,10 +257,7 @@ public class NavigationViewPageTransition : IPageTransition
                     : 0d;
             var toContentOffset = ContentEnterOffset * (1d - enterSlideEased) + overshootX;
 
-            toNav.UpdateTransitionSurface(currentDividerX);
-            fromNav.UpdatePaneTransition(paneClipWidth, fromOpacity, fromPaneOffset);
             toNav.UpdatePaneTransition(paneClipWidth, enterFadeEased, toPaneOffset);
-            fromNav.UpdateContentTransition(currentDividerX, fromOpacity, fromContentOffset);
             toNav.UpdateContentTransition(currentDividerX, enterFadeEased, toContentOffset);
         }
 
@@ -285,14 +310,15 @@ public class NavigationViewPageTransition : IPageTransition
         var tcs = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         TimeSpan? startTime = null;
 
-        // Tear down synchronously on cancellation so rapid consecutive switches never race with
-        // an asynchronously scheduled finally block from the previous transition.
+        // Tear down synchronously when already on the UI thread so rapid consecutive switches never
+        // race with an asynchronously scheduled finally block; marshal back to UIThread otherwise.
         await using var cancellationRegistration = cancellationToken.Register(
-            () =>
-            {
-                CompleteSession(session, isInterrupted: true);
-                tcs.TrySetResult();
-            });
+            () => Dispatcher.UIThread.PostOnDemand(
+                () =>
+                {
+                    CompleteSession(session, isInterrupted: true);
+                    tcs.TrySetResult();
+                }));
 
         void OnFrame(TimeSpan timestamp)
         {

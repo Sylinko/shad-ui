@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Controls.Chrome;
 using Avalonia.Controls.Metadata;
 using Avalonia.Interactivity;
 using CommunityToolkit.Mvvm.Messaging;
@@ -66,12 +67,33 @@ public class ShadWindow : Window, IRecipient<ThemeChangedMessage>
         set => SetValue(ResizeBorderThicknessProperty, value);
     }
 
+    static ShadWindow()
+    {
+        // Custom chrome owns the title only while it occupies the decoration area.
+        // Coercion preserves the caller's button flags and restores the title when the chrome changes.
+        WindowDrawnDecorations.TitleBarDecorationsProperty.OverrideMetadata<ShadWindow>(
+            new StyledPropertyMetadata<TitleBarDecorations>(coerce: static (window, decorations) =>
+                window is ShadWindow { ExtendClientAreaToDecorationsHint: true, TitleBarContent: not null }
+                    ? decorations & ~TitleBarDecorations.Title
+                    : decorations));
+    }
+
     /// <summary>
     ///     Initializes a new instance of the <see cref="ShadWindow" /> class.
     /// </summary>
     protected ShadWindow()
     {
         Hosts = [];
+    }
+
+    /// <inheritdoc />
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        if (change.Property == TitleBarContentProperty || change.Property == ExtendClientAreaToDecorationsHintProperty)
+        {
+            CoerceValue(WindowDrawnDecorations.TitleBarDecorationsProperty);
+        }
     }
 
     /// <summary>

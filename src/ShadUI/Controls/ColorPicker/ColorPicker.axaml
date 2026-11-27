@@ -2,9 +2,6 @@
   xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
   xmlns:primitives="using:Avalonia.Controls.Primitives" xmlns:shadui="clr-namespace:ShadUI"
   x:ClassModifier="internal">
-  <ResourceDictionary.MergedDictionaries>
-    <ResourceInclude Source="Common.axaml"/>
-  </ResourceDictionary.MergedDictionaries>
 
   <ControlTheme
     x:Key="{x:Type ColorPicker}"

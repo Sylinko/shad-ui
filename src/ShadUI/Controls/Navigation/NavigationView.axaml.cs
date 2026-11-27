@@ -264,6 +264,11 @@ public class NavigationView : TemplatedControl
     private TranslateTransform? _contentTransitionTransform;
     private CacheMode? _originalPaneCacheMode;
     private CacheMode? _originalContentCacheMode;
+    private Rect _lastPaneClipRect;
+    private bool _hasPaneClip;
+    private Rect _lastContentClipRect;
+    private double _lastContentClipRadius;
+    private bool _hasContentClip;
     private double _transitionTopLeftRadius;
     private double _transitionBorderLeft;
     private double _transitionBorderTop;
@@ -368,6 +373,11 @@ public class NavigationView : TemplatedControl
         var version = ++_layoutStateVersion;
         var wasCompact = _activeCompactRoot is not null;
         var previousCompactRoot = _activeCompactRoot;
+
+        if (_isTransitionActive && IsCompact)
+        {
+            EndPageTransition();
+        }
 
         CancelCompactTransition();
         ResetRootVisualState(_paneRoot);
@@ -631,6 +641,8 @@ public class NavigationView : TemplatedControl
             _transitionBorderTop = 0d;
         }
 
+        _hasPaneClip = false;
+        _hasContentClip = false;
         _isTransitionActive = true;
         PseudoClasses.Set(":transitioning", true);
         _transitionSurfaceLayer.IsVisible = showSurface;
@@ -688,13 +700,27 @@ public class NavigationView : TemplatedControl
         if (_paneBody is not null)
         {
             // Clip is on `_paneRoot`, transform + opacity are on `_paneBody`.
-            _paneRoot.Clip = new RectangleGeometry(new Rect(0d, 0d, localWidth, paneHeight));
+            var paneClipRect = new Rect(0d, 0d, localWidth, paneHeight);
+            if (!_hasPaneClip || !RectsClose(_lastPaneClipRect, paneClipRect, 0.05d))
+            {
+                _paneRoot.Clip = new RectangleGeometry(paneClipRect);
+                _lastPaneClipRect = paneClipRect;
+                _hasPaneClip = true;
+            }
+
             _paneTransitionTransform.X = translateX;
             _paneBody.Opacity = Math.Clamp(opacity, 0d, 1d);
         }
         else
         {
-            _paneRoot.Clip = new RectangleGeometry(new Rect(-translateX, 0d, localWidth, paneHeight));
+            var paneClipRect = new Rect(-translateX, 0d, localWidth, paneHeight);
+            if (!_hasPaneClip || !RectsClose(_lastPaneClipRect, paneClipRect, 0.05d))
+            {
+                _paneRoot.Clip = new RectangleGeometry(paneClipRect);
+                _lastPaneClipRect = paneClipRect;
+                _hasPaneClip = true;
+            }
+
             _paneTransitionTransform.X = translateX;
             _paneRoot.Opacity = Math.Clamp(opacity, 0d, 1d);
         }
@@ -722,9 +748,22 @@ public class NavigationView : TemplatedControl
         var insetTop = _transitionBorderTop;
         var insetWidth = Math.Max(0d, clipWidth - _transitionBorderLeft);
         var insetHeight = Math.Max(0d, splitHeight - _transitionBorderTop);
-        _contentRoot.Clip = r > 0.1d
-            ? new RectangleGeometry(new Rect(insetLeft, insetTop, insetWidth + r, insetHeight + r), r, r)
-            : new RectangleGeometry(new Rect(insetLeft, insetTop, insetWidth, insetHeight));
+        var effectiveRadius = r > 0.1d ? r : 0d;
+        var contentClipRect = effectiveRadius > 0d
+            ? new Rect(insetLeft, insetTop, insetWidth + effectiveRadius, insetHeight + effectiveRadius)
+            : new Rect(insetLeft, insetTop, insetWidth, insetHeight);
+
+        if (!_hasContentClip ||
+            Math.Abs(_lastContentClipRadius - effectiveRadius) > 0.05d ||
+            !RectsClose(_lastContentClipRect, contentClipRect, 0.05d))
+        {
+            _contentRoot.Clip = effectiveRadius > 0d
+                ? new RectangleGeometry(contentClipRect, effectiveRadius, effectiveRadius)
+                : new RectangleGeometry(contentClipRect);
+            _lastContentClipRect = contentClipRect;
+            _lastContentClipRadius = effectiveRadius;
+            _hasContentClip = true;
+        }
 
         var contentBody = _contentBody ?? _contentRoot;
         _contentTransitionTransform.X = translateX;
@@ -739,6 +778,8 @@ public class NavigationView : TemplatedControl
         }
 
         _isTransitionActive = false;
+        _hasPaneClip = false;
+        _hasContentClip = false;
         PseudoClasses.Set(":transitioning", false);
         _transitionSurfaceLayer?.Reset();
 
@@ -793,6 +834,14 @@ public class NavigationView : TemplatedControl
             SnapsToDevicePixels = false,
             EnableClearType = false,
         };
+
+    private static bool RectsClose(Rect a, Rect b, double epsilon)
+    {
+        return Math.Abs(a.X - b.X) <= epsilon &&
+            Math.Abs(a.Y - b.Y) <= epsilon &&
+            Math.Abs(a.Width - b.Width) <= epsilon &&
+            Math.Abs(a.Height - b.Height) <= epsilon;
+    }
 
     /// <summary>
     /// Isolated single-child surface layer arranged once per transition at a fixed width and moved
@@ -855,7 +904,7 @@ public class NavigationView : TemplatedControl
                 _surface.IsVisible = isVisible;
             }
 
-            if (isVisible)
+            if (isVisible && Math.Abs(_transform.X - dividerX) > 0.05d)
             {
                 _transform.X = dividerX;
             }

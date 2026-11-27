@@ -28,7 +28,7 @@
   </Design.PreviewWith>
 
   <ControlTheme
-    x:Key="InnerTextBoxTheme" TargetType="TextBox">
+    x:Key="CalendarDatePickerInnerTextBoxTheme" TargetType="TextBox">
     <Setter Property="FontSize" Value="{DynamicResource FontSizeM}"/>
     <Setter Property="BorderThickness" Value="1"/>
     <Setter Property="Padding" Value="12,4"/>
@@ -192,7 +192,7 @@
                 IsHitTestVisible="{TemplateBinding shadui:ControlAssist.ReadOnly, Converter={x:Static BoolConverters.Not}}"
                 IsReadOnly="{TemplateBinding shadui:ControlAssist.ReadOnly}"
                 PlaceholderText="{TemplateBinding PlaceholderText}"
-                Theme="{StaticResource InnerTextBoxTheme}"
+                Theme="{StaticResource CalendarDatePickerInnerTextBoxTheme}"
                 UseFloatingPlaceholder="False"/>
               <Border
                 Width="40" HorizontalAlignment="Right"

@@ -1,0 +1,91 @@
+﻿<ResourceDictionary
+  xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:shadui="clr-namespace:ShadUI" x:ClassModifier="internal">
+
+  <ControlTheme
+    x:Key="WindowTheme" TargetType="shadui:ShadWindow">
+    <Setter Property="Margin" Value="0"/>
+    <Setter Property="Background">
+      <MultiBinding Converter="{x:Static shadui:PlatformConverters.WindowBackgroundConverter}">
+        <DynamicResource ResourceKey="WindowBackgroundColor"/>
+      </MultiBinding>
+    </Setter>
+    <Setter Property="TransparencyLevelHint" Value="Transparent"/>
+    <Setter Property="WindowDecorations" Value="{OnPlatform Full, Linux=None, x:TypeArguments=WindowDecorations}"/>
+    <Setter Property="ExtendClientAreaToDecorationsHint" Value="True"/>
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource ForegroundColor}"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border
+          Margin="{TemplateBinding Padding}"
+          Background="{TemplateBinding Background}"
+          ClipToBounds="True"
+          CornerRadius="{TemplateBinding CornerRadius}">
+          <VisualLayerManager x:Name="PART_VisualLayerManager">
+            <Panel x:Name="PART_Root">
+              <Panel x:Name="PART_DialogBackgroundRoot">
+                <Panel.Transitions>
+                  <Transitions>
+                    <EffectTransition
+                      Easing="CubicEaseOut" Property="Effect"
+                      Duration="0:0:0.15"/>
+                  </Transitions>
+                </Panel.Transitions>
+
+                <ContentPresenter
+                  Margin="{TemplateBinding WindowDecorationMargin}"
+                  HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                  VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                  Content="{TemplateBinding Content}"
+                  ContentTemplate="{TemplateBinding ContentTemplate}"/>
+
+                <Panel
+                  x:Name="PART_TitleBar"
+                  MinHeight="{Binding WindowDecorationMargin.Top, RelativeSource={RelativeSource TemplatedParent}}"
+                  VerticalAlignment="Top" Background="Transparent"
+                  IsVisible="{TemplateBinding ExtendClientAreaToDecorationsHint}"
+                  WindowDecorationProperties.ElementRole="TitleBar">
+                  <ContentPresenter
+                    Content="{TemplateBinding TitleBarContent}"
+                    WindowDecorationProperties.ElementRole="User"/>
+                </Panel>
+              </Panel>
+
+              <ItemsControl
+                x:Name="PART_HostsRoot"
+                ItemsSource="{TemplateBinding Hosts}">
+                <ItemsControl.Styles>
+                  <Style Selector="shadui|DialogHost">
+                    <Setter Property="BackgroundRoot" Value="{Binding #PART_DialogBackgroundRoot}"/>
+                    <Setter Property="TitleBarHeight" Value="{Binding #PART_TitleBar.Bounds.Height}"/>
+                  </Style>
+                </ItemsControl.Styles>
+
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <Panel/>
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+              </ItemsControl>
+
+              <Border
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"/>
+            </Panel>
+          </VisualLayerManager>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^ /template/ Panel#PART_DialogBackgroundRoot.DialogBackgroundCovered">
+      <Setter Property="Effect" Value="blur(7)"/>
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme
+    x:Key="{x:Type shadui:ShadWindow}"
+    BasedOn="{StaticResource WindowTheme}"
+    TargetType="shadui:ShadWindow"/>
+</ResourceDictionary>

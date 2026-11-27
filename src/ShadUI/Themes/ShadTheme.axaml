@@ -5,8 +5,7 @@
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
         <themes:SystemAccentColors/>
-        <ResourceInclude Source="avares://ShadUI/Controls/Constants.axaml"/>
-        <ResourceInclude Source="avares://ShadUI/Controls/Resources.axaml"/>
+        <MergeResourceInclude Source="avares://ShadUI/Controls/Resources.axaml"/>
       </ResourceDictionary.MergedDictionaries>
       <ResourceDictionary.ThemeDictionaries>
         <ResourceInclude

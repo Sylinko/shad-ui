@@ -127,7 +127,8 @@ public sealed class ScrollEdgeFadeBehavior : Behavior<Panel>
             change.Property == ScrollViewer.ExtentProperty ||
             change.Property == ScrollViewer.ViewportProperty ||
             change.Property == ScrollViewer.HorizontalScrollBarVisibilityProperty ||
-            change.Property == ScrollViewer.VerticalScrollBarVisibilityProperty)
+            change.Property == ScrollViewer.VerticalScrollBarVisibilityProperty ||
+            change.Property == ScrollViewerAssist.IsScrollEdgeFadeEnabledProperty)
         {
             UpdateMasks();
         }

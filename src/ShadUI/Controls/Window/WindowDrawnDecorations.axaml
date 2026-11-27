@@ -56,12 +56,21 @@
                 BorderThickness="{TemplateBinding FrameThickness}"
                 IsHitTestVisible="False"/>
               <!--  Titlebar: background, title text, and drag area live in underlay  -->
-              <Panel
+              <DockPanel
                 x:Name="PART_TitleBar"
                 Height="{TemplateBinding TitleBarHeight}"
                 VerticalAlignment="Top" Background="Transparent"
                 IsVisible="{TemplateBinding HasTitleBar}"
-                WindowDecorationProperties.ElementRole="TitleBar"/>
+                WindowDecorationProperties.ElementRole="TitleBar">
+                <Panel
+                  Width="{Binding #PART_ButtonsPanel.Bounds.Width}"
+                  DockPanel.Dock="Right" IsHitTestVisible="False"/>
+                <TextBlock
+                  x:Name="PART_TitleText" Margin="12,0,8,0"
+                  VerticalAlignment="Center" FontSize="12"
+                  Foreground="{DynamicResource ForegroundColor}" IsHitTestVisible="False"
+                  Text="{TemplateBinding Title}" TextTrimming="CharacterEllipsis"/>
+              </DockPanel>
             </Panel>
           </WindowDrawnDecorationsContent.Underlay>
 
@@ -102,8 +111,7 @@
                 WindowDecorationProperties.ElementRole="CloseButton">
                 <PathIcon
                   x:Name="CloseIcon"
-                  Data="{x:Static shadui:Icons.WindowClose}"
-                  Foreground="{Binding $parent[shadui:ShadWindow].Foreground, ElementName=PART_CloseButton}"/>
+                  Data="{x:Static shadui:Icons.WindowClose}"/>
               </Button>
             </StackPanel>
           </WindowDrawnDecorationsContent.Overlay>
@@ -115,7 +123,7 @@
               Background="{DynamicResource ThemeAccentBrush}"
               WindowDecorationProperties.ElementRole="TitleBar">
               <TextBlock
-                Margin="12,0,0,0" VerticalAlignment="Center"
+                x:Name="PART_PopoverTitleText" Margin="12,0,0,0" VerticalAlignment="Center"
                 FontSize="12" Foreground="White"
                 Text="{TemplateBinding Title}"/>
               <StackPanel
@@ -129,7 +137,7 @@
                     Width="11" Margin="2">
                     <Path
                       Data="M205 1024h819v-819h-205v469l-674 -674l-145 145l674 674h-469v205zM1374 1229h469v-205h-819v819h205v-469l674 674l145 -145z"
-                      Fill="{DynamicResource CaptionButtonForeground}"
+                      Fill="{DynamicResource ForegroundColor}"
                       Stretch="UniformToFill"/>
                   </Viewbox>
                 </Button>
@@ -142,7 +150,7 @@
                     Width="11" Margin="2">
                     <Path
                       Data="M1169 1024l879 -879l-145 -145l-879 879l-879 -879l-145 145l879 879l-879 879l145 145l879 -879l879 879l145 -145z"
-                      Fill="{DynamicResource CaptionButtonForeground}"
+                      Fill="White"
                       Stretch="UniformToFill"/>
                   </Viewbox>
                 </Button>
@@ -152,6 +160,22 @@
         </WindowDrawnDecorationsContent>
       </WindowDrawnDecorationsTemplate>
     </Setter>
+
+    <Style Selector="^:not(:has-title) /template/ TextBlock#PART_TitleText, ^:not(:has-title) /template/ TextBlock#PART_PopoverTitleText">
+      <Setter Property="IsVisible" Value="False"/>
+    </Style>
+    <Style Selector="^:not(:has-minimize) /template/ Button#PART_MinimizeButton">
+      <Setter Property="IsVisible" Value="False"/>
+    </Style>
+    <Style Selector="^:not(:has-maximize) /template/ Button#PART_MaximizeButton">
+      <Setter Property="IsVisible" Value="False"/>
+    </Style>
+    <Style Selector="^:not(:has-close) /template/ Button#PART_CloseButton, ^:not(:has-close) /template/ Button#PART_PopoverCloseButton">
+      <Setter Property="IsVisible" Value="False"/>
+    </Style>
+    <Style Selector="^:not(:has-fullscreen) /template/ Button#PART_PopoverFullScreenButton">
+      <Setter Property="IsVisible" Value="False"/>
+    </Style>
 
     <!--  Maximize icon: switch between maximize and restore based on window state  -->
     <Style Selector="^:maximized /template/ PathIcon#MaximizeIcon">

@@ -47,7 +47,7 @@
 
   <StreamGeometry x:Key="TextBoxClearButtonData">M13.71,12.29c.39.39.39,1.03,0,1.42-.2.19-.45.29-.71.29s-.51-.1-.71-.29l-5.29-5.29L1.71,13.71c-.2.19-.45.29-.71.29s-.51-.1-.71-.29c-.39-.39-.39-1.03,0-1.42l5.29-5.29L.29,1.71C-.1,1.32-.1.68.29.29.68-.1,1.32-.1,1.71.29l5.29,5.29L12.29.29c.39-.39,1.03-.39,1.42,0,.39.39.39,1.03,0,1.42l-5.29,5.29,5.29,5.29Z</StreamGeometry>
   <ControlTheme
-    x:Key="ClearButtonTheme" TargetType="Button">
+    x:Key="AutoCompleteBoxClearButtonTheme" TargetType="Button">
     <Setter Property="Cursor" Value="Arrow"/>
     <Setter Property="Template">
       <Setter.Value>
