@@ -68,8 +68,7 @@ public class EaseInBackOutBack : Easing
         else
         {
             var normalizedProgress = 2 * progress - 2;
-            return (Math.Pow(normalizedProgress, 2) * ((backOvershoot + 1) * normalizedProgress + backOvershoot) + 2) /
-                   2.0;
+            return (Math.Pow(normalizedProgress, 2) * ((backOvershoot + 1) * normalizedProgress + backOvershoot) + 2) / 2.0;
         }
     }
 }
@@ -112,8 +111,7 @@ public class EaseInOutBack : Easing
         var currentProgress = progress;
         var smoothedProgress = currentProgress * currentProgress * (2 - currentProgress);
 
-        return 1 + backOvershoot * Math.Pow(smoothedProgress - 1, 3) +
-               backIntensity * Math.Pow(smoothedProgress - 1, 2);
+        return 1 + backOvershoot * Math.Pow(smoothedProgress - 1, 3) + backIntensity * Math.Pow(smoothedProgress - 1, 2);
     }
 }
 

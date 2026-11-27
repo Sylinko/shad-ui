@@ -13,16 +13,20 @@ namespace ShadUI;
 /// A NavigationView contains a ListBox for selecting pages and a ContentControl for displaying the selected page.
 /// It displays as a multi-column when there is enough space, and as a single-column with a hamburger menu when space is limited.
 /// </summary>
-[PseudoClasses(":compact", ":split", ":root", ":detail")]
+[PseudoClasses(":compact", ":split", ":root", ":detail", ":transitioning")]
 [TemplatePart(SplitContainerPartName, typeof(Grid), IsRequired = true)]
 [TemplatePart(PaneRootPartName, typeof(DockPanel), IsRequired = true)]
+[TemplatePart(PaneBodyPartName, typeof(Control))]
 [TemplatePart(ContentRootPartName, typeof(Control), IsRequired = true)]
+[TemplatePart(ContentBodyPartName, typeof(Control))]
 [TemplatePart(ContentContainerPartName, typeof(TransitioningContentControl), IsRequired = true)]
 public class NavigationView : TemplatedControl
 {
     private const string SplitContainerPartName = "PART_SplitContainer";
     private const string PaneRootPartName = "PART_PaneRoot";
+    private const string PaneBodyPartName = "PART_PaneBody";
     private const string ContentRootPartName = "PART_ContentRoot";
+    private const string ContentBodyPartName = "PART_ContentBody";
     private const string ContentContainerPartName = "PART_ContentContainer";
     private static readonly TimeSpan CompactNavigationDuration = TimeSpan.FromMilliseconds(240);
     private static readonly Easing CompactNavigationEasing = new CubicEaseInOut();
@@ -251,8 +255,19 @@ public class NavigationView : TemplatedControl
 
     private Grid? _splitContainer;
     private DockPanel? _paneRoot;
+    private Control? _paneBody;
     private Control? _contentRoot;
+    private Control? _contentBody;
     private TransitioningContentControl? _contentContainer;
+    private TransitionSurfaceLayer? _transitionSurfaceLayer;
+    private TranslateTransform? _paneTransitionTransform;
+    private TranslateTransform? _contentTransitionTransform;
+    private CacheMode? _originalPaneCacheMode;
+    private CacheMode? _originalContentCacheMode;
+    private double _transitionTopLeftRadius;
+    private double _transitionBorderLeft;
+    private double _transitionBorderTop;
+    private bool _isTransitionActive;
     private Control? _activeCompactRoot;
     private TopLevel? _topLevel;
     private CompactAnimationState? _compactAnimation;
@@ -269,6 +284,7 @@ public class NavigationView : TemplatedControl
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
         CancelCompactTransition();
+        EndPageTransition();
         _topLevel = null;
 
         base.OnDetachedFromVisualTree(e);
@@ -300,8 +316,11 @@ public class NavigationView : TemplatedControl
 
         _splitContainer = e.NameScope.Find<Grid>(SplitContainerPartName);
         _paneRoot = e.NameScope.Find<DockPanel>(PaneRootPartName);
+        _paneBody = e.NameScope.Find<Control>(PaneBodyPartName);
         _contentRoot = e.NameScope.Find<Control>(ContentRootPartName);
+        _contentBody = e.NameScope.Find<Control>(ContentBodyPartName);
         _contentContainer = e.NameScope.Find<TransitioningContentControl>(ContentContainerPartName);
+        _transitionSurfaceLayer = null;
 
         if (_splitContainer is not null)
         {
@@ -321,6 +340,22 @@ public class NavigationView : TemplatedControl
                 {
                     Width = new GridLength(1, GridUnitType.Star)
                 });
+
+            // Insert a dormant single-child surface layer between the pane and content root so
+            // split-page transitions can smoothly move a single rounded backdrop without double
+            // alpha stacking or re-laying out page content.
+            _transitionSurfaceLayer = new TransitionSurfaceLayer();
+            Grid.SetColumn(_transitionSurfaceLayer, 0);
+            Grid.SetColumnSpan(_transitionSurfaceLayer, 3);
+            var insertIndex = _contentRoot is not null
+                ? _splitContainer.Children.IndexOf(_contentRoot)
+                : _splitContainer.Children.Count;
+            if (insertIndex < 0)
+            {
+                insertIndex = _splitContainer.Children.Count;
+            }
+
+            _splitContainer.Children.Insert(insertIndex, _transitionSurfaceLayer);
         }
 
         UpdateLayoutState();
@@ -550,6 +585,302 @@ public class NavigationView : TemplatedControl
         }
 
         SelectedItem = null;
+    }
+
+    internal bool IsSplitTransitionReady =>
+        !IsCompact &&
+        _splitContainer is { Bounds: { Width: > 1d, Height: > 1d } } &&
+        _paneRoot is not null &&
+        _contentRoot is { Bounds.Width: > 0d } &&
+        _transitionSurfaceLayer is not null;
+
+    internal double GetSplitWidth() => _splitContainer?.Bounds.Width ?? 0d;
+
+    internal double GetSplitHeight() => _splitContainer?.Bounds.Height ?? 0d;
+
+    internal double GetDividerOffset() => _contentRoot?.Bounds.Left ?? 0d;
+
+    internal void BeginPageTransition(bool showSurface, bool useBitmapCache)
+    {
+        if (_splitContainer is null || _paneRoot is null || _contentRoot is null || _transitionSurfaceLayer is null)
+        {
+            return;
+        }
+
+        if (_isTransitionActive)
+        {
+            EndPageTransition();
+        }
+
+        if (_contentRoot is SmoothBorder contentSurface)
+        {
+            _transitionTopLeftRadius = Math.Max(0d, contentSurface.CornerRadius.TopLeft);
+            _transitionBorderLeft = Math.Max(0d, contentSurface.BorderThickness.Left);
+            _transitionBorderTop = Math.Max(0d, contentSurface.BorderThickness.Top);
+
+            if (showSurface)
+            {
+                _transitionSurfaceLayer.SyncAppearanceFrom(contentSurface);
+                _transitionSurfaceLayer.PrepareSurface(_splitContainer.Bounds.Width, _splitContainer.Bounds.Height);
+            }
+        }
+        else
+        {
+            _transitionTopLeftRadius = 0d;
+            _transitionBorderLeft = 0d;
+            _transitionBorderTop = 0d;
+        }
+
+        _isTransitionActive = true;
+        PseudoClasses.Set(":transitioning", true);
+        _transitionSurfaceLayer.IsVisible = showSurface;
+
+        // Place hardware-scissor RectangleGeometry clips on the outer clip hosts (`_paneRoot` and
+        // `_contentRoot`) and optional BitmapCache + TranslateTransform + Opacity on their inner
+        // body children. Note: assign a fresh RectangleGeometry instance per frame in Update*,
+        // because mutating RectangleGeometry.Rect in place does not notify Visual.ClipProperty on
+        // the compositor.
+        _paneTransitionTransform = new TranslateTransform();
+        _paneRoot.IsHitTestVisible = false;
+
+        var paneBody = _paneBody ?? _paneRoot;
+        paneBody.RenderTransform = _paneTransitionTransform;
+        _originalPaneCacheMode = paneBody.CacheMode;
+        if (useBitmapCache && _paneBody is not null)
+        {
+            paneBody.CacheMode = CreateTransitionBitmapCache();
+        }
+
+        _contentTransitionTransform = new TranslateTransform();
+        _contentRoot.IsHitTestVisible = false;
+
+        var contentBody = _contentBody ?? _contentRoot;
+        contentBody.RenderTransform = _contentTransitionTransform;
+        _originalContentCacheMode = contentBody.CacheMode;
+        if (useBitmapCache && _contentBody is not null)
+        {
+            contentBody.CacheMode = CreateTransitionBitmapCache();
+        }
+    }
+
+    internal void UpdateTransitionSurface(double dividerX)
+    {
+        if (_splitContainer is null || _transitionSurfaceLayer is null || !_transitionSurfaceLayer.IsVisible)
+        {
+            return;
+        }
+
+        var splitWidth = _splitContainer.Bounds.Width;
+        var clampedX = Math.Clamp(dividerX, 0d, splitWidth);
+        _transitionSurfaceLayer.SetDividerOffset(clampedX, splitWidth);
+    }
+
+    internal void UpdatePaneTransition(double clipWidth, double opacity, double translateX)
+    {
+        if (_paneRoot is null || _paneTransitionTransform is null)
+        {
+            return;
+        }
+
+        var paneHeight = Math.Max(_paneRoot.Bounds.Height, GetSplitHeight());
+        var localWidth = Math.Max(0d, clipWidth);
+
+        if (_paneBody is not null)
+        {
+            // Clip is on `_paneRoot`, transform + opacity are on `_paneBody`.
+            _paneRoot.Clip = new RectangleGeometry(new Rect(0d, 0d, localWidth, paneHeight));
+            _paneTransitionTransform.X = translateX;
+            _paneBody.Opacity = Math.Clamp(opacity, 0d, 1d);
+        }
+        else
+        {
+            _paneRoot.Clip = new RectangleGeometry(new Rect(-translateX, 0d, localWidth, paneHeight));
+            _paneTransitionTransform.X = translateX;
+            _paneRoot.Opacity = Math.Clamp(opacity, 0d, 1d);
+        }
+    }
+
+    internal void UpdateContentTransition(double dividerX, double opacity, double translateX)
+    {
+        if (_splitContainer is null || _contentRoot is null || _contentTransitionTransform is null)
+        {
+            return;
+        }
+
+        var splitWidth = _splitContainer.Bounds.Width;
+        var splitHeight = _splitContainer.Bounds.Height;
+        var clampedDividerX = Math.Clamp(dividerX, 0d, splitWidth);
+        var clipWidth = Math.Max(0d, splitWidth - clampedDividerX);
+        var localClipLeft = clampedDividerX - _contentRoot.Bounds.Left;
+
+        // Use a native rounded RectangleGeometry extended past the right/bottom edges by `r` so
+        // only the top-left corner is rounded while staying on Skia's fast GPU clipRRect path
+        // (no StreamGeometry path mask) and keeping full-bleed backgrounds (e.g. RadialGlow)
+        // cleanly inside the moving card border.
+        var r = Math.Clamp(_transitionTopLeftRadius, 0d, Math.Min(clipWidth, splitHeight) * 0.5);
+        var insetLeft = localClipLeft + _transitionBorderLeft;
+        var insetTop = _transitionBorderTop;
+        var insetWidth = Math.Max(0d, clipWidth - _transitionBorderLeft);
+        var insetHeight = Math.Max(0d, splitHeight - _transitionBorderTop);
+        _contentRoot.Clip = r > 0.1d
+            ? new RectangleGeometry(new Rect(insetLeft, insetTop, insetWidth + r, insetHeight + r), r, r)
+            : new RectangleGeometry(new Rect(insetLeft, insetTop, insetWidth, insetHeight));
+
+        var contentBody = _contentBody ?? _contentRoot;
+        _contentTransitionTransform.X = translateX;
+        contentBody.Opacity = Math.Clamp(opacity, 0d, 1d);
+    }
+
+    internal void EndPageTransition()
+    {
+        if (!_isTransitionActive)
+        {
+            return;
+        }
+
+        _isTransitionActive = false;
+        PseudoClasses.Set(":transitioning", false);
+        _transitionSurfaceLayer?.Reset();
+
+        if (_paneRoot is not null)
+        {
+            _paneRoot.Clip = null;
+            _paneRoot.Opacity = 1d;
+            _paneRoot.IsHitTestVisible = !IsCompact || ReferenceEquals(_activeCompactRoot, _paneRoot);
+        }
+
+        if (_paneBody is not null)
+        {
+            _paneBody.CacheMode = _originalPaneCacheMode;
+            _paneBody.RenderTransform = null;
+            _paneBody.Opacity = 1d;
+        }
+        else if (_paneRoot is not null)
+        {
+            _paneRoot.CacheMode = _originalPaneCacheMode;
+            _paneRoot.RenderTransform = null;
+        }
+
+        if (_contentRoot is not null)
+        {
+            _contentRoot.Clip = null;
+            _contentRoot.Opacity = 1d;
+            _contentRoot.IsHitTestVisible = !IsCompact || ReferenceEquals(_activeCompactRoot, _contentRoot);
+        }
+
+        if (_contentBody is not null)
+        {
+            _contentBody.CacheMode = _originalContentCacheMode;
+            _contentBody.RenderTransform = null;
+            _contentBody.Opacity = 1d;
+        }
+        else if (_contentRoot is not null)
+        {
+            _contentRoot.CacheMode = _originalContentCacheMode;
+            _contentRoot.RenderTransform = null;
+        }
+
+        _originalPaneCacheMode = null;
+        _originalContentCacheMode = null;
+        _paneTransitionTransform = null;
+        _contentTransitionTransform = null;
+    }
+
+    internal static BitmapCache CreateTransitionBitmapCache() =>
+        new()
+        {
+            RenderAtScale = 1d,
+            SnapsToDevicePixels = false,
+            EnableClearType = false,
+        };
+
+    /// <summary>
+    /// Isolated single-child surface layer arranged once per transition at a fixed width and moved
+    /// exclusively via <see cref="TranslateTransform"/> so <see cref="SmoothBorder"/> never rebuilds
+    /// its continuous-corner geometry or invalidates layout during animation frames.
+    /// </summary>
+    private sealed class TransitionSurfaceLayer : Control
+    {
+        private const double OvershootWidthBuffer = 128d;
+
+        private readonly SmoothBorder _surface;
+        private readonly TranslateTransform _transform = new();
+        private Size _surfaceSize;
+
+        public TransitionSurfaceLayer()
+        {
+            IsVisible = false;
+            IsHitTestVisible = false;
+            ClipToBounds = false;
+
+            _surface = new SmoothBorder
+            {
+                IsHitTestVisible = false,
+                ClipToBounds = false,
+                RenderTransform = _transform,
+            };
+
+            LogicalChildren.Add(_surface);
+            VisualChildren.Add(_surface);
+        }
+
+        public void SyncAppearanceFrom(SmoothBorder source)
+        {
+            _surface.Background = source.Background;
+            _surface.BorderBrush = source.BorderBrush;
+            _surface.BorderThickness = source.BorderThickness;
+            _surface.CornerRadius = source.CornerRadius;
+            _surface.CornerSmoothing = source.CornerSmoothing;
+            _surface.BoxShadow = source.BoxShadow;
+        }
+
+        public void PrepareSurface(double splitWidth, double splitHeight)
+        {
+            var targetSize = new Size(Math.Max(0d, splitWidth) + OvershootWidthBuffer, Math.Max(0d, splitHeight));
+            if (Math.Abs(_surfaceSize.Width - targetSize.Width) > 0.5d ||
+                Math.Abs(_surfaceSize.Height - targetSize.Height) > 0.5d)
+            {
+                _surfaceSize = targetSize;
+                InvalidateArrange();
+            }
+
+            _surface.IsVisible = true;
+        }
+
+        public void SetDividerOffset(double dividerX, double splitWidth)
+        {
+            var isVisible = splitWidth - dividerX > 0.5d;
+            if (_surface.IsVisible != isVisible)
+            {
+                _surface.IsVisible = isVisible;
+            }
+
+            if (isVisible)
+            {
+                _transform.X = dividerX;
+            }
+        }
+
+        public void Reset()
+        {
+            IsVisible = false;
+            _surface.IsVisible = false;
+            _transform.X = 0d;
+        }
+
+        protected override Size MeasureOverride(Size availableSize) => default;
+
+        protected override Size ArrangeOverride(Size finalSize)
+        {
+            if (_surfaceSize is not { Width: > 0d, Height: > 0d })
+            {
+                return finalSize;
+            }
+
+            _surface.Measure(_surfaceSize);
+            _surface.Arrange(new Rect(_surfaceSize));
+            return finalSize;
+        }
     }
 
     private sealed class CompactAnimationState(

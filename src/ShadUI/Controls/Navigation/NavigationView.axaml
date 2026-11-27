@@ -19,69 +19,83 @@
           ColumnDefinitions="Auto,12,*">
           <DockPanel
             x:Name="PART_PaneRoot" Grid.Column="0">
-            <!--  Pane Header  -->
-            <ContentPresenter
-              DockPanel.Dock="Top"
-              MaxWidth="{TemplateBinding HeaderMaxWidth}"
-              Content="{TemplateBinding PaneHeader}"
-              ContentTemplate="{TemplateBinding PaneHeaderTemplate}"
-              FontSize="18" FontWeight="Bold"
-              IsVisible="{TemplateBinding PaneHeader, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+            <DockPanel x:Name="PART_PaneBody">
+              <!--  Pane Header  -->
+              <ContentPresenter
+                DockPanel.Dock="Top"
+                MaxWidth="{TemplateBinding HeaderMaxWidth}"
+                Content="{TemplateBinding PaneHeader}"
+                ContentTemplate="{TemplateBinding PaneHeaderTemplate}"
+                FontSize="18" FontWeight="Bold"
+                IsVisible="{TemplateBinding PaneHeader, Converter={x:Static ObjectConverters.IsNotNull}}"/>
 
-            <ContentPresenter Content="{TemplateBinding PaneContent}"/>
+              <ContentPresenter Content="{TemplateBinding PaneContent}"/>
+            </DockPanel>
           </DockPanel>
 
           <shadui:SmoothBorder
             x:Name="PART_ContentRoot" Grid.Column="2"
-            Padding="{TemplateBinding Padding}"
-            Background="{DynamicResource WindowBackgroundColor}"
-            BorderBrush="{DynamicResource OutlineColor}"
             BorderThickness="1,1,0,0" ClipToBounds="True"
             CornerRadius="14,0,0,0">
-            <DockPanel>
-              <!--  Navigation Bar  -->
-              <DockPanel
-                MaxWidth="{TemplateBinding HeaderMaxWidth}"
-                Dock="Top" HorizontalSpacing="4">
-                <!--  Back Button  -->
-                <Button
-                  Classes="Ghost Compact" DockPanel.Dock="Left"
-                  Width="36" Height="36"
-                  VerticalAlignment="Center"
-                  Command="{Binding $parent[shadui:NavigationView].GoBack}"
-                  IsVisible="{TemplateBinding IsCompact}">
-                  <PathIcon Data="{x:Static shadui:Icons.ChevronLeft}"/>
-                </Button>
+            <Border
+              x:Name="PART_ContentBody"
+              Padding="{TemplateBinding Padding}">
+              <DockPanel>
+                <!--  Navigation Bar  -->
+                <DockPanel
+                  MaxWidth="{TemplateBinding HeaderMaxWidth}"
+                  Dock="Top" HorizontalSpacing="4">
+                  <!--  Back Button  -->
+                  <Button
+                    Classes="Ghost Compact" DockPanel.Dock="Left"
+                    Width="36" Height="36"
+                    VerticalAlignment="Center"
+                    Command="{Binding $parent[shadui:NavigationView].GoBack}"
+                    IsVisible="{TemplateBinding IsCompact}">
+                    <PathIcon Data="{x:Static shadui:Icons.ChevronLeft}"/>
+                  </Button>
 
-                <!--  Header  -->
-                <ContentControl
-                  Padding="{TemplateBinding HeaderPadding}"
-                  ContentTemplate="{TemplateBinding HeaderTemplate}">
-                  <ContentPresenter.Content>
-                    <MultiBinding Converter="{x:Static shadui:BasicConverters.FirstNotNull}">
-                      <TemplateBinding Property="Header"/>
-                      <TemplateBinding Property="SelectedItem"/>
-                    </MultiBinding>
-                  </ContentPresenter.Content>
-                </ContentControl>
+                  <!--  Header  -->
+                  <ContentControl
+                    Padding="{TemplateBinding HeaderPadding}"
+                    ContentTemplate="{TemplateBinding HeaderTemplate}">
+                    <ContentPresenter.Content>
+                      <MultiBinding Converter="{x:Static shadui:BasicConverters.FirstNotNull}">
+                        <TemplateBinding Property="Header"/>
+                        <TemplateBinding Property="SelectedItem"/>
+                      </MultiBinding>
+                    </ContentPresenter.Content>
+                  </ContentControl>
+                </DockPanel>
+
+                <Panel>
+                  <!--  Actual Content  -->
+                  <TransitioningContentControl
+                    Name="PART_ContentContainer" ClipToBounds="False"
+                    Content="{TemplateBinding SelectedItem}"
+                    ContentTemplate="{TemplateBinding ContentTemplate}"/>
+
+                  <ContentControl
+                    HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
+                    Content="{TemplateBinding EmptyContent}"
+                    IsVisible="{TemplateBinding SelectedItem, Converter={x:Static ObjectConverters.IsNull}}"/>
+                </Panel>
               </DockPanel>
-
-              <Panel>
-                <!--  Actual Content  -->
-                <TransitioningContentControl
-                  Name="PART_ContentContainer" ClipToBounds="False"
-                  Content="{TemplateBinding SelectedItem}"
-                  ContentTemplate="{TemplateBinding ContentTemplate}"/>
-
-                <ContentControl
-                  HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
-                  Content="{TemplateBinding EmptyContent}"
-                  IsVisible="{TemplateBinding SelectedItem, Converter={x:Static ObjectConverters.IsNull}}"/>
-              </Panel>
-            </DockPanel>
+            </Border>
           </shadui:SmoothBorder>
         </Grid>
       </ControlTemplate>
     </Setter>
+
+    <Style Selector="^ /template/ shadui|SmoothBorder#PART_ContentRoot">
+      <Setter Property="Background" Value="{DynamicResource WindowBackgroundColor}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource OutlineColor}"/>
+    </Style>
+
+    <Style Selector="^:transitioning /template/ shadui|SmoothBorder#PART_ContentRoot">
+      <Setter Property="Background" Value="{x:Null}"/>
+      <Setter Property="BorderBrush" Value="{x:Null}"/>
+      <Setter Property="ClipToBounds" Value="False"/>
+    </Style>
   </ControlTheme>
 </ResourceDictionary>
