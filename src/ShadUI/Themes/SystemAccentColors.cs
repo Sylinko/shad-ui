@@ -2,7 +2,6 @@
 using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Platform;
-using Avalonia.Styling;
 
 namespace ShadUI.Themes;
 
@@ -33,7 +32,8 @@ public sealed class SystemAccentColors : ResourceDictionary
     private const string Primary10Key = "PrimaryColor10";
     private const string PrimaryForegroundKey = "PrimaryForegroundColor";
     private const string PrimaryHoverKey = "PrimaryHoverColor";
-    private const double ForegroundPreference = 1.15;
+    // Keep white text on mid-tone accents such as system blue in both themes.
+    private const double ForegroundLuminanceThreshold = 0.36;
 
     private static SystemAccentColors? _instance;
     
@@ -61,13 +61,7 @@ public sealed class SystemAccentColors : ResourceDictionary
         var systemAccentColor = ColorOverride ?? platformSettings?.GetColorValues().AccentColor1 ?? Color.FromRgb(0, 120, 215);
         
         var (d1, d2, d3, d4) = CalculateAccentShades(systemAccentColor);
-        var luminance = GetRelativeLuminance(systemAccentColor);
-        var darkForeground = Colors.Black;
-        var lightForeground = Color.FromRgb(253, 252, 249);
-        // Compare actual contrast in linear light. Weighted sRGB brightness selected unreadable light
-        // text for medium blue and green accents. The system/user accent itself remains unchanged.
-        var darkContrast = GetContrast(luminance, GetRelativeLuminance(darkForeground));
-        var lightContrast = GetContrast(luminance, GetRelativeLuminance(lightForeground));
+        var foreground = GetRelativeLuminance(systemAccentColor) < ForegroundLuminanceThreshold ? Colors.White : Colors.Black;
 
         SetItems(
         [
@@ -76,34 +70,20 @@ public sealed class SystemAccentColors : ResourceDictionary
             new KeyValuePair<object, object?>(Primary50Key, d2),
             new KeyValuePair<object, object?>(Primary25Key, d3),
             new KeyValuePair<object, object?>(Primary10Key, d4),
+            new KeyValuePair<object, object?>(PrimaryForegroundKey, foreground),
+            new KeyValuePair<object, object?>(PrimaryHoverKey, CalculateHoverColor(systemAccentColor, foreground)),
         ]);
-
-        // Give the theme's preferred text color a 15% advantage: light in dark themes,
-        // dark in light themes. This visual preference can accept contrast below 4.5:1
-        // for boundary colors instead of always maximizing contrast.
-        ThemeDictionaries[ThemeVariant.Dark] = CreateThemeColors(
-            systemAccentColor,
-            darkContrast > lightContrast * ForegroundPreference ? darkForeground : lightForeground);
-        ThemeDictionaries[ThemeVariant.Light] = CreateThemeColors(
-            systemAccentColor,
-            darkContrast * ForegroundPreference > lightContrast ? darkForeground : lightForeground);
     }
 
-    private static ResourceDictionary CreateThemeColors(Color accentColor, Color foregroundColor)
+    private static Color CalculateHoverColor(Color accentColor, Color foregroundColor)
     {
         var hoverTarget = foregroundColor == Colors.Black ? Colors.White : Colors.Black;
-        // A solid hover surface preserves contrast; a translucent accent can wash out light text.
-        var hoverColor = new Color(
+        // Mix away from the foreground to increase hover contrast while preserving the accent's opacity.
+        return new Color(
             accentColor.A,
             MixChannel(accentColor.R, hoverTarget.R),
             MixChannel(accentColor.G, hoverTarget.G),
             MixChannel(accentColor.B, hoverTarget.B));
-
-        return new ResourceDictionary
-        {
-            [PrimaryForegroundKey] = foregroundColor,
-            [PrimaryHoverKey] = hoverColor
-        };
     }
 
     private static double GetRelativeLuminance(Color color)
@@ -117,11 +97,6 @@ public sealed class SystemAccentColors : ResourceDictionary
     {
         var value = channel / 255d;
         return value <= 0.04045 ? value / 12.92 : Math.Pow((value + 0.055) / 1.055, 2.4);
-    }
-
-    private static double GetContrast(double first, double second)
-    {
-        return (Math.Max(first, second) + 0.05) / (Math.Min(first, second) + 0.05);
     }
 
     private static (Color d1, Color d2, Color d3, Color d4) CalculateAccentShades(Color accentColor)
