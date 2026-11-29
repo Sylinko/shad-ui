@@ -151,12 +151,12 @@
                   InnerLeftContent="{Binding InnerLeftContent, RelativeSource={RelativeSource TemplatedParent}}"
                   InnerRightContent="{Binding InnerRightContent, RelativeSource={RelativeSource TemplatedParent}}"
                   IsReadOnly="{TemplateBinding IsReadOnly}"
+                  PlaceholderText="{TemplateBinding PlaceholderText}"
                   ScrollViewer.VerticalScrollBarVisibility="Disabled"
                   Text="{TemplateBinding Text}"
                   TextAlignment="{TemplateBinding TextAlignment}"
                   TextWrapping="NoWrap"
-                  Theme="{StaticResource InnerTextBoxTheme}"
-                  PlaceholderText="{TemplateBinding PlaceholderText}"/>
+                  Theme="{StaticResource InnerTextBoxTheme}"/>
               </ButtonSpinner>
               <TextBlock
                 Classes="Caption Muted" Margin="0,4,0,0"
@@ -173,7 +173,7 @@
     </Style>
     <Style Selector="^:error">
       <Style Selector="^/template/ TextBlock#Label">
-        <Setter Property="Foreground" Value="{DynamicResource ErrorColor}"/>
+        <Setter Property="Foreground" Value="{DynamicResource ErrorColor60}"/>
       </Style>
     </Style>
     <Style Selector="^:disabled">

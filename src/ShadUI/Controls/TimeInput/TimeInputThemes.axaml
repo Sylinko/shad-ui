@@ -1,6 +1,7 @@
 ﻿<ResourceDictionary
   xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-  xmlns:shadui="clr-namespace:ShadUI" xmlns:system="clr-namespace:System;assembly=netstandard" x:ClassModifier="internal">
+  xmlns:shadui="clr-namespace:ShadUI" xmlns:system="clr-namespace:System;assembly=netstandard"
+  x:ClassModifier="internal">
   <Design.PreviewWith>
     <Border
       Width="255" Height="500"
@@ -131,10 +132,9 @@
                   <TextBox
                     Name="PART_HourTextBox" Grid.Column="0"
                     shadui:ElementAssist.FocusOnLoad="{TemplateBinding shadui:ElementAssist.FocusOnLoad}"
-                    Cursor="IBeam"
+                    Cursor="IBeam" PlaceholderText="hh"
                     Text="{TemplateBinding HourString, Mode=TwoWay}"
-                    Theme="{StaticResource InputBoxTheme}"
-                    PlaceholderText="hh"/>
+                    Theme="{StaticResource InputBoxTheme}"/>
                   <TextBlock
                     Grid.Column="1" Margin="8,0,8,2"
                     VerticalAlignment="Center"
@@ -143,10 +143,9 @@
                   </TextBlock>
                   <TextBox
                     Name="PART_MinuteTextBox" Grid.Column="2"
-                    Cursor="IBeam"
+                    Cursor="IBeam" PlaceholderText="mm"
                     Text="{TemplateBinding MinuteString, Mode=TwoWay}"
-                    Theme="{StaticResource InputBoxTheme}"
-                    PlaceholderText="mm"/>
+                    Theme="{StaticResource InputBoxTheme}"/>
                   <TextBlock
                     Grid.Column="3" Margin="8,0,8,2"
                     VerticalAlignment="Center"
@@ -158,9 +157,9 @@
                     Name="PART_SecondTextBox" Grid.Column="4"
                     Cursor="IBeam"
                     IsVisible="{TemplateBinding UseSeconds}"
+                    PlaceholderText="ss"
                     Text="{TemplateBinding SecondString, Mode=TwoWay}"
-                    Theme="{StaticResource InputBoxTheme}"
-                    PlaceholderText="ss"/>
+                    Theme="{StaticResource InputBoxTheme}"/>
                   <ToggleButton
                     Name="PART_ToggleButton" Grid.Column="5"
                     Margin="8,0,0,0"
@@ -208,10 +207,10 @@
     </Style>
     <Style Selector="^:error">
       <Style Selector="^/template/ shadui|SmoothBorder#Container">
-        <Setter Property="BorderBrush" Value="{DynamicResource ErrorColor}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource ErrorColor60}"/>
       </Style>
       <Style Selector="^/template/ TextBlock#Label">
-        <Setter Property="Foreground" Value="{DynamicResource ErrorColor}"/>
+        <Setter Property="Foreground" Value="{DynamicResource ErrorColor60}"/>
       </Style>
     </Style>
 

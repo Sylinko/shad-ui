@@ -1,6 +1,7 @@
 ﻿<ResourceDictionary
   xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-  xmlns:shadui="clr-namespace:ShadUI" xmlns:system="clr-namespace:System;assembly=netstandard" x:ClassModifier="internal">
+  xmlns:shadui="clr-namespace:ShadUI" xmlns:system="clr-namespace:System;assembly=netstandard"
+  x:ClassModifier="internal">
   <Design.PreviewWith>
     <Border
       Height="500" Padding="24">
@@ -57,10 +58,9 @@
                     Name="PART_MonthTextBox" Grid.Column="0"
                     shadui:ElementAssist.FocusOnLoad="{TemplateBinding shadui:ElementAssist.FocusOnLoad}"
                     Background="Transparent" Cursor="IBeam"
-                    MaxLength="2"
+                    MaxLength="2" PlaceholderText="mm"
                     Text="{TemplateBinding MonthString, Mode=TwoWay}"
-                    Theme="{StaticResource InputBoxTheme}"
-                    PlaceholderText="mm"/>
+                    Theme="{StaticResource InputBoxTheme}"/>
                   <TextBlock
                     Grid.Column="1" Margin="8,0,8,2"
                     VerticalAlignment="Center" FontSize="18">
@@ -69,10 +69,9 @@
                   <TextBox
                     Name="PART_DayTextBox" Grid.Column="2"
                     Background="Transparent" Cursor="IBeam"
-                    MaxLength="2"
+                    MaxLength="2" PlaceholderText="dd"
                     Text="{TemplateBinding DayString, Mode=TwoWay}"
-                    Theme="{StaticResource InputBoxTheme}"
-                    PlaceholderText="dd"/>
+                    Theme="{StaticResource InputBoxTheme}"/>
                   <TextBlock
                     Grid.Column="3" Margin="8,0,8,2"
                     VerticalAlignment="Center"
@@ -82,10 +81,9 @@
                   <TextBox
                     Name="PART_YearTextBox" Grid.Column="4"
                     Background="Transparent" Cursor="IBeam"
-                    MaxLength="4"
+                    MaxLength="4" PlaceholderText="yyyy"
                     Text="{TemplateBinding YearString, Mode=TwoWay}"
-                    Theme="{StaticResource InputBoxTheme}"
-                    PlaceholderText="yyyy"/>
+                    Theme="{StaticResource InputBoxTheme}"/>
                 </Grid>
               </shadui:SmoothBorder>
               <TextBlock
@@ -130,10 +128,10 @@
     </Style>
     <Style Selector="^:error">
       <Style Selector="^/template/ shadui|SmoothBorder#Container">
-        <Setter Property="BorderBrush" Value="{DynamicResource ErrorColor}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource ErrorColor60}"/>
       </Style>
       <Style Selector="^/template/ TextBlock#Label">
-        <Setter Property="Foreground" Value="{DynamicResource ErrorColor}"/>
+        <Setter Property="Foreground" Value="{DynamicResource ErrorColor60}"/>
       </Style>
     </Style>
     <Style Selector="^:disabled /template/ shadui|SmoothBorder#Container">

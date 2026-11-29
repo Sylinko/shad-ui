@@ -29,7 +29,7 @@
     <Setter Property="FontSize" Value="{DynamicResource FontSizeM}"/>
     <Setter Property="Template">
       <ControlTemplate>
-        <!-- Keep the shadow outside the clipped status background and progress bar. -->
+        <!--  Keep the shadow outside the clipped status background and progress bar.  -->
         <Border
           BoxShadow="{DynamicResource Shadow}"
           CornerRadius="{TemplateBinding CornerRadius}">
@@ -247,10 +247,10 @@
       </Style>
       <Style Selector="^ /template/ PathIcon#PART_Icon">
         <Setter Property="Data" Value="{x:Static shadui:Icons.Error}"/>
-        <Setter Property="Foreground" Value="{DynamicResource ErrorColor}"/>
+        <Setter Property="Foreground" Value="{DynamicResource ErrorColor60}"/>
       </Style>
       <Style Selector="^ /template/ TextBlock#PART_Title">
-        <Setter Property="Foreground" Value="{DynamicResource ErrorColor}"/>
+        <Setter Property="Foreground" Value="{DynamicResource ErrorColor60}"/>
       </Style>
       <Style Selector="^ /template/ ContentPresenter#PART_Content">
         <Setter Property="TextBlock.Foreground" Value="{DynamicResource ForegroundLeadColor}"/>
@@ -262,7 +262,7 @@
         <Setter Property="shadui:ButtonAssist.HoverBackground" Value="{DynamicResource ErrorColor10}"/>
       </Style>
       <Style Selector="^ /template/ PathIcon#PART_CloseButtonIcon">
-        <Setter Property="Foreground" Value="{DynamicResource ErrorColor}"/>
+        <Setter Property="Foreground" Value="{DynamicResource ErrorColor60}"/>
       </Style>
     </Style>
   </ControlTheme>

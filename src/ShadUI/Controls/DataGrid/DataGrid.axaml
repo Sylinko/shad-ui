@@ -352,7 +352,7 @@
     </Setter>
     <Style Selector="^:error">
       <Style Selector="^/template/ shadui|SmoothBorder#DataGridBorder">
-        <Setter Property="BorderBrush" Value="{DynamicResource ErrorColor}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource ErrorColor60}"/>
       </Style>
     </Style>
   </ControlTheme>

@@ -190,7 +190,7 @@
     </Style>
     <Style Selector="^:error /template/ Border#border">
       <Setter Property="Transitions" Value="{x:Null}"/>
-      <Setter Property="BorderBrush" Value="{DynamicResource ErrorColor}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource ErrorColor60}"/>
     </Style>
   </ControlTheme>
 </ResourceDictionary>

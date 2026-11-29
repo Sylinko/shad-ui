@@ -49,7 +49,7 @@
               <Setter Property="TextWrapping" Value="Wrap"/>
               <Setter Property="FontSize" Value="{DynamicResource FontSizeS}"/>
               <Setter Property="FontWeight" Value="Medium"/>
-              <Setter Property="Foreground" Value="{DynamicResource ErrorColor}"/>
+              <Setter Property="Foreground" Value="{DynamicResource ErrorColor60}"/>
             </Style>
           </ItemsControl.Styles>
         </ItemsControl>
