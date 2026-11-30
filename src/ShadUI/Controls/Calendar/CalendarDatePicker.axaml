@@ -279,9 +279,6 @@
     </Style>
     <Style Selector="^:error">
       <Setter Property="BorderBrush" Value="{DynamicResource ErrorColor60}"/>
-      <Style Selector="^/template/ TextBlock#PART_Label">
-        <Setter Property="Foreground" Value="{DynamicResource ErrorColor60}"/>
-      </Style>
     </Style>
   </ControlTheme>
 </ResourceDictionary>

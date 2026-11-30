@@ -53,10 +53,8 @@
       </ControlTemplate>
     </Setter>
 
-    <Style Selector="^:error">
-      <Style Selector="^/template/ shadui|SmoothBorder#DataListBorder">
-        <Setter Property="BorderBrush" Value="{DynamicResource ErrorColor60}"/>
-      </Style>
+    <Style Selector="^:error /template/ shadui|SmoothBorder#DataListBorder">
+      <Setter Property="BorderBrush" Value="{DynamicResource ErrorColor60}"/>
     </Style>
   </ControlTheme>
 </ResourceDictionary>

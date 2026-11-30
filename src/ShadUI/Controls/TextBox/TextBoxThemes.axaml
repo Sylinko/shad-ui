@@ -241,13 +241,8 @@
     <Style Selector="^:focus /template/ shadui|SmoothBorder#RootBorder">
       <Setter Property="BorderBrush" Value="{DynamicResource PrimaryColor}"/>
     </Style>
-    <Style Selector="^:error">
-      <Style Selector="^/template/ shadui|SmoothBorder#RootBorder">
-        <Setter Property="BorderBrush" Value="{DynamicResource ErrorColor60}"/>
-      </Style>
-      <Style Selector="^/template/ TextBlock#PART_Label">
-        <Setter Property="Foreground" Value="{DynamicResource ErrorColor60}"/>
-      </Style>
+    <Style Selector="^:error /template/ shadui|SmoothBorder#RootBorder">
+      <Setter Property="BorderBrush" Value="{DynamicResource ErrorColor60}"/>
     </Style>
 
     <Style Selector="^ /template/ StackPanel">

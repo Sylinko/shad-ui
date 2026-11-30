@@ -126,13 +126,8 @@
     <Style Selector="^:pointerover /template/ shadui|SmoothBorder#Container">
       <Setter Property="BorderBrush" Value="{DynamicResource PrimaryColor}"/>
     </Style>
-    <Style Selector="^:error">
-      <Style Selector="^/template/ shadui|SmoothBorder#Container">
-        <Setter Property="BorderBrush" Value="{DynamicResource ErrorColor60}"/>
-      </Style>
-      <Style Selector="^/template/ TextBlock#Label">
-        <Setter Property="Foreground" Value="{DynamicResource ErrorColor60}"/>
-      </Style>
+    <Style Selector="^:error /template/ shadui|SmoothBorder#Container">
+      <Setter Property="BorderBrush" Value="{DynamicResource ErrorColor60}"/>
     </Style>
     <Style Selector="^:disabled /template/ shadui|SmoothBorder#Container">
       <Setter Property="Opacity" Value="0.5"/>

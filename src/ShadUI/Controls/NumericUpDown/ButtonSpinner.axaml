@@ -9,35 +9,28 @@
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="Template">
       <ControlTemplate>
-        <Panel>
-          <Border
-            Name="BaseBackground"
-            Background="{TemplateBinding Background}"
-            BorderBrush="{TemplateBinding BorderBrush}"
-            BorderThickness="{TemplateBinding BorderThickness}"
-            CornerRadius="{TemplateBinding CornerRadius}"
-            Opacity="1">
-            <Border.Transitions>
-              <Transitions>
-                <DoubleTransition
-                  Property="Opacity" Duration="0:0:0.20"/>
-              </Transitions>
-            </Border.Transitions>
-          </Border>
-          <Border
-            Name="HoverBackground"
-            Background="{DynamicResource GhostHoverColor}"
-            CornerRadius="{TemplateBinding CornerRadius}"
-            Opacity="0">
-            <Border.Transitions>
-              <Transitions>
-                <DoubleTransition
-                  Property="Opacity" Duration="0:0:0.20"/>
-              </Transitions>
-            </Border.Transitions>
-          </Border>
+        <shadui:SmoothBorder
+          x:Name="BackgroundBorder"
+          Padding="{TemplateBinding Padding}"
+          Background="{TemplateBinding Background}"
+          BorderBrush="{TemplateBinding BorderBrush}"
+          BorderThickness="{TemplateBinding BorderThickness}"
+          ClipToBounds="True"
+          CornerRadius="{TemplateBinding CornerRadius}"
+          TextElement.Foreground="{TemplateBinding Foreground}">
+          <shadui:SmoothBorder.Transitions>
+            <Transitions>
+              <TransformOperationsTransition
+                Property="RenderTransform" Duration="0:0:0.10"/>
+              <BrushTransition
+                Property="Background" Duration="0:0:0.15"/>
+              <BrushTransition
+                Property="TextElement.Foreground" Duration="0:0:0.15"/>
+            </Transitions>
+          </shadui:SmoothBorder.Transitions>
+
           <ContentPresenter
-            Name="ContentPresenter"
+            x:Name="ContentPresenter"
             Margin="{TemplateBinding Padding}"
             HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
             VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
@@ -50,20 +43,21 @@
               </Transitions>
             </ContentPresenter.Transitions>
           </ContentPresenter>
-        </Panel>
+        </shadui:SmoothBorder>
       </ControlTemplate>
     </Setter>
+
     <Style Selector="^:disabled">
-      <Setter Property="Opacity" Value="0.5"/>
+      <Setter Property="Opacity" Value="0.6"/>
     </Style>
-    <Style Selector="^:pointerover /template/ Border#HoverBackground">
-      <Setter Property="Opacity" Value="1"/>
+    <Style Selector="^:pointerover /template/ shadui|SmoothBorder#BackgroundBorder">
+      <Setter Property="Background" Value="{TemplateBinding shadui:ButtonAssist.HoverBackground}"/>
     </Style>
-    <Style Selector="^:pointerover /template/ Border#BaseBackground">
-      <Setter Property="Opacity" Value="0"/>
-    </Style>
-    <Style Selector="^:pressed /template/ ContentPresenter#ContentPresenter">
+    <Style Selector="^:pressed:not(.NoScale) /template/ shadui|SmoothBorder#BackgroundBorder">
       <Setter Property="RenderTransform" Value="scale(0.95, 0.95)"/>
+    </Style>
+    <Style Selector="^:pressed.NoScale /template/ shadui|SmoothBorder#BackgroundBorder">
+      <Setter Property="Background" Value="{TemplateBinding shadui:ButtonAssist.PressedBackground}"/>
     </Style>
   </ControlTheme>
   <ControlTheme
@@ -79,8 +73,8 @@
     <Setter Property="Template">
       <ControlTemplate>
         <Panel>
-          <Border
-            Name="border"
+          <shadui:SmoothBorder
+            x:Name="Container"
             Margin="{TemplateBinding Padding}"
             HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
             VerticalAlignment="{TemplateBinding VerticalAlignment}"
@@ -93,15 +87,15 @@
               CornerRadius="{TemplateBinding CornerRadius}">
               <DockPanel>
                 <StackPanel
-                  Name="SpinnerPanel" DockPanel.Dock="Right"
+                  x:Name="SpinnerPanel" DockPanel.Dock="Right"
                   IsVisible="{TemplateBinding ShowButtonSpinner}"
                   Orientation="Horizontal" TabIndex="2">
                   <Rectangle
-                    Name="LeftBorder" Width="1"
+                    x:Name="LeftBorder" Width="1"
                     HorizontalAlignment="Center"
                     Fill="{DynamicResource BorderColor}"/>
                   <RepeatButton
-                    Name="PART_IncreaseButton"
+                    x:Name="PART_IncreaseButton"
                     IsTabStop="{TemplateBinding IsTabStop}"
                     Theme="{StaticResource SpinnerRepeatButton}">
                     <Path
@@ -115,7 +109,7 @@
                     Width="1" HorizontalAlignment="Center"
                     Fill="{DynamicResource BorderColor}"/>
                   <RepeatButton
-                    Name="PART_DecreaseButton"
+                    x:Name="PART_DecreaseButton"
                     IsTabStop="{TemplateBinding IsTabStop}"
                     Theme="{StaticResource SpinnerRepeatButton}">
                     <Path
@@ -126,12 +120,12 @@
                       Stretch="Uniform"/>
                   </RepeatButton>
                   <Rectangle
-                    Name="RightBorder" Width="1"
+                    x:Name="RightBorder" Width="1"
                     HorizontalAlignment="Center"
                     Fill="{DynamicResource BorderColor}"/>
                 </StackPanel>
                 <ContentPresenter
-                  Name="ContentPresenter"
+                  x:Name="ContentPresenter"
                   Padding="{TemplateBinding Padding}"
                   HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                   VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
@@ -140,7 +134,7 @@
                   TabIndex="1"/>
               </DockPanel>
             </Border>
-          </Border>
+          </shadui:SmoothBorder>
         </Panel>
       </ControlTemplate>
     </Setter>
@@ -166,7 +160,7 @@
         <Setter Property="IsVisible" Value="False"/>
       </Style>
     </Style>
-    <Style Selector="^:not(:error):pointerover /template/ Border#border">
+    <Style Selector="^:not(:error):pointerover /template/ shadui|SmoothBorder#Container">
       <Setter Property="Transitions">
         <Setter.Value>
           <Transitions>
@@ -177,7 +171,7 @@
       </Setter>
       <Setter Property="BorderBrush" Value="{DynamicResource PrimaryColor}"/>
     </Style>
-    <Style Selector="^:not(:error):focus-within /template/ Border#border">
+    <Style Selector="^:not(:error):focus-within /template/ shadui|SmoothBorder#Container">
       <Setter Property="Transitions">
         <Setter.Value>
           <Transitions>
@@ -188,7 +182,7 @@
       </Setter>
       <Setter Property="BorderBrush" Value="{DynamicResource PrimaryColor}"/>
     </Style>
-    <Style Selector="^:error /template/ Border#border">
+    <Style Selector="^:error /template/ shadui|SmoothBorder#Container">
       <Setter Property="Transitions" Value="{x:Null}"/>
       <Setter Property="BorderBrush" Value="{DynamicResource ErrorColor60}"/>
     </Style>

@@ -45,6 +45,7 @@
     <Setter Property="Padding" Value="12,8"/>
     <Setter Property="FontSize" Value="{DynamicResource FontSizeM}"/>
     <Setter Property="CornerRadius" Value="{DynamicResource 2XlCornerRadius}"/>
+    <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="Background" Value="{DynamicResource BackgroundColor}"/>
     <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}"/>
     <Setter Property="VerticalContentAlignment" Value="Center"/>
@@ -63,7 +64,6 @@
           BorderThickness="{TemplateBinding BorderThickness}"
           ClipToBounds="True"
           CornerRadius="{TemplateBinding CornerRadius}"
-          Cursor="Hand"
           TextElement.Foreground="{TemplateBinding Foreground}">
           <shadui:SmoothBorder.Transitions>
             <Transitions>

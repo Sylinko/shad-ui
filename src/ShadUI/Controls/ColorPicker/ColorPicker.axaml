@@ -388,9 +388,6 @@
     </Style>
     <Style Selector="^:error">
       <Setter Property="BorderBrush" Value="{DynamicResource ErrorColor60}"/>
-      <Style Selector="^/template/ TextBlock#Label">
-        <Setter Property="Foreground" Value="{DynamicResource ErrorColor60}"/>
-      </Style>
       <Style Selector="^/template/ ToggleButton#DropDownButton">
         <Setter Property="BorderBrush" Value="{DynamicResource ErrorColor60}"/>
       </Style>

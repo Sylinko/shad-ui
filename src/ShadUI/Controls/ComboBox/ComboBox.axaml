@@ -224,9 +224,6 @@
       <Style Selector="^/template/ Path#Icon">
         <Setter Property="Fill" Value="{DynamicResource ErrorColor60}"/>
       </Style>
-      <Style Selector="^/template/ TextBlock#Label">
-        <Setter Property="Foreground" Value="{DynamicResource ErrorColor60}"/>
-      </Style>
     </Style>
     <Style Selector="^[IsEditable=true]">
       <Setter Property="IsTabStop" Value="False"/>

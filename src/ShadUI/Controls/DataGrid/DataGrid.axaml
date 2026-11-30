@@ -350,10 +350,8 @@
         </DataValidationErrors>
       </ControlTemplate>
     </Setter>
-    <Style Selector="^:error">
-      <Style Selector="^/template/ shadui|SmoothBorder#DataGridBorder">
-        <Setter Property="BorderBrush" Value="{DynamicResource ErrorColor60}"/>
-      </Style>
+    <Style Selector="^:error /template/ shadui|SmoothBorder#DataGridBorder">
+      <Setter Property="BorderBrush" Value="{DynamicResource ErrorColor60}"/>
     </Style>
   </ControlTheme>
   <ControlTheme

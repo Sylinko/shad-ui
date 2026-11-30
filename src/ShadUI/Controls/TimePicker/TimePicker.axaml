@@ -242,9 +242,6 @@
       <Style Selector="^/template/ PathIcon#PART_Icon">
         <Setter Property="Foreground" Value="{DynamicResource ErrorColor60}"/>
       </Style>
-      <Style Selector="^/template/ TextBlock#Label">
-        <Setter Property="Foreground" Value="{DynamicResource ErrorColor60}"/>
-      </Style>
     </Style>
   </ControlTheme>
 

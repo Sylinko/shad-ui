@@ -22,13 +22,13 @@
         <DockPanel LastChildFill="True">
           <ContentControl
             x:Name="InlineDataValidationContentControl" DockPanel.Dock="Bottom"
-            Margin="0,4,0,0"
+            Margin="6,4,6,0"
             Content="{CompiledBinding (DataValidationErrors.Errors)}"
             ContentTemplate="{TemplateBinding ErrorTemplate}"
             DataContext="{TemplateBinding Owner}"
             IsVisible="{CompiledBinding (DataValidationErrors.HasErrors)}"/>
           <ContentPresenter
-            Name="PART_ContentPresenter"
+            x:Name="PART_ContentPresenter"
             Padding="{TemplateBinding Padding}"
             Background="{TemplateBinding Background}"
             BorderThickness="{TemplateBinding BorderThickness}"
