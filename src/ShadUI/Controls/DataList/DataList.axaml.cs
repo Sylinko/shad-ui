@@ -20,6 +20,7 @@ public class DataList : ListBox
 
     /// <summary>
     /// Gets or sets the command to execute when the add button is clicked.
+    /// Provides the item index to insert after as the command parameter.
     /// </summary>
     public ICommand? AddCommand
     {
@@ -81,7 +82,9 @@ public class DataList : ListBox
     private void HandleAddButtonClick(object? sender, RoutedEventArgs e)
     {
         if (AddCommand is not { } addCommand) return;
-        if (!addCommand.CanExecute(null)) return;
-        addCommand.Execute(null);
+
+        var selectedIndex = SelectedIndex;
+        if (!addCommand.CanExecute(selectedIndex)) return;
+        addCommand.Execute(selectedIndex);
     }
 }

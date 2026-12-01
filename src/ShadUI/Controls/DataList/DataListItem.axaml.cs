@@ -18,11 +18,11 @@ public class DataListItem : ListBoxItem
 
         if (e.NameScope.Find<Button>("PART_RemoveButton") is { } removeButton)
         {
-            _removeButtonClickSubscription = removeButton.AddDisposableHandler(Button.ClickEvent, HandleAddButtonClick);
+            _removeButtonClickSubscription = removeButton.AddDisposableHandler(Button.ClickEvent, HandleRemoveButtonClick);
         }
     }
 
-    private void HandleAddButtonClick(object? sender, RoutedEventArgs e)
+    private void HandleRemoveButtonClick(object? sender, RoutedEventArgs e)
     {
         if (ItemsControl.ItemsControlFromItemContainer(this) is not DataList { RemoveCommand: { } removeCommand } dataList) return;
         var index = dataList.IndexFromContainer(this);
