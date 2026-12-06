@@ -105,7 +105,7 @@
     <Style Selector="^:pointerover /template/ shadui|SmoothBorder#BackgroundBorder">
       <Setter Property="Background" Value="{TemplateBinding shadui:ButtonAssist.HoverBackground}"/>
     </Style>
-    <Style Selector="^:pressed:not(.NoScale) /template/ shadui|SmoothBorder#BackgroundBorder">
+    <Style Selector="^:pressed:not(.NoScale) /template/ shadui|ButtonContentPresenter#PART_Container">
       <Setter Property="RenderTransform" Value="scale(0.95, 0.95)"/>
     </Style>
     <Style Selector="^:pressed.NoScale /template/ shadui|SmoothBorder#BackgroundBorder">
@@ -137,13 +137,6 @@
       <Setter Property="shadui:ButtonAssist.HoverBackground" Value="{DynamicResource SecondaryColor50}"/>
     </Style>
 
-    <!--  Destructive  -->
-    <Style Selector="^.Destructive">
-      <Setter Property="Background" Value="{DynamicResource DestructiveColor10}"/>
-      <Setter Property="Foreground" Value="{DynamicResource DestructiveColor}"/>
-      <Setter Property="shadui:ButtonAssist.HoverBackground" Value="{DynamicResource DestructiveColor50}"/>
-    </Style>
-
     <!--  Ghost  -->
     <Style Selector="^.Ghost">
       <Setter Property="BorderThickness" Value="0"/>
@@ -151,6 +144,12 @@
       <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
       <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}"/>
       <Setter Property="shadui:ButtonAssist.HoverBackground" Value="{DynamicResource GhostColor}"/>
+    </Style>
+
+    <!--  Destructive  -->
+    <Style Selector="^.Destructive">
+      <Setter Property="Foreground" Value="{DynamicResource DestructiveColor}"/>
+      <Setter Property="shadui:ButtonAssist.HoverBackground" Value="{DynamicResource DestructiveColor50}"/>
     </Style>
 
     <!--  Muted  -->

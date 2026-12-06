@@ -119,7 +119,7 @@
         <Setter Property="Background" Value="{DynamicResource TransparentColor}"/>
       </Style>
     </Style>
-    <Style Selector="^:pressed /template/ Panel#RootPanel">
+    <Style Selector="^:pressed /template/ StackPanel#PART_StackPanelContainer">
       <Setter Property="RenderTransform" Value="scale(0.95, 0.95)"/>
     </Style>
   </ControlTheme>

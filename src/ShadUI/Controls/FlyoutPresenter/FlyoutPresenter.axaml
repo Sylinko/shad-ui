@@ -8,6 +8,7 @@
     <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
     <Setter Property="BorderThickness" Value="{DynamicResource PopupBorderThickness}"/>
     <Setter Property="CornerRadius" Value="{DynamicResource 2XlCornerRadius}"/>
+    <Setter Property="Cursor" Value="Arrow"/>
     <Setter Property="Template">
       <ControlTemplate>
         <Border

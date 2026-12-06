@@ -51,10 +51,10 @@
           <shadui:ButtonContentPresenter
             x:Name="PART_Container"
             HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-            Spacing="6"
             Icon="{TemplateBinding shadui:ButtonAssist.Icon}"
             IconSize="{TemplateBinding shadui:ButtonAssist.IconSize}"
-            ShowProgress="{TemplateBinding shadui:ButtonAssist.ShowProgress}">
+            ShowProgress="{TemplateBinding shadui:ButtonAssist.ShowProgress}"
+            Spacing="6">
             <shadui:ButtonContentPresenter.Child>
               <ContentPresenter
                 HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -149,7 +149,7 @@
         <Setter Property="Background" Value="{TemplateBinding shadui:ButtonAssist.HoverBackground}"/>
       </Style>
     </Style>
-    <Style Selector="^:pressed:not(.NoScale) /template/ shadui|SmoothBorder#BackgroundBorder">
+    <Style Selector="^:pressed:not(.NoScale) /template/ shadui|ButtonContentPresenter#PART_Container">
       <Setter Property="RenderTransform" Value="scale(0.95, 0.95)"/>
     </Style>
     <Style Selector="^:checked">

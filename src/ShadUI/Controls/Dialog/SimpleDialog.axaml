@@ -64,6 +64,12 @@
               x:Name="ButtonContainer" DockPanel.Dock="Bottom"
               HorizontalAlignment="Right" Orientation="Horizontal"
               Spacing="8">
+              <StackPanel.Styles>
+                <Style Selector="Button.Destructive">
+                  <Setter Property="Background" Value="{DynamicResource DestructiveColor10}"/>
+                </Style>
+              </StackPanel.Styles>
+
               <Button
                 x:Name="PART_CancelButton" MinWidth="80"
                 shadui:ElementAssist.Classes="{TemplateBinding CancelButtonStyle, Converter={x:Static shadui:ButtonStyleConverters.ToClass}}"
