@@ -2,7 +2,6 @@
   xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
   <!--  basic colors  -->
-  <Color x:Key="TransparentColor">#00000000</Color>
   <Color x:Key="ForegroundColor">#FFFFFF</Color>
   <Color x:Key="ForegroundLeadColor">#A1A1AA</Color>
   <Color x:Key="BackgroundColor">#00000000</Color>

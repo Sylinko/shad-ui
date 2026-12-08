@@ -14,19 +14,14 @@
           Height="32" Background="Transparent"
           UseLayoutRounding="False">
           <Border
-            Height="20" VerticalAlignment="Center"
-            Background="{DynamicResource SwitchBackgroundColor}"
-            CornerRadius="{DynamicResource FullCornerRadius}"/>
-          <Border
-            x:Name="PART_CheckedTrack" Height="20"
+            x:Name="PART_Track" Height="20"
             VerticalAlignment="Center"
-            Background="{DynamicResource PrimaryColor}"
-            CornerRadius="{DynamicResource FullCornerRadius}"
-            Opacity="0">
+            Background="{DynamicResource SwitchBackgroundColor}"
+            CornerRadius="{DynamicResource FullCornerRadius}">
             <Border.Transitions>
               <Transitions>
-                <DoubleTransition
-                  Property="Opacity" Duration="0:0:0.15"/>
+                <BrushTransition
+                  Property="Background" Duration="0:0:0.15"/>
               </Transitions>
             </Border.Transitions>
           </Border>
@@ -60,9 +55,9 @@
             </Border>
           </shadui:SwitchThumbPresenter>
           <PathIcon
-            x:Name="PART_Loading" HorizontalAlignment="Center"
+            x:Name="PART_Loading" Width="14"
+            Height="14" HorizontalAlignment="Center"
             VerticalAlignment="Center"
-            Width="14" Height="14"
             Data="{StaticResource Spinner}"
             Foreground="{DynamicResource ForegroundColor}"
             IsHitTestVisible="False" Opacity="0">
@@ -77,8 +72,8 @@
       </ControlTemplate>
     </Setter>
 
-    <Style Selector="^:checked /template/ Border#PART_CheckedTrack">
-      <Setter Property="Opacity" Value="1"/>
+    <Style Selector="^:checked /template/ Border#PART_Track">
+      <Setter Property="Background" Value="{DynamicResource PrimaryColor}"/>
     </Style>
     <Style Selector="^:checked /template/ shadui|SwitchThumbPresenter#PART_ThumbPresenter">
       <Setter Property="Position" Value="1"/>
@@ -96,7 +91,8 @@
     <Style Selector="^:loading /template/ PathIcon#PART_Loading">
       <Setter Property="Opacity" Value="1"/>
       <Style.Animations>
-        <Animation IterationCount="Infinite" Duration="0:0:1">
+        <Animation
+          IterationCount="Infinite" Duration="0:0:1">
           <KeyFrame Cue="0%">
             <Setter Property="RotateTransform.Angle" Value="0"/>
           </KeyFrame>

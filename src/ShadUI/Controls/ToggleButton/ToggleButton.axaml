@@ -82,7 +82,7 @@
 
     <!--  Primary  -->
     <Style Selector="^.Primary">
-      <Setter Property="Background" Value="{DynamicResource TransparentColor}"/>
+      <Setter Property="Background" Value="Transparent"/>
       <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}"/>
       <Setter Property="shadui:ButtonAssist.HoverBackground" Value="{DynamicResource PrimaryColor25}"/>
       <Setter Property="shadui:ButtonAssist.HoverForeground" Value="{DynamicResource PrimaryForegroundColor}"/>
@@ -98,7 +98,7 @@
 
     <!--  Ghost  -->
     <Style Selector="^.Ghost">
-      <Setter Property="Background" Value="{DynamicResource TransparentColor}"/>
+      <Setter Property="Background" Value="Transparent"/>
       <Setter Property="BorderThickness" Value="0"/>
       <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}"/>
       <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>

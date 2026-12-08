@@ -40,96 +40,52 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Template">
       <ControlTemplate>
-        <Panel Name="RootPanel">
-          <Panel.Transitions>
+        <Border
+          Name="PART_BorderContainer"
+          Padding="{TemplateBinding Padding}"
+          Background="{TemplateBinding Background}"
+          BorderBrush="{TemplateBinding BorderBrush}"
+          BorderThickness="{TemplateBinding BorderThickness}"
+          ClipToBounds="True"
+          CornerRadius="{TemplateBinding CornerRadius}"
+          TextElement.Foreground="{TemplateBinding Foreground}">
+          <Border.Transitions>
             <Transitions>
-              <TransformOperationsTransition
-                Property="RenderTransform" Duration="0:0:0.10"/>
+              <BrushTransition
+                Property="Background" Duration="0:0:0.15"/>
+              <BrushTransition
+                Property="TextElement.Foreground" Duration="0:0:0.15"/>
             </Transitions>
-          </Panel.Transitions>
-          <Border
-            Name="BaseBackground"
-            Background="{TemplateBinding Background}"
-            BorderBrush="{TemplateBinding BorderBrush}"
-            BorderThickness="{TemplateBinding BorderThickness}"
-            CornerRadius="{TemplateBinding CornerRadius}"
-            Opacity="1">
-            <Border.Transitions>
+          </Border.Transitions>
+          <ContentPresenter
+            Name="PART_ContentPresenter"
+            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+            Content="{TemplateBinding Content}"
+            RecognizesAccessKey="True">
+            <ContentPresenter.Transitions>
               <Transitions>
-                <DoubleTransition
-                  Property="Opacity" Duration="0:0:0.20"/>
+                <TransformOperationsTransition
+                  Property="RenderTransform" Duration="0:0:0.10"/>
               </Transitions>
-            </Border.Transitions>
-          </Border>
-          <Border
-            Name="HoverBackground"
-            Background="{DynamicResource BorderColor}"
-            CornerRadius="{TemplateBinding CornerRadius}"
-            Opacity="0">
-            <Border.Transitions>
-              <Transitions>
-                <DoubleTransition
-                  Property="Opacity" Duration="0:0:0.20"/>
-              </Transitions>
-            </Border.Transitions>
-          </Border>
-          <Border
-            Name="SelectBackground"
-            Background="{DynamicResource PrimaryColor}"
-            CornerRadius="{TemplateBinding CornerRadius}"
-            Opacity="0">
-            <Border.Transitions>
-              <Transitions>
-                <DoubleTransition
-                  Property="Opacity" Duration="0:0:0.20"/>
-              </Transitions>
-            </Border.Transitions>
-          </Border>
-          <Border
-            Name="PART_BorderContainer" Background="Transparent"
-            ClipToBounds="True"
-            CornerRadius="{TemplateBinding CornerRadius}"
-            TextElement.Foreground="{TemplateBinding Foreground}">
-            <ContentPresenter
-              Name="PART_ContentPresenter"
-              Padding="{TemplateBinding Padding}"
-              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
-              Content="{TemplateBinding Content}"
-              RecognizesAccessKey="True"
-              TextElement.Foreground="{TemplateBinding Foreground}"/>
-          </Border>
-        </Panel>
+            </ContentPresenter.Transitions>
+          </ContentPresenter>
+        </Border>
       </ControlTemplate>
     </Setter>
-    <Style Selector="^:pressed /template/ Panel#RootPanel">
+    <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="RenderTransform" Value="scale(0.95, 0.95)"/>
+    </Style>
+
+    <Style Selector="^:pointerover:not(:checked) /template/ Border#PART_BorderContainer">
+      <Setter Property="Background" Value="{DynamicResource BorderColor}"/>
     </Style>
 
     <Style Selector="^:checked">
       <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundColor}"/>
-    </Style>
-    <Style Selector="^:checked /template/ Border#BaseBackground">
-      <Setter Property="Opacity" Value="0"/>
-    </Style>
-    <Style Selector="^:checked /template/ Border#HoverBackground">
-      <Setter Property="Opacity" Value="0"/>
-    </Style>
-    <Style Selector="^:checked /template/ Border#SelectBackground">
-      <Setter Property="Opacity" Value="1"/>
-    </Style>
-
-    <Style Selector="^:pointerover:not(:checked)">
-      <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}"/>
-    </Style>
-    <Style Selector="^:pointerover:not(:checked) /template/ Border#BaseBackground">
-      <Setter Property="Opacity" Value="0"/>
-    </Style>
-    <Style Selector="^:pointerover:not(:checked) /template/ Border#HoverBackground">
-      <Setter Property="Opacity" Value="1"/>
-    </Style>
-    <Style Selector="^:pointerover:not(:checked) /template/ Border#SelectBackground">
-      <Setter Property="Opacity" Value="0"/>
+      <Style Selector="^ /template/ Border#PART_BorderContainer">
+        <Setter Property="Background" Value="{DynamicResource PrimaryColor}"/>
+      </Style>
     </Style>
 
     <Style Selector="^:disabled">

@@ -103,7 +103,7 @@
         <Setter Property="IsFilled" Value="True"/>
       </Style>
       <Style Selector="^ /template/ Border#BackgroundBorder">
-        <Setter Property="Background" Value="{DynamicResource TransparentColor}"/>
+        <Setter Property="Background" Value="Transparent"/>
       </Style>
     </Style>
     <Style Selector="^:checked[IsSelectionIndicatorSuppressed=False]">
@@ -116,7 +116,7 @@
         <Setter Property="IsFilled" Value="True"/>
       </Style>
       <Style Selector="^ /template/ Border#BackgroundBorder">
-        <Setter Property="Background" Value="{DynamicResource TransparentColor}"/>
+        <Setter Property="Background" Value="Transparent"/>
       </Style>
     </Style>
     <Style Selector="^:pressed /template/ StackPanel#PART_StackPanelContainer">

@@ -41,6 +41,7 @@
     <MergeResourceInclude Source="avares://ShadUI/Controls/Expander/Expander.axaml"/>
     <MergeResourceInclude Source="avares://ShadUI/Controls/FlyoutPresenter/FlyoutPresenter.axaml"/>
     <MergeResourceInclude Source="avares://ShadUI/Controls/HyperlinkButton/HyperlinkButton.axaml"/>
+    <MergeResourceInclude Source="avares://ShadUI/Controls/KeyGesturePresenter/KeyGesturePresenter.axaml"/>
     <MergeResourceInclude Source="avares://ShadUI/Controls/Dialog/SimpleDialog.axaml"/>
     <MergeResourceInclude Source="avares://ShadUI/Controls/Label/Label.axaml"/>
     <MergeResourceInclude Source="avares://ShadUI/Controls/ListBox/ListBoxThemes.axaml"/>

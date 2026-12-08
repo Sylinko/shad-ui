@@ -69,7 +69,7 @@
       <ControlTemplate>
         <shadui:SmoothBorder
           x:Name="BackgroundBorder"
-          Background="{DynamicResource TransparentColor}"
+          Background="Transparent"
           ClipToBounds="True"
           CornerRadius="{TemplateBinding CornerRadius}">
           <shadui:SmoothBorder.Transitions>

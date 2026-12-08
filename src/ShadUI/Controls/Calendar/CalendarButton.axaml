@@ -1,6 +1,6 @@
 ﻿<ResourceDictionary
-  xmlns:shadui="clr-namespace:ShadUI"
-  xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:shadui="clr-namespace:ShadUI">
   <Design.PreviewWith>
     <Panel
       Width="500" Height="500">
@@ -8,6 +8,7 @@
         HorizontalAlignment="Center" VerticalAlignment="Center"/>
     </Panel>
   </Design.PreviewWith>
+
   <ControlTheme
     x:Key="{x:Type CalendarButton}"
     TargetType="CalendarButton">
@@ -25,72 +26,49 @@
     <Setter Property="Focusable" Value="False"/>
     <Setter Property="Template">
       <ControlTemplate>
-        <Panel Name="RootPanel">
-          <Panel.Transitions>
+        <shadui:SmoothBorder
+          Name="BackgroundBorder"
+          Padding="{TemplateBinding Padding}"
+          Background="{TemplateBinding Background}"
+          BorderBrush="{TemplateBinding BorderBrush}"
+          BorderThickness="{TemplateBinding BorderThickness}"
+          CornerRadius="{TemplateBinding CornerRadius}"
+          Cursor="Hand"
+          TextElement.Foreground="{TemplateBinding Foreground}">
+          <shadui:SmoothBorder.Transitions>
             <Transitions>
-              <TransformOperationsTransition
-                Property="RenderTransform" Duration="0:0:0.10"/>
+              <BrushTransition
+                Property="Background" Duration="0:0:0.15"/>
+              <BrushTransition
+                Property="TextElement.Foreground" Duration="0:0:0.15"/>
             </Transitions>
-          </Panel.Transitions>
-          <shadui:SmoothBorder
-            Name="BaseBackground"
-            Background="{TemplateBinding Background}"
-            BorderBrush="{TemplateBinding BorderBrush}"
-            BorderThickness="{TemplateBinding BorderThickness}"
-            CornerRadius="{TemplateBinding CornerRadius}"
-            Opacity="1">
-            <shadui:SmoothBorder.Transitions>
-              <Transitions>
-                <DoubleTransition
-                  Property="Opacity" Duration="0:0:0.20"/>
-              </Transitions>
-            </shadui:SmoothBorder.Transitions>
-          </shadui:SmoothBorder>
-          <shadui:SmoothBorder
-            Name="HoverBackground"
-            Background="{DynamicResource GhostColor}"
-            CornerRadius="{TemplateBinding CornerRadius}"
-            Opacity="0">
-            <shadui:SmoothBorder.Transitions>
-              <Transitions>
-                <DoubleTransition
-                  Property="Opacity" Duration="0:0:0.20"/>
-              </Transitions>
-            </shadui:SmoothBorder.Transitions>
-          </shadui:SmoothBorder>
+          </shadui:SmoothBorder.Transitions>
           <ContentPresenter
             x:Name="ContentPresenter"
-            Margin="{TemplateBinding Padding}"
             HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
             VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
             Content="{TemplateBinding Content}"
             ContentTemplate="{TemplateBinding ContentTemplate}"
-            FontSize="{TemplateBinding FontSize}"
-            Foreground="{TemplateBinding Foreground}"/>
-        </Panel>
+            FontSize="{TemplateBinding FontSize}">
+            <ContentPresenter.Transitions>
+              <Transitions>
+                <TransformOperationsTransition
+                  Property="RenderTransform" Duration="0:0:0.10"/>
+              </Transitions>
+            </ContentPresenter.Transitions>
+          </ContentPresenter>
+        </shadui:SmoothBorder>
       </ControlTemplate>
     </Setter>
-    <Style Selector="^:pointerover /template/ shadui|SmoothBorder#HoverBackground">
-      <Setter Property="Opacity" Value="1"/>
+    <Style Selector="^:pointerover:not(:selected) /template/ shadui|SmoothBorder#BackgroundBorder">
+      <Setter Property="Background" Value="{DynamicResource GhostColor}"/>
     </Style>
-    <Style Selector="^:pointerover /template/ shadui|SmoothBorder#BaseBackground">
-      <Setter Property="Opacity" Value="0"/>
-    </Style>
-    <Style Selector="^:pressed /template/ Panel#RootPanel">
+    <Style Selector="^:pressed /template/ ContentPresenter#ContentPresenter">
       <Setter Property="RenderTransform" Value="scale(0.95, 0.95)"/>
-    </Style>
-    <Style Selector="^:pointerover /template/ Panel#RootPanel">
-      <Setter Property="Cursor" Value="Hand"/>
     </Style>
     <Style Selector="^:selected">
       <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundColor}"/>
       <Setter Property="Background" Value="{DynamicResource PrimaryColor}"/>
-      <Style Selector="^ /template/ shadui|SmoothBorder#BaseBackground">
-        <Setter Property="Opacity" Value="1"/>
-      </Style>
-      <Style Selector="^ /template/ shadui|SmoothBorder#HoverBackground">
-        <Setter Property="Opacity" Value="0"/>
-      </Style>
     </Style>
     <Style Selector="^:inactive">
       <Setter Property="Opacity" Value="0.50"/>

@@ -15,7 +15,7 @@
       <ControlTemplate>
         <shadui:SmoothBorder
           x:Name="BackgroundBorder"
-          Background="{DynamicResource TransparentColor}"
+          Background="Transparent"
           BorderBrush="{TemplateBinding BorderBrush}"
           BorderThickness="{TemplateBinding BorderThickness}"
           CornerRadius="{TemplateBinding CornerRadius}">

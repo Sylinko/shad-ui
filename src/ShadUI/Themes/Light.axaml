@@ -1,8 +1,7 @@
 ﻿<ResourceDictionary
   xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-  <!-- Warm neutral surfaces; keep opaque text separate from translucent overlays. -->
-  <Color x:Key="TransparentColor">#00FFFFFF</Color>
+  <!--  Warm neutral surfaces; keep opaque text separate from translucent overlays.  -->
   <Color x:Key="ForegroundColor">#101014</Color>
   <Color x:Key="ForegroundLeadColor">#4F4C55</Color>
   <Color x:Key="BackgroundColor">#00FFFFFF</Color>
@@ -53,7 +52,7 @@
   <Color x:Key="ErrorColor5">#0DB4232E</Color>
 
   <!--  specific control colors  -->
-  <!-- Inputs stay raised while selections and secondary panels remain sunken. -->
+  <!--  Inputs stay raised while selections and secondary panels remain sunken.  -->
   <Color x:Key="InputBackgroundColor">#FBFAF7</Color>
   <Color x:Key="BadgeForegroundColor">#FDFCF9</Color>
   <Color x:Key="BusyAreaOverlayColor">#F5F3EE</Color>

@@ -6,44 +6,47 @@
     <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
     <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}"/>
     <Setter Property="CornerRadius" Value="{DynamicResource LgCornerRadius}"/>
-    <Setter Property="Background" Value="{DynamicResource GhostHoverColor}"/>
+    <Setter Property="Background" Value="Transparent"/>
     <Setter Property="HorizontalContentAlignment" Value="Center"/>
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Template">
       <ControlTemplate>
-        <Panel Name="RootPanel">
-          <Panel.Transitions>
+        <shadui:SmoothBorder
+          x:Name="BackgroundBorder"
+          Padding="{TemplateBinding Padding}"
+          Background="{TemplateBinding Background}"
+          BorderBrush="{TemplateBinding BorderBrush}"
+          BorderThickness="{TemplateBinding BorderThickness}"
+          CornerRadius="{TemplateBinding CornerRadius}">
+          <shadui:SmoothBorder.Transitions>
             <Transitions>
-              <TransformOperationsTransition
-                Property="RenderTransform" Duration="0:0:0.10"/>
+              <BrushTransition
+                Property="Background" Duration="0:0:0.15"/>
             </Transitions>
-          </Panel.Transitions>
-          <Border
-            Name="HoverBackground"
-            Background="{TemplateBinding Background}"
-            CornerRadius="{TemplateBinding CornerRadius}"
-            Opacity="0">
-            <Border.Transitions>
-              <Transitions>
-                <DoubleTransition
-                  Property="Opacity" Duration="0:0:0.20"/>
-              </Transitions>
-            </Border.Transitions>
-          </Border>
+          </shadui:SmoothBorder.Transitions>
           <ContentPresenter
-            Padding="{TemplateBinding Padding}"
-            Content="{TemplateBinding Content}"/>
-        </Panel>
+            x:Name="PART_ContentPresenter"
+            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+            Content="{TemplateBinding Content}">
+            <ContentPresenter.Transitions>
+              <Transitions>
+                <TransformOperationsTransition
+                  Property="RenderTransform" Duration="0:0:0.10"/>
+              </Transitions>
+            </ContentPresenter.Transitions>
+          </ContentPresenter>
+        </shadui:SmoothBorder>
       </ControlTemplate>
     </Setter>
-    <Style Selector="^:pressed /template/ Panel#RootPanel">
+    <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="RenderTransform" Value="scale(0.95, 0.95)"/>
     </Style>
-    <Style Selector="^:checked /template/ Border#HoverBackground">
-      <Setter Property="Opacity" Value="1"/>
+    <Style Selector="^:pointerover /template/ shadui|SmoothBorder#BackgroundBorder">
+      <Setter Property="Background" Value="{DynamicResource GhostHoverColor50}"/>
     </Style>
-    <Style Selector="^:pointerover /template/ Border#HoverBackground">
-      <Setter Property="Opacity" Value="0.7"/>
+    <Style Selector="^:checked /template/ shadui|SmoothBorder#BackgroundBorder">
+      <Setter Property="Background" Value="{DynamicResource GhostHoverColor}"/>
     </Style>
     <Style Selector="^:disabled">
       <Setter Property="Opacity" Value="0.50"/>
@@ -109,9 +112,8 @@
               Content="{TemplateBinding Footer}"/>
 
             <shadui:SmoothBorder
-              x:Name="PART_ItemsBorder"
-              VerticalAlignment="Top"
-              Background="{DynamicResource TransparentColor}"
+              x:Name="PART_ItemsBorder" VerticalAlignment="Top"
+              Background="Transparent"
               CornerRadius="{TemplateBinding CornerRadius}">
               <shadui:SmoothBorder.Transitions>
                 <Transitions>

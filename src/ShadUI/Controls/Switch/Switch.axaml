@@ -71,23 +71,16 @@
               HorizontalAlignment="Left" VerticalAlignment="Top"
               RowDefinitions="6,Auto,6" UseLayoutRounding="False">
               <Border
-                Grid.Row="1" Grid.Column="0"
-                Width="36" Height="20"
-                Background="{DynamicResource SwitchBackgroundColor}"
-                BorderThickness="0"
-                CornerRadius="{DynamicResource FullCornerRadius}"/>
-              <Border
                 x:Name="SwitchBackground" Grid.Row="1"
                 Grid.Column="0" Width="36"
                 Height="20"
-                Background="{DynamicResource PrimaryColor}"
+                Background="{DynamicResource SwitchBackgroundColor}"
                 BorderThickness="0" ClipToBounds="True"
-                CornerRadius="{DynamicResource FullCornerRadius}"
-                Opacity="0">
+                CornerRadius="{DynamicResource FullCornerRadius}">
                 <Border.Transitions>
                   <Transitions>
-                    <DoubleTransition
-                      Property="Opacity" Duration="0:0:0.2"/>
+                    <BrushTransition
+                      Property="Background" Duration="0:0:0.2"/>
                   </Transitions>
                 </Border.Transitions>
               </Border>
@@ -108,8 +101,9 @@
                   </shadui:SwitchThumbPresenter.Transitions>
                   <Border
                     x:Name="SwitchKnob" Width="16"
+                    Height="16"
                     Background="{DynamicResource SwitchForegroundColor}"
-                    Height="16" ClipToBounds="True"
+                    ClipToBounds="True"
                     CornerRadius="{DynamicResource FullCornerRadius}">
                     <Border.Transitions>
                       <Transitions>
@@ -142,10 +136,6 @@
       </Style>
     </Style>
 
-    <Style Selector="^:disabled /template/ Border#SwitchBackground">
-      <Setter Property="Background" Value="{DynamicResource PrimaryColor50}"/>
-    </Style>
-
     <Style Selector="^:unchecked">
       <Style Selector="^ /template/ Border#SwitchKnob">
         <Setter Property="Width" Value="16"/>
@@ -159,10 +149,10 @@
     </Style>
 
     <Style Selector="^:checked">
-      <Style Selector="^/template/ Border#SwitchBackground">
-        <Setter Property="Opacity" Value="1"/>
+      <Style Selector="^ /template/ Border#SwitchBackground">
+        <Setter Property="Background" Value="{DynamicResource PrimaryColor}"/>
       </Style>
-      <Style Selector="^/template/ Border#SwitchKnob">
+      <Style Selector="^ /template/ Border#SwitchKnob">
         <Setter Property="Width" Value="16"/>
       </Style>
       <Style Selector="^ /template/ ContentPresenter#PART_OffContentPresenter">
@@ -171,6 +161,10 @@
       <Style Selector="^ /template/ ContentPresenter#PART_OnContentPresenter">
         <Setter Property="IsVisible" Value="True"/>
       </Style>
+    </Style>
+
+    <Style Selector="^:checked:disabled /template/ Border#SwitchBackground">
+      <Setter Property="Background" Value="{DynamicResource PrimaryColor50}"/>
     </Style>
 
     <Style Selector="^:pressed /template/ Border#SwitchKnob">

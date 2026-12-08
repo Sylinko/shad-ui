@@ -140,7 +140,7 @@
     <!--  Ghost  -->
     <Style Selector="^.Ghost">
       <Setter Property="BorderThickness" Value="0"/>
-      <Setter Property="Background" Value="{DynamicResource TransparentColor}"/>
+      <Setter Property="Background" Value="Transparent"/>
       <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
       <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}"/>
       <Setter Property="shadui:ButtonAssist.HoverBackground" Value="{DynamicResource GhostColor}"/>

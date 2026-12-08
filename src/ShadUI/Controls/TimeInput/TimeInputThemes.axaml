@@ -22,6 +22,7 @@
       </StackPanel>
     </Border>
   </Design.PreviewWith>
+
   <ControlTheme
     x:Key="ToggleButtonTheme" TargetType="ToggleButton">
     <Setter Property="Padding" Value="8,0"/>
@@ -35,60 +36,42 @@
     <Setter Property="HorizontalContentAlignment" Value="Center"/>
     <Setter Property="Template">
       <ControlTemplate>
-        <Panel>
-          <Border
-            Name="Background"
-            Background="{DynamicResource GhostColor}"
-            CornerRadius="{TemplateBinding CornerRadius}"
-            Opacity="0">
-            <Border.Transitions>
+        <Border
+          Name="RootBorder"
+          Padding="{TemplateBinding Padding}"
+          Background="{TemplateBinding Background}"
+          BorderBrush="{TemplateBinding BorderBrush}"
+          BorderThickness="{TemplateBinding BorderThickness}"
+          CornerRadius="{TemplateBinding CornerRadius}"
+          TextElement.Foreground="{TemplateBinding Foreground}">
+          <Border.Transitions>
+            <Transitions>
+              <BrushTransition
+                Property="Background" Duration="0:0:0.15"/>
+            </Transitions>
+          </Border.Transitions>
+          <ContentPresenter
+            Name="PART_ContentPresenter"
+            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+            Content="{TemplateBinding Content}"
+            FontSize="{TemplateBinding FontSize}"
+            FontWeight="SemiBold" RecognizesAccessKey="True">
+            <ContentPresenter.Transitions>
               <Transitions>
-                <DoubleTransition
-                  Property="Opacity" Duration="0:0:0.20"/>
+                <TransformOperationsTransition
+                  Property="RenderTransform" Duration="0:0:0.10"/>
               </Transitions>
-            </Border.Transitions>
-          </Border>
-          <Border
-            Name="RootBorder"
-            Padding="{TemplateBinding Padding}"
-            Background="{TemplateBinding Background}"
-            BorderBrush="{TemplateBinding BorderBrush}"
-            BorderThickness="{TemplateBinding BorderThickness}"
-            CornerRadius="{TemplateBinding CornerRadius}"
-            TextElement.Foreground="{TemplateBinding Foreground}">
-            <Border.Transitions>
-              <Transitions>
-                <DoubleTransition
-                  Property="Opacity" Duration="0:0:0.20"/>
-              </Transitions>
-            </Border.Transitions>
-            <ContentPresenter
-              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
-              Content="{TemplateBinding Content}"
-              FontSize="{TemplateBinding FontSize}"
-              FontWeight="SemiBold" RecognizesAccessKey="True"/>
-          </Border>
-        </Panel>
+            </ContentPresenter.Transitions>
+          </ContentPresenter>
+        </Border>
       </ControlTemplate>
     </Setter>
-    <Style Selector="^ /template/ TextBlock">
-      <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}"/>
+    <Style Selector="^:pointerover /template/ Border#RootBorder">
+      <Setter Property="Background" Value="{DynamicResource GhostColor}"/>
     </Style>
-    <Style Selector="^ /template/ ContentPresenter">
-      <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}"/>
-    </Style>
-    <Style Selector="^:pointerover /template/ Border#Background">
-      <Setter Property="Opacity" Value="1"/>
-    </Style>
-    <Style Selector="^:pressed">
-      <Style Selector="^ /template/ Border">
-        <Setter Property="RenderTransform">
-          <Setter.Value>
-            <ScaleTransform ScaleX="0.95" ScaleY="0.95"/>
-          </Setter.Value>
-        </Setter>
-      </Style>
+    <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="RenderTransform" Value="scale(0.95, 0.95)"/>
     </Style>
     <Style Selector="^[IsChecked=True]">
       <Setter Property="Content" Value="PM"/>

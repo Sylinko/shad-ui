@@ -134,6 +134,34 @@ public class SmoothBorder : Control, ICustomHitTest
             ClipToBoundsModeProperty,
             ClipToBoundsProperty,
             CornerRadiusProperty);
+
+        BackdropEffectProperty.OverrideMetadata<SmoothBorder>(
+            new StyledPropertyMetadata<IEffect?>(coerce: BackdropEffectProxy));
+        BackdropEffectBoundsSourceProperty.OverrideMetadata<SmoothBorder>(
+            new StyledPropertyMetadata<BackdropEffectBoundsSource>(coerce: BackdropEffectBoundsSourceProxy));
+        BackdropEffectCacheProperty.OverrideMetadata<SmoothBorder>(
+            new StyledPropertyMetadata<BackdropEffectCache?>(coerce: BackdropEffectCacheProxy));
+
+        IEffect? BackdropEffectProxy(AvaloniaObject sender, IEffect? value)
+        {
+            if (sender is not SmoothBorder self) return value;
+            self._contentHost.SetValue(BackdropEffectProperty, value);
+            return null;
+        }
+
+        BackdropEffectBoundsSource BackdropEffectBoundsSourceProxy(AvaloniaObject sender, BackdropEffectBoundsSource value)
+        {
+            if (sender is not SmoothBorder self) return value;
+            self._contentHost.SetValue(BackdropEffectBoundsSourceProperty, value);
+            return default;
+        }
+
+        BackdropEffectCache? BackdropEffectCacheProxy(AvaloniaObject sender, BackdropEffectCache? value)
+        {
+            if (sender is not SmoothBorder self) return value;
+            self._contentHost.SetValue(BackdropEffectCacheProperty, value);
+            return null;
+        }
     }
 
     public SmoothBorder()
@@ -488,7 +516,7 @@ public class SmoothBorder : Control, ICustomHitTest
         {
             ctx.SetFillRule(FillRule.EvenOdd);
             var outer = bounds.Inflate(inflate + 1);
-            ctx.BeginFigure(outer.TopLeft, true);
+            ctx.BeginFigure(outer.TopLeft);
             ctx.LineTo(outer.TopRight);
             ctx.LineTo(outer.BottomRight);
             ctx.LineTo(outer.BottomLeft);
@@ -602,9 +630,7 @@ public class SmoothBorder : Control, ICustomHitTest
 
             case ClipToBoundsMode.FastInner:
                 _contentHost.Clip = null;
-                _contentHost.CornerRadius = InsetCornerRadiusConservative(
-                    outerRadius,
-                    GetLayoutThickness());
+                _contentHost.CornerRadius = InsetCornerRadiusConservative(outerRadius, GetLayoutThickness());
                 _contentHost.ClipToBounds = true;
                 break;
 

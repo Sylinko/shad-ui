@@ -1,6 +1,6 @@
 ﻿<ResourceDictionary
   xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-  xmlns:converters="clr-namespace:Avalonia.Controls.Converters;assembly=Avalonia.Controls" xmlns:shadui="clr-namespace:ShadUI">
+  xmlns:shadui="clr-namespace:ShadUI">
   <Design.PreviewWith>
     <MenuItem
       Header="Menu Item"
@@ -8,7 +8,6 @@
       InputGesture="Ctrl+Shift+M"/>
   </Design.PreviewWith>
 
-  <converters:PlatformKeyGestureConverter x:Key="KeyGestureConverter"/>
   <ControlTheme
     x:Key="{x:Type MenuItem}"
     TargetType="MenuItem">
@@ -20,111 +19,109 @@
     <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}"/>
     <Setter Property="shadui:MenuItemAssist.Label" Value="{x:Null}"/>
     <Setter Property="shadui:MenuItemAssist.HoverBackground" Value="{DynamicResource GhostColor}"/>
-    <Setter Property="Transitions">
-      <Setter.Value>
-        <Transitions>
-          <BrushTransition
-            Property="Background" Duration="0:0:0.20"/>
-        </Transitions>
-      </Setter.Value>
-    </Setter>
     <Setter Property="Template">
       <ControlTemplate>
-        <Panel Margin="4,2">
-          <shadui:SmoothBorder
-            x:Name="BackgroundBorder"
-            Background="{TemplateBinding Background}"
-            BorderBrush="{TemplateBinding BorderBrush}"
-            BorderThickness="{TemplateBinding BorderThickness}"
-            ClipToBounds="True"
-            CornerRadius="{TemplateBinding CornerRadius}">
-            <shadui:SmoothBorder.Transitions>
-              <Transitions>
-                <BrushTransition
-                  Property="Background" Duration="0:0:0.15"/>
-              </Transitions>
-            </shadui:SmoothBorder.Transitions>
+        <Border
+          x:Name="PART_LayoutRoot" Padding="4,2"
+          Background="Transparent">
+          <Panel>
+            <shadui:SmoothBorder
+              x:Name="BackgroundBorder"
+              Background="{TemplateBinding Background}"
+              BorderBrush="{TemplateBinding BorderBrush}"
+              BorderThickness="{TemplateBinding BorderThickness}"
+              ClipToBounds="True"
+              CornerRadius="{TemplateBinding CornerRadius}">
+              <shadui:SmoothBorder.Transitions>
+                <Transitions>
+                  <BrushTransition
+                    Property="Background" Duration="0:0:0.15"/>
+                </Transitions>
+              </shadui:SmoothBorder.Transitions>
 
-            <Grid
-              Margin="{TemplateBinding Padding}"
-              ColumnSpacing="6">
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition
-                  Width="Auto" SharedSizeGroup="A"/>
-                <ColumnDefinition
-                  Width="Auto" SharedSizeGroup="B"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-              </Grid.ColumnDefinitions>
+              <Grid
+                Margin="{TemplateBinding Padding}"
+                ColumnSpacing="6">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition
+                    Width="Auto" SharedSizeGroup="A"/>
+                  <ColumnDefinition
+                    Width="Auto" SharedSizeGroup="B"/>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="Auto"/>
+                  <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
 
-              <PathIcon
-                x:Name="PART_Check" Grid.Column="0"
-                Width="14" Height="14"
-                VerticalAlignment="Center"
-                Data="{x:Static shadui:Icons.Check}"
-                Foreground="{DynamicResource PrimaryColor}"
-                IsVisible="{TemplateBinding IsChecked}"/>
-              <ContentPresenter
-                x:Name="PART_Icon" Grid.Column="1"
-                Height="16" HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-                Content="{TemplateBinding Icon}"
-                IsVisible="{TemplateBinding Icon, Converter={x:Static ObjectConverters.IsNotNull}}"/>
-              <ContentPresenter
-                x:Name="PART_HeaderPresenter" Grid.Column="2"
-                HorizontalAlignment="Left" VerticalAlignment="Center"
-                Content="{TemplateBinding Header}"/>
-              <PathIcon
-                x:Name="PART_RightArrow" Grid.Column="3"
-                Width="10" Height="10"
-                Margin="8,0,0,0" HorizontalAlignment="Right"
-                VerticalAlignment="Center"
-                Data="{x:Static shadui:Icons.ChevronRight}"
-                Foreground="{DynamicResource ForegroundColor}"/>
-              <TextBlock
-                x:Name="PART_InputGestureT" Grid.Column="4"
-                VerticalAlignment="Center"
-                FontSize="{DynamicResource FontSizeS}"
-                IsVisible="{TemplateBinding InputGesture, Converter={x:Static ObjectConverters.IsNotNull}}"
-                Opacity="0.5"
-                Text="{TemplateBinding InputGesture, Converter={StaticResource KeyGestureConverter}}"/>
-            </Grid>
-          </shadui:SmoothBorder>
+                <PathIcon
+                  x:Name="PART_Check" Grid.Column="0"
+                  Width="14" Height="14"
+                  VerticalAlignment="Center"
+                  Data="{x:Static shadui:Icons.Check}"
+                  Foreground="{DynamicResource PrimaryColor}"
+                  IsVisible="{TemplateBinding IsChecked}"/>
+                <ContentPresenter
+                  x:Name="PART_Icon" Grid.Column="1"
+                  Height="16" HorizontalAlignment="Center"
+                  VerticalAlignment="Center"
+                  Content="{TemplateBinding Icon}"
+                  IsVisible="{TemplateBinding Icon, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+                <ContentPresenter
+                  x:Name="PART_HeaderPresenter" Grid.Column="2"
+                  HorizontalAlignment="Left" VerticalAlignment="Center"
+                  Content="{TemplateBinding Header}"/>
+                <PathIcon
+                  x:Name="PART_RightArrow" Grid.Column="3"
+                  Width="10" Height="10"
+                  Margin="8,0,0,0" HorizontalAlignment="Right"
+                  VerticalAlignment="Center"
+                  Data="{x:Static shadui:Icons.ChevronRight}"
+                  Foreground="{DynamicResource ForegroundColor}"/>
+                <shadui:KeyGesturePresenter
+                  x:Name="PART_InputGesture" Classes="Compact"
+                  Grid.Column="4" Margin="8,0,0,0"
+                  Padding="5,1" HorizontalAlignment="Right"
+                  VerticalAlignment="Center"
+                  Background="{DynamicResource GhostHoverColor50}"
+                  Foreground="{DynamicResource MutedColor}"
+                  Gesture="{TemplateBinding InputGesture}"
+                  IsVisible="{TemplateBinding InputGesture, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+              </Grid>
+            </shadui:SmoothBorder>
 
-          <!--  Menu items may be hosted by either Menu or MenuFlyoutPresenter.  -->
-          <Popup
-            x:Name="PART_Popup" HorizontalOffset="-24"
-            IsLightDismissEnabled="False"
-            IsOpen="{TemplateBinding IsSubMenuOpen, Mode=TwoWay}"
-            Opacity="0"
-            OverlayInputPassThroughElement="{CompiledBinding $parent[MenuBase]}"
-            Placement="RightEdgeAlignedTop" WindowManagerAddShadowHint="False">
-            <LayoutTransformControl
-              x:Name="LayoutTransform" RenderTransformOrigin="0%,0%">
-              <shadui:SmoothBorder
-                Margin="24,4,6,8"
-                Background="{DynamicResource PopupBackgroundColor}"
-                BorderBrush="{DynamicResource BorderColor}"
-                BorderThickness="{DynamicResource PopupBorderThickness}"
-                BoxShadow="{DynamicResource Shadow}"
-                CornerRadius="{DynamicResource 2XlCornerRadius}">
-                <StackPanel Margin="0,3">
-                  <Border
-                    Padding="16,8"
-                    IsVisible="{TemplateBinding shadui:MenuItemAssist.Label, Converter={x:Static ObjectConverters.IsNotNull}}">
-                    <ContentPresenter Content="{TemplateBinding shadui:MenuItemAssist.Label}"/>
-                  </Border>
-                  <ScrollViewer ClipToBounds="True">
-                    <ItemsPresenter
-                      x:Name="ItemsPresenter" Grid.IsSharedSizeScope="True"
-                      ItemsPanel="{TemplateBinding ItemsPanel}"/>
-                  </ScrollViewer>
-                </StackPanel>
-              </shadui:SmoothBorder>
-            </LayoutTransformControl>
-          </Popup>
-        </Panel>
+            <!--  Menu items may be hosted by either Menu or MenuFlyoutPresenter.  -->
+            <Popup
+              x:Name="PART_Popup" HorizontalOffset="-24"
+              IsLightDismissEnabled="False"
+              IsOpen="{TemplateBinding IsSubMenuOpen, Mode=TwoWay}"
+              Opacity="0"
+              OverlayInputPassThroughElement="{CompiledBinding $parent[MenuBase]}"
+              Placement="RightEdgeAlignedTop" WindowManagerAddShadowHint="False">
+              <LayoutTransformControl
+                x:Name="LayoutTransform" RenderTransformOrigin="0%,0%">
+                <shadui:SmoothBorder
+                  Margin="24,4,6,8"
+                  Background="{DynamicResource PopupBackgroundColor}"
+                  BorderBrush="{DynamicResource BorderColor}"
+                  BorderThickness="{DynamicResource PopupBorderThickness}"
+                  BoxShadow="{DynamicResource Shadow}"
+                  CornerRadius="{DynamicResource 2XlCornerRadius}">
+                  <StackPanel Margin="0,3">
+                    <Border
+                      Padding="16,8"
+                      IsVisible="{TemplateBinding shadui:MenuItemAssist.Label, Converter={x:Static ObjectConverters.IsNotNull}}">
+                      <ContentPresenter Content="{TemplateBinding shadui:MenuItemAssist.Label}"/>
+                    </Border>
+                    <ScrollViewer ClipToBounds="True">
+                      <ItemsPresenter
+                        x:Name="ItemsPresenter" Grid.IsSharedSizeScope="True"
+                        ItemsPanel="{TemplateBinding ItemsPanel}"/>
+                    </ScrollViewer>
+                  </StackPanel>
+                </shadui:SmoothBorder>
+              </LayoutTransformControl>
+            </Popup>
+          </Panel>
+        </Border>
       </ControlTemplate>
     </Setter>
     <Style Selector="^:disabled">
@@ -137,7 +134,7 @@
     <Style Selector="^:empty /template/ PathIcon#PART_RightArrow">
       <Setter Property="IsVisible" Value="False"/>
     </Style>
-    <Style Selector="^[FlowDirection=RightToLeft] /template/ Popup#Popup">
+    <Style Selector="^[FlowDirection=RightToLeft] /template/ Popup#PART_Popup">
       <Setter Property="HorizontalOffset" Value="25"/>
     </Style>
     <Style Selector="^:pointerover /template/ shadui|SmoothBorder#BackgroundBorder">

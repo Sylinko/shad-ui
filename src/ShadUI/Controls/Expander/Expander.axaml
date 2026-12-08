@@ -9,7 +9,7 @@
     <Setter Property="Background" Value="{DynamicResource CardBackgroundColor}"/>
     <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
     <Setter Property="CornerRadius" Value="{DynamicResource XlCornerRadius}"/>
-    <Setter Property="shadui:ExpanderAssist.HeaderBackground" Value="{DynamicResource TransparentColor}"/>
+    <Setter Property="shadui:ExpanderAssist.HeaderBackground" Value="Transparent"/>
     <Setter Property="shadui:ExpanderAssist.HeaderHoverBackground" Value="{DynamicResource SecondaryColor50}"/>
     <Setter Property="Template">
       <ControlTemplate TargetType="Expander">
@@ -126,7 +126,7 @@
     <!--  Ghost  -->
     <Style Selector="^.Ghost">
       <Setter Property="BorderThickness" Value="0"/>
-      <Setter Property="Background" Value="{DynamicResource TransparentColor}"/>
+      <Setter Property="Background" Value="Transparent"/>
       <Setter Property="Padding" Value="0"/>
     </Style>
   </ControlTheme>
