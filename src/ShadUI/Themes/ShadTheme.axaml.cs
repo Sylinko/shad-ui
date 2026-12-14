@@ -14,6 +14,7 @@ public class ShadTheme : Styles
 {
     static ShadTheme()
     {
+        PopupAssist.Initialize();
         ToolTip.ShowDelayProperty.ForceOverrideDefaultValue(typeof(Control), 50);
         ToolTip.PlacementProperty.ForceOverrideDefaultValue(typeof(Control), PlacementMode.Top);
         ToolTip.VerticalOffsetProperty.ForceOverrideDefaultValue(typeof(Control), 0d);

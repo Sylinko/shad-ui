@@ -93,32 +93,28 @@
               x:Name="PART_Popup" HorizontalOffset="-24"
               IsLightDismissEnabled="False"
               IsOpen="{TemplateBinding IsSubMenuOpen, Mode=TwoWay}"
-              Opacity="0"
               OverlayInputPassThroughElement="{CompiledBinding $parent[MenuBase]}"
               Placement="RightEdgeAlignedTop" WindowManagerAddShadowHint="False">
-              <LayoutTransformControl
-                x:Name="LayoutTransform" RenderTransformOrigin="0%,0%">
-                <shadui:SmoothBorder
-                  Margin="24,4,6,8"
-                  Background="{DynamicResource PopupBackgroundColor}"
-                  BorderBrush="{DynamicResource BorderColor}"
-                  BorderThickness="{DynamicResource PopupBorderThickness}"
-                  BoxShadow="{DynamicResource Shadow}"
-                  CornerRadius="{DynamicResource 2XlCornerRadius}">
-                  <StackPanel Margin="0,3">
-                    <Border
-                      Padding="16,8"
-                      IsVisible="{TemplateBinding shadui:MenuItemAssist.Label, Converter={x:Static ObjectConverters.IsNotNull}}">
-                      <ContentPresenter Content="{TemplateBinding shadui:MenuItemAssist.Label}"/>
-                    </Border>
-                    <ScrollViewer ClipToBounds="True">
-                      <ItemsPresenter
-                        x:Name="ItemsPresenter" Grid.IsSharedSizeScope="True"
-                        ItemsPanel="{TemplateBinding ItemsPanel}"/>
-                    </ScrollViewer>
-                  </StackPanel>
-                </shadui:SmoothBorder>
-              </LayoutTransformControl>
+              <shadui:SmoothBorder
+                Margin="24,4,6,8"
+                Background="{DynamicResource PopupBackgroundColor}"
+                BorderBrush="{DynamicResource BorderColor}"
+                BorderThickness="{DynamicResource PopupBorderThickness}"
+                BoxShadow="{DynamicResource Shadow}"
+                CornerRadius="{DynamicResource 2XlCornerRadius}">
+                <StackPanel Margin="0,3">
+                  <Border
+                    Padding="16,8"
+                    IsVisible="{TemplateBinding shadui:MenuItemAssist.Label, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <ContentPresenter Content="{TemplateBinding shadui:MenuItemAssist.Label}"/>
+                  </Border>
+                  <ScrollViewer ClipToBounds="True">
+                    <ItemsPresenter
+                      x:Name="ItemsPresenter" Grid.IsSharedSizeScope="True"
+                      ItemsPanel="{TemplateBinding ItemsPanel}"/>
+                  </ScrollViewer>
+                </StackPanel>
+              </shadui:SmoothBorder>
             </Popup>
           </Panel>
         </Border>
@@ -142,25 +138,6 @@
     </Style>
     <Style Selector="^:open /template/ shadui|SmoothBorder#BackgroundBorder">
       <Setter Property="Background" Value="{TemplateBinding shadui:MenuItemAssist.HoverBackground}"/>
-    </Style>
-
-    <Style Selector="^:open /template/ LayoutTransformControl#LayoutTransform">
-      <Style.Animations>
-        <Animation
-          Easing="SineEaseInOut" FillMode="Forward"
-          Duration="0:0:0.15">
-          <KeyFrame Cue="0%">
-            <Setter Property="ScaleTransform.ScaleY" Value="0.9"/>
-            <Setter Property="ScaleTransform.ScaleX" Value="0.9"/>
-            <Setter Property="Opacity" Value="0"/>
-          </KeyFrame>
-          <KeyFrame Cue="100%">
-            <Setter Property="ScaleTransform.ScaleY" Value="1"/>
-            <Setter Property="ScaleTransform.ScaleX" Value="1"/>
-            <Setter Property="Opacity" Value="1"/>
-          </KeyFrame>
-        </Animation>
-      </Style.Animations>
     </Style>
 
     <Style Selector="^.Destructive">

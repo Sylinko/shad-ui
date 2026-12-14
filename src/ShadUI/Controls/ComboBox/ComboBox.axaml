@@ -147,34 +147,33 @@
                     IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}"
                     PlacementTarget="{Binding #BackgroundBorder}"
                     VerticalOffset="5" WindowManagerAddShadowHint="False">
-                    <LayoutTransformControl
-                      x:Name="LayoutTransform" RenderTransformOrigin="50%, 0%">
-                      <shadui:SmoothBorder
-                        MinWidth="{Binding #BackgroundBorder.Bounds.Width}"
-                        Margin="{DynamicResource PopupCompactShadowMargin}"
-                        Background="{DynamicResource PopupBackgroundColor}"
-                        BorderBrush="{DynamicResource BorderColor}"
-                        BorderThickness="{DynamicResource PopupBorderThickness}"
-                        BoxShadow="{DynamicResource Shadow}"
-                        CornerRadius="{DynamicResource 2XlCornerRadius}">
-                        <DockPanel>
-                          <ContentPresenter
-                            DockPanel.Dock="Bottom"
-                            Content="{TemplateBinding shadui:ControlAssist.Footer}"/>
+                    <shadui:SmoothBorder
+                      MinWidth="{Binding #BackgroundBorder.Bounds.Width}"
+                      Margin="{DynamicResource PopupCompactShadowMargin}"
+                      Background="{DynamicResource PopupBackgroundColor}"
+                      BorderBrush="{DynamicResource BorderColor}"
+                      BorderThickness="{DynamicResource PopupBorderThickness}"
+                      BoxShadow="{DynamicResource Shadow}"
+                      ClipToBounds="True"
+                      CornerRadius="{DynamicResource 2XlCornerRadius}">
+                      <DockPanel>
+                        <ContentPresenter
+                          DockPanel.Dock="Bottom"
+                          Content="{TemplateBinding shadui:ControlAssist.Footer}"/>
 
-                          <ScrollViewer
-                            HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
-                            VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}">
-                            <ItemsPresenter
-                              x:Name="PART_ItemsPresenter"
-                              ItemsPanel="{TemplateBinding ItemsPanel}"
-                              TextBlock.FontSize="{TemplateBinding FontSize}"
-                              TextBlock.FontWeight="{TemplateBinding FontWeight}"
-                              TextBlock.Foreground="{TemplateBinding Foreground}"/>
-                          </ScrollViewer>
-                        </DockPanel>
-                      </shadui:SmoothBorder>
-                    </LayoutTransformControl>
+                        <ScrollViewer
+                          Margin="0,0,-4,0"
+                          HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
+                          VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}">
+                          <ItemsPresenter
+                            x:Name="PART_ItemsPresenter" Margin="0,0,4,0"
+                            ItemsPanel="{TemplateBinding ItemsPanel}"
+                            TextBlock.FontSize="{TemplateBinding FontSize}"
+                            TextBlock.FontWeight="{TemplateBinding FontWeight}"
+                            TextBlock.Foreground="{TemplateBinding Foreground}"/>
+                        </ScrollViewer>
+                      </DockPanel>
+                    </shadui:SmoothBorder>
                   </Popup>
                 </Grid>
               </shadui:SmoothBorder>
@@ -191,22 +190,6 @@
       <Style Selector="^ /template/ shadui|SmoothBorder#BackgroundBorder">
         <Setter Property="BorderBrush" Value="{DynamicResource PrimaryColor}"/>
         <Setter Property="Background" Value="{DynamicResource SelectionHoverColor}"/>
-      </Style>
-      <Style Selector="^ /template/ LayoutTransformControl#LayoutTransform">
-        <Style.Animations>
-          <Animation
-            Easing="CubicEaseInOut" FillMode="Forward"
-            Duration="0:0:0.15">
-            <KeyFrame Cue="0%">
-              <Setter Property="TranslateTransform.Y" Value="-16"/>
-              <Setter Property="Opacity" Value="0"/>
-            </KeyFrame>
-            <KeyFrame Cue="100%">
-              <Setter Property="TranslateTransform.Y" Value="0"/>
-              <Setter Property="Opacity" Value="1"/>
-            </KeyFrame>
-          </Animation>
-        </Style.Animations>
       </Style>
     </Style>
     <Style Selector="^:pointerover /template/ shadui|SmoothBorder#BackgroundBorder">

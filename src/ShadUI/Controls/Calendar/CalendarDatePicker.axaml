@@ -207,21 +207,18 @@
                 Placement="BottomEdgeAlignedLeft"
                 PlacementTarget="{CompiledBinding #PART_TextBox}"
                 VerticalOffset="5" WindowManagerAddShadowHint="False">
-                <LayoutTransformControl
-                  Name="PART_LayoutTransform" RenderTransformOrigin="50%, 0%">
-                  <Calendar
-                    Name="PART_Calendar" Margin="-2,0,0,0"
-                    shadui:ElementAssist.FocusOnLoad="True" shadui:ScrollEventAssist.PreventScrollPropagation="True"
-                    Background="{DynamicResource PopupBackgroundColor}"
-                    CornerRadius="{TemplateBinding CornerRadius}"
-                    DisplayDate="{TemplateBinding DisplayDate}"
-                    DisplayDateEnd="{TemplateBinding DisplayDateEnd}"
-                    DisplayDateStart="{TemplateBinding DisplayDateStart}"
-                    FirstDayOfWeek="{TemplateBinding FirstDayOfWeek}"
-                    FontFamily="{TemplateBinding FontFamily}"
-                    IsTodayHighlighted="{TemplateBinding IsTodayHighlighted}"
-                    SelectedDate="{CompiledBinding RelativeSource={RelativeSource TemplatedParent}, Path=SelectedDate, Mode=TwoWay}"/>
-                </LayoutTransformControl>
+                <Calendar
+                  Name="PART_Calendar" Margin="-2,0,0,0"
+                  shadui:ElementAssist.FocusOnLoad="True" shadui:ScrollEventAssist.PreventScrollPropagation="True"
+                  Background="{DynamicResource PopupBackgroundColor}"
+                  CornerRadius="{TemplateBinding CornerRadius}"
+                  DisplayDate="{TemplateBinding DisplayDate}"
+                  DisplayDateEnd="{TemplateBinding DisplayDateEnd}"
+                  DisplayDateStart="{TemplateBinding DisplayDateStart}"
+                  FirstDayOfWeek="{TemplateBinding FirstDayOfWeek}"
+                  FontFamily="{TemplateBinding FontFamily}"
+                  IsTodayHighlighted="{TemplateBinding IsTodayHighlighted}"
+                  SelectedDate="{CompiledBinding RelativeSource={RelativeSource TemplatedParent}, Path=SelectedDate, Mode=TwoWay}"/>
               </Popup>
             </Panel>
             <TextBlock
@@ -235,26 +232,6 @@
     </Setter>
     <Style Selector="^ /template/ TextBox#PART_TextBox[IsReadOnly=True]">
       <Setter Property="CaretBrush" Value="Transparent"/>
-    </Style>
-    <Style Selector="^:flyout-open">
-      <Style Selector="^ /template/ LayoutTransformControl#PART_LayoutTransform">
-        <Style.Animations>
-          <Animation
-            Easing="SineEaseInOut" FillMode="Forward"
-            Duration="0:0:0.15">
-            <KeyFrame Cue="0%">
-              <Setter Property="ScaleTransform.ScaleY" Value="0.9"/>
-              <Setter Property="ScaleTransform.ScaleX" Value="0.9"/>
-              <Setter Property="Opacity" Value="0"/>
-            </KeyFrame>
-            <KeyFrame Cue="100%">
-              <Setter Property="ScaleTransform.ScaleY" Value="1"/>
-              <Setter Property="ScaleTransform.ScaleX" Value="1"/>
-              <Setter Property="Opacity" Value="1"/>
-            </KeyFrame>
-          </Animation>
-        </Style.Animations>
-      </Style>
     </Style>
     <Style Selector="^:focus">
       <Setter Property="BorderBrush" Value="{DynamicResource PrimaryColor}"/>

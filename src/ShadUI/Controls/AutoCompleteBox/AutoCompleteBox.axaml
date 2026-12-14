@@ -181,35 +181,32 @@
             MaxHeight="{TemplateBinding MaxDropDownHeight}"
             IsLightDismissEnabled="True" PlacementTarget="PART_TextBox"
             VerticalOffset="5" WindowManagerAddShadowHint="False">
-            <LayoutTransformControl
-              x:Name="LayoutTransform" RenderTransformOrigin="50%, 0%">
-              <shadui:SmoothBorder
-                MinWidth="{CompiledBinding #PART_TextBox.Bounds.Width}"
-                Margin="{DynamicResource PopupCompactShadowMargin}"
-                shadui:ScrollEventAssist.PreventScrollPropagation="True"
-                Background="{DynamicResource PopupBackgroundColor}"
-                BorderBrush="{TemplateBinding BorderBrush}"
-                BorderThickness="{TemplateBinding BorderThickness}"
-                BoxShadow="{DynamicResource Shadow}"
-                ClipToBounds="True"
-                CornerRadius="{TemplateBinding CornerRadius}">
-                <ListBox
-                  x:Name="PART_SelectingItemsControl" Background="Transparent"
-                  BorderThickness="0"
-                  FontFamily="{TemplateBinding FontFamily}"
-                  FontSize="{TemplateBinding FontSize}"
-                  Foreground="{TemplateBinding Foreground}"
-                  ItemContainerTheme="{StaticResource AutoCompleteBoxItem}"
-                  ItemTemplate="{TemplateBinding ItemTemplate}"
-                  ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto">
-                  <ListBox.ItemsPanel>
-                    <ItemsPanelTemplate>
-                      <VirtualizingStackPanel Margin="3"/>
-                    </ItemsPanelTemplate>
-                  </ListBox.ItemsPanel>
-                </ListBox>
-              </shadui:SmoothBorder>
-            </LayoutTransformControl>
+            <shadui:SmoothBorder
+              MinWidth="{CompiledBinding #PART_TextBox.Bounds.Width}"
+              Margin="{DynamicResource PopupCompactShadowMargin}"
+              shadui:ScrollEventAssist.PreventScrollPropagation="True"
+              Background="{DynamicResource PopupBackgroundColor}"
+              BorderBrush="{TemplateBinding BorderBrush}"
+              BorderThickness="{TemplateBinding BorderThickness}"
+              BoxShadow="{DynamicResource Shadow}"
+              ClipToBounds="True"
+              CornerRadius="{TemplateBinding CornerRadius}">
+              <ListBox
+                x:Name="PART_SelectingItemsControl" Background="Transparent"
+                BorderThickness="0"
+                FontFamily="{TemplateBinding FontFamily}"
+                FontSize="{TemplateBinding FontSize}"
+                Foreground="{TemplateBinding Foreground}"
+                ItemContainerTheme="{StaticResource AutoCompleteBoxItem}"
+                ItemTemplate="{TemplateBinding ItemTemplate}"
+                ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                <ListBox.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <VirtualizingStackPanel Margin="3"/>
+                  </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+              </ListBox>
+            </shadui:SmoothBorder>
           </Popup>
         </Panel>
       </ControlTemplate>
@@ -228,26 +225,6 @@
     </Style>
     <Style Selector="^:disabled /template/ TextBox#PART_TextBox">
       <Setter Property="Opacity" Value="0.5"/>
-    </Style>
-    <Style Selector="^:dropdownopen">
-      <Style Selector="^ /template/ LayoutTransformControl#LayoutTransform">
-        <Style.Animations>
-          <Animation
-            Easing="SineEaseInOut" FillMode="Forward"
-            Duration="0:0:0.15">
-            <KeyFrame Cue="0%">
-              <Setter Property="ScaleTransform.ScaleY" Value="0.9"/>
-              <Setter Property="ScaleTransform.ScaleX" Value="0.9"/>
-              <Setter Property="Opacity" Value="0"/>
-            </KeyFrame>
-            <KeyFrame Cue="100%">
-              <Setter Property="ScaleTransform.ScaleY" Value="1"/>
-              <Setter Property="ScaleTransform.ScaleX" Value="1"/>
-              <Setter Property="Opacity" Value="1"/>
-            </KeyFrame>
-          </Animation>
-        </Style.Animations>
-      </Style>
     </Style>
   </ControlTheme>
 </ResourceDictionary>

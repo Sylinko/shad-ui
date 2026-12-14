@@ -59,16 +59,14 @@
               Placement="BottomEdgeAlignedLeft"
               PlacementTarget="{Binding #DropDownButton}"
               VerticalOffset="5" WindowManagerAddShadowHint="False">
-              <LayoutTransformControl
-                Name="LayoutTransform" RenderTransformOrigin="50%, 0%">
-                <Border
-                  Margin="{DynamicResource PopupCompactShadowMargin}"
-                  shadui:ScrollEventAssist.PreventScrollPropagation="True"
-                  Background="{DynamicResource CardBackgroundColor}"
-                  BorderBrush="{DynamicResource BorderColor}"
-                  BorderThickness="{DynamicResource PopupBorderThickness}"
-                  BoxShadow="{DynamicResource Shadow}"
-                  CornerRadius="{TemplateBinding CornerRadius}">
+              <Border
+                Margin="{DynamicResource PopupCompactShadowMargin}"
+                shadui:ScrollEventAssist.PreventScrollPropagation="True"
+                Background="{DynamicResource CardBackgroundColor}"
+                BorderBrush="{DynamicResource BorderColor}"
+                BorderThickness="{DynamicResource PopupBorderThickness}"
+                BoxShadow="{DynamicResource Shadow}"
+                CornerRadius="{TemplateBinding CornerRadius}">
                   <Grid RowDefinitions="Auto,Auto">
                     <TabControl
                       Name="PART_TabControl" Grid.Row="0"
@@ -355,7 +353,6 @@
                       IsVisible="{TemplateBinding IsColorPreviewVisible}"/>
                   </Grid>
                 </Border>
-              </LayoutTransformControl>
             </Popup>
           </Panel>
           <TextBlock
@@ -391,24 +388,6 @@
       <Style Selector="^/template/ ToggleButton#DropDownButton">
         <Setter Property="BorderBrush" Value="{DynamicResource ErrorColor60}"/>
       </Style>
-    </Style>
-    <Style Selector="^ /template/ Popup#Popup[IsOpen=True] LayoutTransformControl">
-      <Style.Animations>
-        <Animation
-          Easing="SineEaseInOut" FillMode="Forward"
-          Duration="0:0:0.15">
-          <KeyFrame Cue="0%">
-            <Setter Property="ScaleTransform.ScaleY" Value="0.9"/>
-            <Setter Property="ScaleTransform.ScaleX" Value="0.9"/>
-            <Setter Property="Opacity" Value="0"/>
-          </KeyFrame>
-          <KeyFrame Cue="100%">
-            <Setter Property="ScaleTransform.ScaleY" Value="1"/>
-            <Setter Property="ScaleTransform.ScaleX" Value="1"/>
-            <Setter Property="Opacity" Value="1"/>
-          </KeyFrame>
-        </Animation>
-      </Style.Animations>
     </Style>
     <Style Selector="^ /template/ ToggleButton#DropDownButton[IsChecked=True]">
       <Setter Property="BorderBrush" Value="{DynamicResource PrimaryColor}"/>

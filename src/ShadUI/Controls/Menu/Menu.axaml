@@ -62,14 +62,11 @@
             HorizontalOffset="{TemplateBinding shadui:MenuItemAssist.PopupHorizontalOffset}"
             IsLightDismissEnabled="True"
             IsOpen="{TemplateBinding IsSubMenuOpen, Mode=TwoWay}"
-            Opacity="0"
             OverlayInputPassThroughElement="{CompiledBinding $parent[Menu]}"
             Placement="{TemplateBinding shadui:MenuItemAssist.PopupPlacement}"
             VerticalOffset="{TemplateBinding shadui:MenuItemAssist.PopupVerticalOffset}"
             WindowManagerAddShadowHint="False">
-            <LayoutTransformControl
-              x:Name="LayoutTransform" Margin="-1,0,0,0"
-              RenderTransformOrigin="50%, 0%">
+            <Panel Margin="-1,0,0,0">
               <shadui:SmoothBorder
                 Margin="{DynamicResource PopupShadowMargin}"
                 shadui:ScrollEventAssist.PreventScrollPropagation="True"
@@ -93,7 +90,7 @@
                   </ScrollViewer>
                 </StackPanel>
               </shadui:SmoothBorder>
-            </LayoutTransformControl>
+            </Panel>
           </Popup>
         </Panel>
       </ControlTemplate>
@@ -106,24 +103,6 @@
     </Style>
     <Style Selector="^:open /template/ shadui|SmoothBorder#BackgroundBorder">
       <Setter Property="Background" Value="{TemplateBinding shadui:MenuItemAssist.HoverBackground}"/>
-    </Style>
-    <Style Selector="^:open /template/ LayoutTransformControl#LayoutTransform">
-      <Style.Animations>
-        <Animation
-          Easing="SineEaseInOut" FillMode="Forward"
-          Duration="0:0:0.10">
-          <KeyFrame Cue="0%">
-            <Setter Property="ScaleTransform.ScaleY" Value="0.90"/>
-            <Setter Property="ScaleTransform.ScaleX" Value="0.90"/>
-            <Setter Property="Opacity" Value="0"/>
-          </KeyFrame>
-          <KeyFrame Cue="100%">
-            <Setter Property="ScaleTransform.ScaleY" Value="1"/>
-            <Setter Property="ScaleTransform.ScaleX" Value="1"/>
-            <Setter Property="Opacity" Value="1"/>
-          </KeyFrame>
-        </Animation>
-      </Style.Animations>
     </Style>
 
     <Style Selector="^:pressed:not(.NoScale) /template/ ContentPresenter#HeaderPresenter">
