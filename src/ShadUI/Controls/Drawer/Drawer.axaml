@@ -33,13 +33,12 @@
             x:Name="PART_OverlayBackdrop"
             Background="{TemplateBinding OverlayBrush}"
             IsHitTestVisible="False">
-            <Border.Transitions>
-              <Transitions>
-                <DoubleTransition
-                  Easing="CubicEaseOut" Property="Opacity"
-                  Duration="0:0:0.25"/>
-              </Transitions>
-            </Border.Transitions>
+            <Border
+              x:Name="PART_OverlayTitleBar"
+              Height="{TemplateBinding OverlayTitleBarHeight}"
+              VerticalAlignment="Top"
+              Background="Transparent"
+              WindowDecorationProperties.ElementRole="TitleBar"/>
           </Border>
 
           <Border
@@ -48,20 +47,10 @@
             BorderBrush="{TemplateBinding BorderBrush}"
             BorderThickness="{TemplateBinding BorderThickness}"
             BoxShadow="{TemplateBinding BoxShadow}"
+            ClipToBounds="True"
             CornerRadius="{TemplateBinding CornerRadius}">
             <Border.RenderTransform>
-              <TranslateTransform>
-                <TranslateTransform.Transitions>
-                  <Transitions>
-                    <DoubleTransition
-                      Easing="CubicEaseOut" Property="X"
-                      Duration="0:0:0.3"/>
-                    <DoubleTransition
-                      Easing="CubicEaseOut" Property="Y"
-                      Duration="0:0:0.3"/>
-                  </Transitions>
-                </TranslateTransform.Transitions>
-              </TranslateTransform>
+              <TranslateTransform/>
             </Border.RenderTransform>
             <ContentPresenter
               x:Name="PART_DrawerPresenter"
@@ -70,35 +59,13 @@
               ContentTemplate="{TemplateBinding DrawerContentTemplate}"/>
           </Border>
 
-            <GridSplitter
-              x:Name="PART_Splitter" ResizeDirection="Columns"
+            <Thumb
+              x:Name="PART_Splitter"
               Theme="{TemplateBinding SplitterTheme}"/>
           </Grid>
         </Panel>
       </ControlTemplate>
     </Setter>
-
-    <!--  ==================== Placement PseudoClass Styles ====================  -->
-
-    <!--  Left placement: inline drawer on the left  -->
-    <Style Selector="^:left:inline /template/ GridSplitter#PART_Splitter">
-      <Setter Property="ResizeDirection" Value="Columns"/>
-    </Style>
-
-    <!--  Right placement: inline drawer on the right  -->
-    <Style Selector="^:right:inline /template/ GridSplitter#PART_Splitter">
-      <Setter Property="ResizeDirection" Value="Columns"/>
-    </Style>
-
-    <!--  Top placement: inline drawer on the top  -->
-    <Style Selector="^:top:inline /template/ GridSplitter#PART_Splitter">
-      <Setter Property="ResizeDirection" Value="Rows"/>
-    </Style>
-
-    <!--  Bottom placement: inline drawer on the bottom  -->
-    <Style Selector="^:bottom:inline /template/ GridSplitter#PART_Splitter">
-      <Setter Property="ResizeDirection" Value="Rows"/>
-    </Style>
 
   </ControlTheme>
 </ResourceDictionary>
