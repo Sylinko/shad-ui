@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Controls.Chrome;
 using Avalonia.Controls.Metadata;
+using Avalonia.Controls.Presenters;
 using Avalonia.Interactivity;
 using CommunityToolkit.Mvvm.Messaging;
 
@@ -13,6 +14,8 @@ namespace ShadUI;
 ///     A modern window with a customizable title bar.
 /// </summary>
 [TemplatePart("PART_Root", typeof(Panel))]
+[TemplatePart("PART_ContentPresenter", typeof(ContentPresenter))]
+[TemplatePart("PART_TitleBar", typeof(Panel))]
 public class ShadWindow : Window, IRecipient<ThemeChangedMessage>
 {
     /// <summary>
@@ -33,6 +36,24 @@ public class ShadWindow : Window, IRecipient<ThemeChangedMessage>
     {
         get => GetValue(TitleBarContentProperty);
         set => SetValue(TitleBarContentProperty, value);
+    }
+
+    /// <summary>
+    ///     Defines the <see cref="IsTitleBarOverlayProperty" /> property.
+    /// </summary>
+    public static readonly StyledProperty<bool> IsTitleBarOverlayProperty =
+        AvaloniaProperty.Register<ShadWindow, bool>(nameof(IsTitleBarOverlay));
+
+    /// <summary>
+    ///     Gets or sets a value indicating whether window content extends underneath the title bar area.
+    ///     When <c>true</c>, <see cref="Window.WindowDecorationMargin" /> is not applied to
+    ///     <c>PART_ContentPresenter</c> and <c>PART_TitleBar</c> becomes non-hit-testable while retaining
+    ///     its height for <see cref="DialogHost" />.
+    /// </summary>
+    public bool IsTitleBarOverlay
+    {
+        get => GetValue(IsTitleBarOverlayProperty);
+        set => SetValue(IsTitleBarOverlayProperty, value);
     }
 
     /// <summary>
@@ -73,7 +94,8 @@ public class ShadWindow : Window, IRecipient<ThemeChangedMessage>
         // Coercion preserves the caller's button flags and restores the title when the chrome changes.
         WindowDrawnDecorations.TitleBarDecorationsProperty.OverrideMetadata<ShadWindow>(
             new StyledPropertyMetadata<TitleBarDecorations>(coerce: static (window, decorations) =>
-                window is ShadWindow { ExtendClientAreaToDecorationsHint: true, TitleBarContent: not null }
+                window is ShadWindow { ExtendClientAreaToDecorationsHint: true } shadWindow &&
+                (shadWindow.TitleBarContent is not null || shadWindow.IsTitleBarOverlay)
                     ? decorations & ~TitleBarDecorations.Title
                     : decorations));
     }
@@ -90,7 +112,9 @@ public class ShadWindow : Window, IRecipient<ThemeChangedMessage>
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
-        if (change.Property == TitleBarContentProperty || change.Property == ExtendClientAreaToDecorationsHintProperty)
+        if (change.Property == TitleBarContentProperty ||
+            change.Property == IsTitleBarOverlayProperty ||
+            change.Property == ExtendClientAreaToDecorationsHintProperty)
         {
             CoerceValue(WindowDrawnDecorations.TitleBarDecorationsProperty);
         }

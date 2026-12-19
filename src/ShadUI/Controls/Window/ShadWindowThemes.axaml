@@ -34,6 +34,7 @@
                 </Panel.Transitions>
 
                 <ContentPresenter
+                  x:Name="PART_ContentPresenter"
                   Margin="{TemplateBinding WindowDecorationMargin}"
                   HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                   VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
@@ -81,6 +82,12 @@
 
     <Style Selector="^ /template/ Panel#PART_DialogBackgroundRoot.DialogBackgroundCovered">
       <Setter Property="Effect" Value="blur(7)"/>
+    </Style>
+    <Style Selector="^[IsTitleBarOverlay=True] /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Margin" Value="0"/>
+    </Style>
+    <Style Selector="^[IsTitleBarOverlay=True] /template/ Panel#PART_TitleBar">
+      <Setter Property="IsHitTestVisible" Value="False"/>
     </Style>
   </ControlTheme>
 
