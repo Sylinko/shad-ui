@@ -6,6 +6,22 @@
     <Setter Property="FontSize" Value="{DynamicResource FontSizeM}"/>
   </Style>
 
+  <Style Selector="shadUi|SmoothBorder.morphing-tooltip-shadow">
+    <Setter Property="BoxShadow" Value="{DynamicResource PopupShadow}"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource XlCornerRadius}"/>
+    <Setter Property="ClipToBounds" Value="False"/>
+  </Style>
+
+  <Style Selector="shadUi|MorphingToolTipSurface">
+    <Setter Property="Background" Value="{DynamicResource ToolTipBackgroundColor}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
+    <Setter Property="BorderThickness" Value="{DynamicResource PopupBorderThickness}"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource XlCornerRadius}"/>
+    <Setter Property="ClipToBounds" Value="True"/>
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource ForegroundColor}"/>
+    <Setter Property="TextElement.FontSize" Value="{DynamicResource FontSizeS}"/>
+  </Style>
+
   <Style Selector="shadUi|Badge, Button">
     <Style Selector="^.rounded-none">
       <Setter Property="CornerRadius" Value="0"/>

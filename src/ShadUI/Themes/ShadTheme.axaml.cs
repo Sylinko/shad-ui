@@ -1,5 +1,4 @@
-﻿using Avalonia;
-using Avalonia.Controls;
+﻿using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 using Avalonia.Styling;
 using ShadUI.Extensions;
@@ -15,41 +14,9 @@ public class ShadTheme : Styles
     static ShadTheme()
     {
         PopupAssist.Initialize();
-        ToolTip.ShowDelayProperty.ForceOverrideDefaultValue(typeof(Control), 50);
+        ToolTip.ShowDelayProperty.ForceOverrideDefaultValue(typeof(Control), 150);
         ToolTip.PlacementProperty.ForceOverrideDefaultValue(typeof(Control), PlacementMode.Top);
         ToolTip.VerticalOffsetProperty.ForceOverrideDefaultValue(typeof(Control), 0d);
-        ToolTip.PlacementProperty.Changed.AddClassHandler<Control>(HandleToolTipPlacementChanged);
-    }
-
-    private static void HandleToolTipPlacementChanged(Control sender, AvaloniaPropertyChangedEventArgs args)
-    {
-        switch (args.NewValue)
-        {
-            case PlacementMode.Top:
-            {
-                sender.SetValue(ToolTip.VerticalOffsetProperty, -3);
-                sender.SetValue(ToolTip.HorizontalOffsetProperty, 0);
-                break;
-            }
-            case PlacementMode.Bottom:
-            {
-                sender.SetValue(ToolTip.VerticalOffsetProperty, 3);
-                sender.SetValue(ToolTip.HorizontalOffsetProperty, 0);
-                break;
-            }
-            case PlacementMode.Left:
-            {
-                sender.SetValue(ToolTip.VerticalOffsetProperty, 0);
-                sender.SetValue(ToolTip.HorizontalOffsetProperty, -3);
-                break;
-            }
-            case PlacementMode.Right:
-            {
-                sender.SetValue(ToolTip.VerticalOffsetProperty, 0);
-                sender.SetValue(ToolTip.HorizontalOffsetProperty, 3);
-                break;
-            }
-        }
     }
 
     /// <summary>

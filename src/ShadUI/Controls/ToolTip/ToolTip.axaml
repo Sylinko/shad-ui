@@ -30,6 +30,9 @@
     <Setter Property="ToolTip.Placement" Value="{ReflectionBinding $parent[Popup].Placement}"/>
     <Setter Property="shadui:ToolTipAssist.IsHitTestVisible" Value="False"/>
     <Setter Property="Background" Value="{DynamicResource ToolTipBackgroundColor}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
+    <Setter Property="BorderThickness" Value="{DynamicResource PopupBorderThickness}"/>
+    <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}"/>
     <Setter Property="FontSize" Value="{DynamicResource FontSizeS}"/>
     <Setter Property="Padding" Value="10,4"/>
     <Setter Property="MaxWidth" Value="{DynamicResource ToolTipContentMaxWidth}"/>

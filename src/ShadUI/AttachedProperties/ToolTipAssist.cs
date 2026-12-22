@@ -9,7 +9,7 @@ using Avalonia.VisualTree;
 namespace ShadUI;
 
 /// <summary>
-/// Controls pointer hit testing for tooltip popup hosts.
+/// Provides attached properties for configuring tooltip appearance and pointer hit testing.
 /// </summary>
 public static class ToolTipAssist
 {
@@ -18,6 +18,24 @@ public static class ToolTipAssist
     /// </summary>
     public static readonly AttachedProperty<bool> IsHitTestVisibleProperty =
         AvaloniaProperty.RegisterAttached<ToolTip, bool>("IsHitTestVisible", typeof(ToolTipAssist), defaultValue: true);
+
+    /// <summary>
+    /// Defines the maximum width for a tooltip displayed for the target control.
+    /// </summary>
+    public static readonly AttachedProperty<double> MaxWidthProperty =
+        AvaloniaProperty.RegisterAttached<Control, double>("MaxWidth", typeof(ToolTipAssist), defaultValue: double.NaN);
+
+    /// <summary>
+    /// Defines the maximum height for a tooltip displayed for the target control.
+    /// </summary>
+    public static readonly AttachedProperty<double> MaxHeightProperty =
+        AvaloniaProperty.RegisterAttached<Control, double>("MaxHeight", typeof(ToolTipAssist), defaultValue: double.NaN);
+
+    /// <summary>
+    /// Defines the content padding for a tooltip displayed for the target control.
+    /// </summary>
+    public static readonly AttachedProperty<Thickness?> PaddingProperty =
+        AvaloniaProperty.RegisterAttached<Control, Thickness?>("Padding", typeof(ToolTipAssist));
 
     private static readonly AttachedProperty<PopupSubscription?> PopupSubscriptionProperty =
         AvaloniaProperty.RegisterAttached<ToolTip, PopupSubscription?>("PopupSubscription", typeof(ToolTipAssist));
@@ -40,13 +58,43 @@ public static class ToolTipAssist
         toolTip.SetValue(IsHitTestVisibleProperty, isHitTestVisible);
     }
 
+    /// <summary>
+    /// Gets the maximum width override for a tooltip displayed for the target control.
+    /// </summary>
+    public static double GetMaxWidth(Control control) => control.GetValue(MaxWidthProperty);
+
+    /// <summary>
+    /// Sets the maximum width override for a tooltip displayed for the target control.
+    /// </summary>
+    public static void SetMaxWidth(Control control, double value) => control.SetValue(MaxWidthProperty, value);
+
+    /// <summary>
+    /// Gets the maximum height override for a tooltip displayed for the target control.
+    /// </summary>
+    public static double GetMaxHeight(Control control) => control.GetValue(MaxHeightProperty);
+
+    /// <summary>
+    /// Sets the maximum height override for a tooltip displayed for the target control.
+    /// </summary>
+    public static void SetMaxHeight(Control control, double value) => control.SetValue(MaxHeightProperty, value);
+
+    /// <summary>
+    /// Gets the content padding override for a tooltip displayed for the target control.
+    /// </summary>
+    public static Thickness? GetPadding(Control control) => control.GetValue(PaddingProperty);
+
+    /// <summary>
+    /// Sets the content padding override for a tooltip displayed for the target control.
+    /// </summary>
+    public static void SetPadding(Control control, Thickness? value) => control.SetValue(PaddingProperty, value);
+
     private static void HandleIsHitTestVisibleChanged(ToolTip toolTip, AvaloniaPropertyChangedEventArgs args)
     {
         toolTip.AttachedToVisualTree -= HandleAttachedToVisualTree;
         toolTip.DetachedFromVisualTree -= HandleDetachedFromVisualTree;
         DetachPopup(toolTip);
 
-        if (!GetIsHitTestVisible(toolTip)) return;
+        if (GetIsHitTestVisible(toolTip)) return;
 
         toolTip.AttachedToVisualTree += HandleAttachedToVisualTree;
         toolTip.DetachedFromVisualTree += HandleDetachedFromVisualTree;
@@ -98,6 +146,7 @@ public static class ToolTipAssist
             _popup.Opened -= HandlePopupOpened;
             _toolTip.Loaded -= HandleLoaded;
             _hitTestBinding?.Dispose();
+            _popup.ClearValue(InputElement.IsHitTestVisibleProperty);
         }
 
         private void HandlePopupOpened(object? sender, EventArgs args) => BindHitTestVisibility();

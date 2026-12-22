@@ -4,6 +4,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Controls.Chrome;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Presenters;
+using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using CommunityToolkit.Mvvm.Messaging;
 
@@ -16,6 +17,7 @@ namespace ShadUI;
 [TemplatePart("PART_Root", typeof(Panel))]
 [TemplatePart("PART_ContentPresenter", typeof(ContentPresenter))]
 [TemplatePart("PART_TitleBar", typeof(Panel))]
+[TemplatePart("PART_ToolTipHost", typeof(Panel))]
 public class ShadWindow : Window, IRecipient<ThemeChangedMessage>
 {
     /// <summary>
@@ -88,6 +90,24 @@ public class ShadWindow : Window, IRecipient<ThemeChangedMessage>
         set => SetValue(ResizeBorderThicknessProperty, value);
     }
 
+    /// <summary>
+    ///     Defines the <see cref="IsMorphingToolTipEnabledProperty" /> property.
+    /// </summary>
+    public static readonly StyledProperty<bool> IsMorphingToolTipEnabledProperty =
+        AvaloniaProperty.Register<ShadWindow, bool>(nameof(IsMorphingToolTipEnabled), defaultValue: true);
+
+    /// <summary>
+    ///     Gets or sets a value indicating whether this window hosts the morphing tooltip service.
+    /// </summary>
+    public bool IsMorphingToolTipEnabled
+    {
+        get => GetValue(IsMorphingToolTipEnabledProperty);
+        set => SetValue(IsMorphingToolTipEnabledProperty, value);
+    }
+
+    private Panel? _toolTipHost;
+    private MorphingToolTipService? _morphingToolTipService;
+
     static ShadWindow()
     {
         // Custom chrome owns the title only while it occupies the decoration area.
@@ -109,6 +129,14 @@ public class ShadWindow : Window, IRecipient<ThemeChangedMessage>
     }
 
     /// <inheritdoc />
+    protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
+    {
+        base.OnApplyTemplate(e);
+        _toolTipHost = e.NameScope.Find<Panel>("PART_ToolTipHost");
+        UpdateMorphingToolTipService();
+    }
+
+    /// <inheritdoc />
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
@@ -118,6 +146,42 @@ public class ShadWindow : Window, IRecipient<ThemeChangedMessage>
         {
             CoerceValue(WindowDrawnDecorations.TitleBarDecorationsProperty);
         }
+        else if (change.Property == IsMorphingToolTipEnabledProperty)
+        {
+            UpdateMorphingToolTipService();
+        }
+    }
+
+    /// <inheritdoc />
+    protected override void OnClosed(EventArgs e)
+    {
+        DisposeMorphingToolTipService();
+        _toolTipHost = null;
+        base.OnClosed(e);
+    }
+
+    private void UpdateMorphingToolTipService()
+    {
+        if (IsMorphingToolTipEnabled && _toolTipHost is { } host)
+        {
+            if (_morphingToolTipService is not null && ReferenceEquals(_morphingToolTipService.HostPanel, host))
+            {
+                return;
+            }
+
+            DisposeMorphingToolTipService();
+            _morphingToolTipService = new MorphingToolTipService(this, host);
+        }
+        else
+        {
+            DisposeMorphingToolTipService();
+        }
+    }
+
+    private void DisposeMorphingToolTipService()
+    {
+        _morphingToolTipService?.Dispose();
+        _morphingToolTipService = null;
     }
 
     /// <summary>
