@@ -160,10 +160,90 @@ public sealed class MorphingToolTipTests
             var initialWidth = card.Width;
 
             targetVm.Label = "Much longer dynamically updated tooltip text value";
-            FlushLayout(window);
+            FlushUntilSettled(window);
 
             Assert.Equal(targetVm.Label, tipTextBlock.Text);
             Assert.True(card.Width > initialWidth + 40);
+        });
+    }
+
+    [Fact]
+    public void MorphingToolTip_WhenContentResizesDuringWarmMorph_RetargetsAndSettlesToUpdatedSize()
+    {
+        WithHostedShadWindow((window, canvas, hostPanel) =>
+        {
+            var targetVm = new TipViewModel { Label = "B" };
+            var tipB = new TextBlock();
+            tipB.Bind(TextBlock.TextProperty, new Binding(nameof(TipViewModel.Label)));
+
+            var btnA = CreateButton("A", 80, 160, 50, 24, "A");
+            var btnB = CreateButton("B", 160, 160, 50, 24, tipB);
+            btnB.DataContext = targetVm;
+            ToolTip.SetShowDelay(btnA, 0);
+            ToolTip.SetShowDelay(btnB, 0);
+            canvas.Children.Add(btnA);
+            canvas.Children.Add(btnB);
+            FlushLayout(window);
+
+            var popup = Assert.Single(hostPanel.Children.OfType<Popup>());
+            window.MouseMove(new Point(105, 172));
+            FlushLayout(window);
+
+            var popupChild = Assert.IsAssignableFrom<Visual>(popup.Child);
+            var card = popupChild.GetVisualDescendants().OfType<SmoothBorder>().First(b => b.Classes.Contains("morphing-tooltip-shadow"));
+            var initialWidth = card.Width;
+
+            window.MouseMove(new Point(185, 172));
+            FlushLayout(window);
+            targetVm.Label = "Expanded content arriving while morph animation is still running";
+            FlushUntilSettled(window);
+
+            Assert.Equal(targetVm.Label, tipB.Text);
+            Assert.True(card.Width > initialWidth + 80);
+        });
+    }
+
+    [Fact]
+    public void MorphingToolTip_WhenContentTemplateIsSharedAcrossTargets_RendersTemplateAndSwitchesCleanly()
+    {
+        WithHostedShadWindow((window, canvas, hostPanel) =>
+        {
+            var sharedTemplate = new FuncDataTemplate<TipViewModel>((vm, _) => new TextBlock { Text = vm?.Label });
+            var vmA = new TipViewModel { Label = "Template A" };
+            var vmB = new TipViewModel { Label = "Template B" };
+
+            var btnA = CreateButton("A", 60, 160, 50, 24, vmA);
+            var btnB = CreateButton("B", 130, 160, 50, 24, vmB);
+            var btnC = CreateButton("C", 200, 160, 50, 24, "Plain C");
+            ToolTipAssist.SetContentTemplate(btnA, sharedTemplate);
+            ToolTipAssist.SetContentTemplate(btnB, sharedTemplate);
+            ToolTip.SetShowDelay(btnA, 0);
+            ToolTip.SetShowDelay(btnB, 0);
+            ToolTip.SetShowDelay(btnC, 0);
+            canvas.Children.Add(btnA);
+            canvas.Children.Add(btnB);
+            canvas.Children.Add(btnC);
+            FlushLayout(window);
+
+            var popup = Assert.Single(hostPanel.Children.OfType<Popup>());
+            var popupChild = Assert.IsAssignableFrom<Visual>(popup.Child);
+
+            window.MouseMove(new Point(85, 172));
+            FlushLayout(window);
+            Assert.True(popup.IsOpen);
+            Assert.Contains(popupChild.GetVisualDescendants().OfType<TextBlock>(), tb => tb.Text == "Template A");
+
+            window.MouseMove(new Point(155, 172));
+            FlushUntilSettled(window);
+            Assert.Contains(popupChild.GetVisualDescendants().OfType<TextBlock>(), tb => tb.Text == "Template B");
+
+            window.MouseMove(new Point(225, 172));
+            FlushUntilSettled(window);
+            Assert.Contains(popupChild.GetVisualDescendants().OfType<TextBlock>(), tb => tb.Text == "Plain C");
+            Assert.DoesNotContain(popupChild.GetVisualDescendants().OfType<TextBlock>(), tb => tb.Text == "Template B");
+
+            window.MouseMove(new Point(500, 350));
+            FlushUntilSettled(window);
         });
     }
 
@@ -269,5 +349,14 @@ public sealed class MorphingToolTipTests
         Dispatcher.UIThread.RunJobs();
         AvaloniaHeadlessPlatform.ForceRenderTimerTick();
         Dispatcher.UIThread.RunJobs();
+    }
+
+    private static void FlushUntilSettled(Window window)
+    {
+        for (var i = 0; i < 8; i++)
+        {
+            Thread.Sleep(35);
+            FlushLayout(window);
+        }
     }
 }

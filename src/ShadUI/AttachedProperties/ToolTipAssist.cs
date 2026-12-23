@@ -1,6 +1,7 @@
 ﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Templates;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
@@ -36,6 +37,12 @@ public static class ToolTipAssist
     /// </summary>
     public static readonly AttachedProperty<Thickness?> PaddingProperty =
         AvaloniaProperty.RegisterAttached<Control, Thickness?>("Padding", typeof(ToolTipAssist));
+
+    /// <summary>
+    /// Defines the content template used to render non-visual tooltip content for the target control.
+    /// </summary>
+    public static readonly AttachedProperty<IDataTemplate?> ContentTemplateProperty =
+        AvaloniaProperty.RegisterAttached<Control, IDataTemplate?>("ContentTemplate", typeof(ToolTipAssist));
 
     private static readonly AttachedProperty<PopupSubscription?> PopupSubscriptionProperty =
         AvaloniaProperty.RegisterAttached<ToolTip, PopupSubscription?>("PopupSubscription", typeof(ToolTipAssist));
@@ -87,6 +94,17 @@ public static class ToolTipAssist
     /// Sets the content padding override for a tooltip displayed for the target control.
     /// </summary>
     public static void SetPadding(Control control, Thickness? value) => control.SetValue(PaddingProperty, value);
+
+    /// <summary>
+    /// Gets the content template used to render non-visual tooltip content for the target control.
+    /// </summary>
+    public static IDataTemplate? GetContentTemplate(Control control) => control.GetValue(ContentTemplateProperty);
+
+    /// <summary>
+    /// Sets the content template used to render non-visual tooltip content for the target control.
+    /// </summary>
+    public static void SetContentTemplate(Control control, IDataTemplate? value) =>
+        control.SetValue(ContentTemplateProperty, value);
 
     private static void HandleIsHitTestVisibleChanged(ToolTip toolTip, AvaloniaPropertyChangedEventArgs args)
     {
