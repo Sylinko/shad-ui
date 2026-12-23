@@ -50,7 +50,7 @@
     BasedOn="{StaticResource {x:Type shadui:SelectionIndicator}}"
     TargetType="shadui:SelectionIndicator">
     <Setter Property="Background" Value="{DynamicResource SelectionColor}"/>
-    <Setter Property="BoxShadow" Value="{DynamicResource Shadow}"/>
+    <Setter Property="BoxShadow" Value="{DynamicResource TabListBoxSelectionShadow}"/>
   </ControlTheme>
 
   <ControlTheme

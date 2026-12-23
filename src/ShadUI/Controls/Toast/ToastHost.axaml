@@ -10,7 +10,7 @@
         <Panel Margin="{TemplateBinding Padding}">
           <shadui:ToastCornerHost
             x:Name="PART_TopLeft" HorizontalAlignment="Left"
-            VerticalAlignment="Top">
+            VerticalAlignment="Top" ClipToBounds="False">
             <ItemsControl.ItemsPanel>
               <ItemsPanelTemplate>
                 <StackPanel Spacing="{Binding $parent[shadui:ToastHost].Spacing}"/>
@@ -20,7 +20,7 @@
 
           <shadui:ToastCornerHost
             x:Name="PART_TopRight" HorizontalAlignment="Right"
-            VerticalAlignment="Top">
+            VerticalAlignment="Top" ClipToBounds="False">
             <ItemsControl.ItemsPanel>
               <ItemsPanelTemplate>
                 <StackPanel Spacing="{Binding $parent[shadui:ToastHost].Spacing}"/>
@@ -30,7 +30,7 @@
 
           <shadui:ToastCornerHost
             x:Name="PART_BottomLeft" HorizontalAlignment="Left"
-            VerticalAlignment="Bottom">
+            VerticalAlignment="Bottom" ClipToBounds="False">
             <ItemsControl.ItemsPanel>
               <ItemsPanelTemplate>
                 <StackPanel Spacing="{Binding $parent[shadui:ToastHost].Spacing}"/>
@@ -40,7 +40,7 @@
 
           <shadui:ToastCornerHost
             x:Name="PART_BottomRight" HorizontalAlignment="Right"
-            VerticalAlignment="Bottom">
+            VerticalAlignment="Bottom" ClipToBounds="False">
             <ItemsControl.ItemsPanel>
               <ItemsPanelTemplate>
                 <StackPanel Spacing="{Binding $parent[shadui:ToastHost].Spacing}"/>
