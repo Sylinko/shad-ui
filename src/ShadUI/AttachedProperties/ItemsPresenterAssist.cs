@@ -25,10 +25,18 @@ public static class ItemsPresenterAssist
     private static void HandleAnimatedScrollChanged(ItemsPresenter interactElem,
         AvaloniaPropertyChangedEventArgs args)
     {
+        interactElem.AttachedToVisualTree -= HandleAttachedToVisualTree;
         if (GetAnimatedScroll(interactElem))
         {
-            interactElem.AttachedToVisualTree += (_, _) =>
-                ElementComposition.GetElementVisual(interactElem).MakeScrollable();
+            interactElem.AttachedToVisualTree += HandleAttachedToVisualTree;
+        }
+    }
+
+    private static void HandleAttachedToVisualTree(object? sender, VisualTreeAttachmentEventArgs e)
+    {
+        if (sender is ItemsPresenter interactElem)
+        {
+            ElementComposition.GetElementVisual(interactElem).MakeScrollable();
         }
     }
 

@@ -68,8 +68,6 @@
           TextElement.Foreground="{TemplateBinding Foreground}">
           <shadui:SmoothBorder.Transitions>
             <Transitions>
-              <TransformOperationsTransition
-                Property="RenderTransform" Duration="0:0:0.10"/>
               <BrushTransition
                 Property="Background" Duration="0:0:0.15"/>
               <BrushTransition
@@ -84,6 +82,12 @@
             IconSize="{TemplateBinding shadui:ButtonAssist.IconSize}"
             ShowProgress="{TemplateBinding shadui:ButtonAssist.ShowProgress}"
             Spacing="6">
+            <shadui:ButtonContentPresenter.Transitions>
+              <Transitions>
+                <TransformOperationsTransition
+                  Property="RenderTransform" Duration="0:0:0.10"/>
+              </Transitions>
+            </shadui:ButtonContentPresenter.Transitions>
             <shadui:ButtonContentPresenter.Child>
               <ContentPresenter
                 HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"

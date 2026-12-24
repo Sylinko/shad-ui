@@ -25,10 +25,18 @@ public static class StackPanelAssist
     private static void HandleAnimatedScrollChanged(StackPanel interactElem,
         AvaloniaPropertyChangedEventArgs args)
     {
+        interactElem.AttachedToVisualTree -= HandleAttachedToVisualTree;
         if (GetAnimatedScroll(interactElem))
         {
-            interactElem.AttachedToVisualTree +=
-                (_, _) => ElementComposition.GetElementVisual(interactElem).MakeScrollable();
+            interactElem.AttachedToVisualTree += HandleAttachedToVisualTree;
+        }
+    }
+
+    private static void HandleAttachedToVisualTree(object? sender, VisualTreeAttachmentEventArgs e)
+    {
+        if (sender is StackPanel interactElem)
+        {
+            ElementComposition.GetElementVisual(interactElem).MakeScrollable();
         }
     }
 
