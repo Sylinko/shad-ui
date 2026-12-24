@@ -2,6 +2,8 @@ using Avalonia;
 using Avalonia.Headless;
 using Avalonia.Threading;
 
+[assembly: Xunit.CollectionBehavior(DisableTestParallelization = true)]
+
 namespace ShadUI.Tests;
 
 public class AvaloniaTestFixture

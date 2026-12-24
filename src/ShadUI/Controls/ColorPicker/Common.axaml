@@ -73,8 +73,11 @@
         </Border>
       </ControlTemplate>
     </Setter>
-    <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Style Selector="^:pressed[(shadui|MotionAssist.IsReducedMotion)=False] /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="RenderTransform" Value="scale(0.95, 0.95)"/>
+    </Style>
+    <Style Selector="^[(shadui|MotionAssist.IsReducedMotion)=True] /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Transitions" Value="{x:Null}"/>
     </Style>
 
     <Style Selector="^:pointerover:not(:checked) /template/ Border#PART_BorderContainer">

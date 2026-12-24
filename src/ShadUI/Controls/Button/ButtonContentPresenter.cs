@@ -99,10 +99,21 @@ public class ButtonContentPresenter : Panel
     private Viewbox? _iconViewbox;
     private Loading? _loading;
     private ScaleTransform? _adornmentScale;
+    private ITransition[]? _templateTransitions;
+    private bool _hasCapturedTemplateTransitions;
+    private DoubleTransition? _adornmentTransition;
+    private Transitions? _mergedTransitions;
 
     static ButtonContentPresenter()
     {
         AffectsMeasure<ButtonContentPresenter>(IconSizeProperty, SpacingProperty, AdornmentProgressProperty);
+    }
+
+    /// <inheritdoc />
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        UpdateTransitions();
     }
 
     /// <inheritdoc />
@@ -135,6 +146,10 @@ public class ButtonContentPresenter : Panel
             }
 
             UpdateVisibility();
+        }
+        else if (change.Property == MotionAssist.IsReducedMotionProperty)
+        {
+            UpdateTransitions();
         }
     }
 
@@ -222,16 +237,55 @@ public class ButtonContentPresenter : Panel
         }
 
         _adornmentScale = new ScaleTransform(AdornmentProgress, AdornmentProgress);
-        Transitions =
-        [
-            new DoubleTransition
-            {
-                Property = AdornmentProgressProperty,
-                Duration = TimeSpan.FromMilliseconds(100),
-                Easing = new CubicEaseInOut()
-            }
-        ];
+        UpdateTransitions();
         return _adornmentScale;
+    }
+
+    private void UpdateTransitions()
+    {
+        if (!_hasCapturedTemplateTransitions)
+        {
+            _hasCapturedTemplateTransitions = true;
+            if (Transitions is { Count: > 0 } existing)
+            {
+                _templateTransitions = [.. existing];
+            }
+        }
+
+        if (MotionAssist.GetIsReducedMotion(this))
+        {
+            Transitions = null;
+            return;
+        }
+
+        if (_adornmentScale is null)
+        {
+            ClearValue(TransitionsProperty);
+            return;
+        }
+
+        _adornmentTransition ??= new DoubleTransition
+        {
+            Property = AdornmentProgressProperty,
+            Duration = TimeSpan.FromMilliseconds(100),
+            Easing = new CubicEaseInOut()
+        };
+
+        if (_mergedTransitions is null)
+        {
+            _mergedTransitions = [];
+            if (_templateTransitions is not null)
+            {
+                foreach (var transition in _templateTransitions)
+                {
+                    _mergedTransitions.Add(transition);
+                }
+            }
+
+            _mergedTransitions.Add(_adornmentTransition);
+        }
+
+        Transitions = _mergedTransitions;
     }
 
     private void UpdateVisibility()

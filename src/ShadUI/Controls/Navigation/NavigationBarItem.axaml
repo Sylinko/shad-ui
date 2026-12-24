@@ -112,5 +112,9 @@
         <Setter Property="IsVisible" Value="False"/>
       </Style>
     </Style>
+
+    <Style Selector="^[(shadui|MotionAssist.IsReducedMotion)=True] /template/ shadui|NavigationBarItemChildrenExpander#ChildrenExpander">
+      <Setter Property="Transitions" Value="{x:Null}"/>
+    </Style>
   </ControlTheme>
 </ResourceDictionary>

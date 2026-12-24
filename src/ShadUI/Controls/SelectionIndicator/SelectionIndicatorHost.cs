@@ -385,6 +385,10 @@ public class SelectionIndicatorHost : Control
         {
             SnapToActiveAnchor();
         }
+        else if (change.Property == MotionAssist.IsReducedMotionProperty && change.NewValue is true && _state == IndicatorState.Transitioning)
+        {
+            SnapToActiveAnchor();
+        }
         else if (change.Property == IsVisibleProperty && !IsVisible)
         {
             ResetForHiddenHost();
@@ -519,7 +523,7 @@ public class SelectionIndicatorHost : Control
             DetachPressedAnchor();
 
             // Multi-select or detached host yields immediately; single-select clearing fades out.
-            if (_selectedAnchors.Count > 1 || !_hasValidRect || !IsAnimationEnabled || !IsHostVisible())
+            if (_selectedAnchors.Count > 1 || !_hasValidRect || !IsAnimationEnabled || MotionAssist.GetIsReducedMotion(this) || !IsHostVisible())
             {
                 _activeAnchor = null;
                 HideImmediately();
@@ -565,6 +569,7 @@ public class SelectionIndicatorHost : Control
 
         var shouldAnimate =
             IsAnimationEnabled &&
+            !MotionAssist.GetIsReducedMotion(this) &&
             _hasCompletedInitialLayout &&
             IsHostVisible() &&
             hasPreviousRect;

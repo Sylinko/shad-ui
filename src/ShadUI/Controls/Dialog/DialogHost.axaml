@@ -103,5 +103,25 @@
     <Style Selector="^.covered /template/ Border#PART_Mask, ^.closing:not(.last) /template/ Border#PART_Mask">
       <Setter Property="IsVisible" Value="False"/>
     </Style>
+    <Style Selector="^[(shadui|MotionAssist.IsReducedMotion)=True] /template/ shadui|SmoothBorder#DialogContent">
+      <Setter Property="RenderTransform" Value="scale(1)"/>
+      <Setter Property="Effect" Value="{x:Null}"/>
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition
+            Easing="CubicEaseOut" Property="Opacity"
+            Duration="0:0:0.10"/>
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="^[(shadui|MotionAssist.IsReducedMotion)=True].first /template/ Border#PART_Mask, ^[(shadui|MotionAssist.IsReducedMotion)=True].last /template/ Border#PART_Mask">
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition
+            Easing="CubicEaseOut" Property="Opacity"
+            Duration="0:0:0.10"/>
+        </Transitions>
+      </Setter>
+    </Style>
   </ControlTheme>
 </ResourceDictionary>

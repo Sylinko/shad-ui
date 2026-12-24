@@ -51,6 +51,11 @@ public class StringTransition : InterpolatingTransitionBase<string?>
         from ??= string.Empty;
         to ??= string.Empty;
 
+        if (MotionAssist.IsReducedMotion)
+        {
+            return to;
+        }
+
         return Type switch
         {
             StringTransitionType.Overwrite => InterpolateOverwrite(progress, from, to),

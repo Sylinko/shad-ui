@@ -33,8 +33,11 @@
       </ControlTemplate>
     </Setter>
 
-    <Style Selector="^:pressed /template/ Panel#PART_RootPanel">
+    <Style Selector="^:pressed[(shadui|MotionAssist.IsReducedMotion)=False] /template/ Panel#PART_RootPanel">
       <Setter Property="RenderTransform" Value="scale(0.97, 0.96)"/>
+    </Style>
+    <Style Selector="^[(shadui|MotionAssist.IsReducedMotion)=True] /template/ Panel#PART_RootPanel">
+      <Setter Property="Transitions" Value="{x:Null}"/>
     </Style>
   </ControlTheme>
 
@@ -58,7 +61,7 @@
     BasedOn="{StaticResource {x:Type shadui:SelectionIndicator}}"
     TargetType="shadui:SelectionIndicator">
     <Setter Property="Background" Value="{DynamicResource SelectionColor}"/>
-    <Style Selector="^:pressed /template/ Panel#PART_RootPanel">
+    <Style Selector="^:pressed[(shadui|MotionAssist.IsReducedMotion)=False] /template/ Panel#PART_RootPanel">
       <Setter Property="RenderTransform" Value="scale(0.95, 0.95)"/>
     </Style>
   </ControlTheme>

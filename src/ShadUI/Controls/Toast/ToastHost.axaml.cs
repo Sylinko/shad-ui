@@ -339,11 +339,12 @@ public sealed class ToastHost : TemplatedControl
 
     private static void AnimateShow(Toast toast)
     {
+        var isReducedMotion = MotionAssist.IsReducedMotion || MotionAssist.GetIsReducedMotion(toast);
         toast.Animate(OpacityProperty)
             .From(0d)
             .To(1d)
-            .WithDuration(AnimationDuration)
-            .WithEasing(new CubicEaseInOut())
+            .WithDuration(isReducedMotion ? MotionAssist.ReducedFadeDuration : AnimationDuration)
+            .WithEasing(isReducedMotion ? MotionAssist.ReducedFadeEasing : new CubicEaseInOut())
             .Start();
     }
 
@@ -352,14 +353,16 @@ public sealed class ToastHost : TemplatedControl
         // Notify the toast so it can execute its own Command
         toast.RequestClose(result);
 
+        var isReducedMotion = MotionAssist.IsReducedMotion || MotionAssist.GetIsReducedMotion(toast);
+        var duration = isReducedMotion ? MotionAssist.ReducedFadeDuration : AnimationDuration;
         toast.Animate(OpacityProperty)
             .From(1d)
             .To(0d)
-            .WithDuration(AnimationDuration)
-            .WithEasing(new CubicEaseInOut())
+            .WithDuration(duration)
+            .WithEasing(isReducedMotion ? MotionAssist.ReducedFadeEasing : new CubicEaseInOut())
             .Start();
 
-        Task.Delay(AnimationDuration)
+        Task.Delay(duration)
             .ContinueWith(_ => onCompleted(), TaskScheduler.FromCurrentSynchronizationContext());
     }
 

@@ -173,6 +173,26 @@
     <Style Selector="^:checked /template/ shadui|SwitchThumbPresenter#PART_ThumbPresenter">
       <Setter Property="Position" Value="1"/>
     </Style>
+    <Style Selector="^[(shadui|MotionAssist.IsReducedMotion)=True]">
+      <Style Selector="^ /template/ Border#SwitchBackground">
+        <Setter Property="Transitions">
+          <Transitions>
+            <BrushTransition
+              Property="Background"
+              Duration="0:0:0.10"/>
+          </Transitions>
+        </Setter>
+      </Style>
+      <Style Selector="^ /template/ shadui|SwitchThumbPresenter#PART_ThumbPresenter">
+        <Setter Property="Transitions" Value="{x:Null}"/>
+      </Style>
+      <Style Selector="^ /template/ Border#SwitchKnob">
+        <Setter Property="Transitions" Value="{x:Null}"/>
+      </Style>
+      <Style Selector="^:pressed /template/ Border#SwitchKnob">
+        <Setter Property="Width" Value="16"/>
+      </Style>
+    </Style>
   </ControlTheme>
 
   <ControlTheme

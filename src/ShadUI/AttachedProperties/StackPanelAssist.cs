@@ -20,6 +20,7 @@ public static class StackPanelAssist
     static StackPanelAssist()
     {
         AnimatedScrollProperty.Changed.AddClassHandler<StackPanel>(HandleAnimatedScrollChanged);
+        MotionAssist.IsReducedMotionProperty.Changed.AddClassHandler<StackPanel>(HandleReducedMotionChanged);
     }
 
     private static void HandleAnimatedScrollChanged(StackPanel interactElem,
@@ -30,13 +31,38 @@ public static class StackPanelAssist
         {
             interactElem.AttachedToVisualTree += HandleAttachedToVisualTree;
         }
+        else
+        {
+            ElementComposition.GetElementVisual(interactElem).ClearScrollable();
+        }
+    }
+
+    private static void HandleReducedMotionChanged(StackPanel interactElem, AvaloniaPropertyChangedEventArgs args)
+    {
+        if (GetAnimatedScroll(interactElem))
+        {
+            ApplyScrollAnimation(interactElem);
+        }
     }
 
     private static void HandleAttachedToVisualTree(object? sender, VisualTreeAttachmentEventArgs e)
     {
         if (sender is StackPanel interactElem)
         {
-            ElementComposition.GetElementVisual(interactElem).MakeScrollable();
+            ApplyScrollAnimation(interactElem);
+        }
+    }
+
+    private static void ApplyScrollAnimation(StackPanel interactElem)
+    {
+        var visual = ElementComposition.GetElementVisual(interactElem);
+        if (MotionAssist.GetIsReducedMotion(interactElem))
+        {
+            visual.ClearScrollable();
+        }
+        else
+        {
+            visual.MakeScrollable();
         }
     }
 

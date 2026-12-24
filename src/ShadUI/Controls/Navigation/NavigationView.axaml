@@ -97,5 +97,12 @@
       <Setter Property="BorderBrush" Value="{x:Null}"/>
       <Setter Property="ClipToBounds" Value="False"/>
     </Style>
+    <Style Selector="^[(shadui|MotionAssist.IsReducedMotion)=True]">
+      <Setter Property="PageTransition">
+        <CrossFade
+          FadeInEasing="CubicEaseOut" FadeOutEasing="CubicEaseOut"
+          Duration="0:0:0.10"/>
+      </Setter>
+    </Style>
   </ControlTheme>
 </ResourceDictionary>

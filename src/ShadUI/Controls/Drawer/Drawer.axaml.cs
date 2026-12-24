@@ -631,6 +631,16 @@ public class Drawer : ContentControl
     {
         base.OnPropertyChanged(change);
 
+        if (change.Property == MotionAssist.IsReducedMotionProperty)
+        {
+            if (change.NewValue is true && _isAnimating)
+            {
+                SnapToTargetState();
+            }
+
+            return;
+        }
+
         switch (change.Property.Name)
         {
             case nameof(IsOpened):
@@ -888,6 +898,7 @@ public class Drawer : ContentControl
         ComputeTargets(out var targetSlide, out var targetDock, out var targetBackdrop, out var targetVisualSize);
 
         if (!animate ||
+            MotionAssist.GetIsReducedMotion(this) ||
             !_isAttachedToVisualTree ||
             !IsEffectivelyVisible ||
             _topLevel is not { IsVisible: true } ||
@@ -956,7 +967,8 @@ public class Drawer : ContentControl
             return;
         }
 
-        if (!_isAttachedToVisualTree ||
+        if (MotionAssist.GetIsReducedMotion(this) ||
+            !_isAttachedToVisualTree ||
             !IsEffectivelyVisible ||
             _topLevel is not { IsVisible: true } ||
             AnimationDuration <= TimeSpan.Zero)

@@ -31,7 +31,7 @@
           CornerRadius="{TemplateBinding CornerRadius}"/>
       </ControlTemplate>
     </Setter>
-    <Style Selector="^ /template/ Border">
+    <Style Selector="^[(shadui|MotionAssist.IsReducedMotion)=False] /template/ Border">
       <Style.Animations>
         <Animation
           IterationCount="Infinite" Duration="0:0:2">
@@ -46,6 +46,9 @@
           </KeyFrame>
         </Animation>
       </Style.Animations>
+    </Style>
+    <Style Selector="^[(shadui|MotionAssist.IsReducedMotion)=True] /template/ Border">
+      <Setter Property="Opacity" Value="1.0"/>
     </Style>
   </ControlTheme>
 </ResourceDictionary>

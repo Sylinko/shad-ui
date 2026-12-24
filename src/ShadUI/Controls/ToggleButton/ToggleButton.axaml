@@ -39,8 +39,6 @@
           TextElement.Foreground="{TemplateBinding Foreground}">
           <shadui:SmoothBorder.Transitions>
             <Transitions>
-              <TransformOperationsTransition
-                Property="RenderTransform" Duration="0:0:0.10"/>
               <BrushTransition
                 Property="Background" Duration="0:0:0.15"/>
               <BrushTransition
@@ -55,6 +53,12 @@
             IconSize="{TemplateBinding shadui:ButtonAssist.IconSize}"
             ShowProgress="{TemplateBinding shadui:ButtonAssist.ShowProgress}"
             Spacing="6">
+            <shadui:ButtonContentPresenter.Transitions>
+              <Transitions>
+                <TransformOperationsTransition
+                  Property="RenderTransform" Duration="0:0:0.10"/>
+              </Transitions>
+            </shadui:ButtonContentPresenter.Transitions>
             <shadui:ButtonContentPresenter.Child>
               <ContentPresenter
                 HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -149,8 +153,20 @@
         <Setter Property="Background" Value="{TemplateBinding shadui:ButtonAssist.HoverBackground}"/>
       </Style>
     </Style>
-    <Style Selector="^:pressed:not(.NoScale) /template/ shadui|ButtonContentPresenter#PART_Container">
+    <Style Selector="^[(shadui|MotionAssist.IsReducedMotion)=False]:pressed:not(.NoScale) /template/ shadui|ButtonContentPresenter#PART_Container">
       <Setter Property="RenderTransform" Value="scale(0.95, 0.95)"/>
+    </Style>
+    <Style Selector="^[(shadui|MotionAssist.IsReducedMotion)=True] /template/ shadui|SmoothBorder#BackgroundBorder">
+      <Setter Property="Transitions">
+        <Transitions>
+          <BrushTransition
+            Property="Background"
+            Duration="0:0:0.10"/>
+          <BrushTransition
+            Property="TextElement.Foreground"
+            Duration="0:0:0.10"/>
+        </Transitions>
+      </Setter>
     </Style>
     <Style Selector="^:checked">
       <Setter Property="Foreground" Value="{Binding (shadui:ButtonAssist.CheckedForeground), RelativeSource={RelativeSource Self}}"/>

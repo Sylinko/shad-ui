@@ -105,8 +105,11 @@
       <Setter Property="Background" Value="{TemplateBinding shadui:MenuItemAssist.HoverBackground}"/>
     </Style>
 
-    <Style Selector="^:pressed:not(.NoScale) /template/ ContentPresenter#HeaderPresenter">
+    <Style Selector="^[(shadui|MotionAssist.IsReducedMotion)=False]:pressed:not(.NoScale) /template/ ContentPresenter#HeaderPresenter">
       <Setter Property="RenderTransform" Value="scale(0.95, 0.95)"/>
+    </Style>
+    <Style Selector="^[(shadui|MotionAssist.IsReducedMotion)=True] /template/ ContentPresenter#HeaderPresenter">
+      <Setter Property="Transitions" Value="{x:Null}"/>
     </Style>
 
     <!--  Primary  -->
@@ -174,7 +177,7 @@
         </LayoutTransformControl>
       </ControlTemplate>
     </Setter>
-    <Style Selector="^[IsEnabled=True] /template/ LayoutTransformControl#LayoutTransform">
+    <Style Selector="^[IsEnabled=True][(shadui|MotionAssist.IsReducedMotion)=False] /template/ LayoutTransformControl#LayoutTransform">
       <Style.Animations>
         <Animation
           Easing="SineEaseInOut" FillMode="Forward"
@@ -193,7 +196,7 @@
         </Animation>
       </Style.Animations>
     </Style>
-    <Style Selector="^[IsEnabled=False] /template/ LayoutTransformControl#LayoutTransform">
+    <Style Selector="^[IsEnabled=False][(shadui|MotionAssist.IsReducedMotion)=False] /template/ LayoutTransformControl#LayoutTransform">
       <Style.Animations>
         <Animation
           Easing="SineEaseInOut" FillMode="Forward"
@@ -211,6 +214,14 @@
           </KeyFrame>
         </Animation>
       </Style.Animations>
+    </Style>
+    <Style Selector="^[IsEnabled=True][(shadui|MotionAssist.IsReducedMotion)=True] /template/ LayoutTransformControl#LayoutTransform">
+      <Setter Property="IsVisible" Value="True"/>
+      <Setter Property="Opacity" Value="1"/>
+    </Style>
+    <Style Selector="^[IsEnabled=False][(shadui|MotionAssist.IsReducedMotion)=True] /template/ LayoutTransformControl#LayoutTransform">
+      <Setter Property="IsVisible" Value="False"/>
+      <Setter Property="Opacity" Value="0"/>
     </Style>
     <Style Selector="^.Single">
       <Setter Property="ItemsPanel">

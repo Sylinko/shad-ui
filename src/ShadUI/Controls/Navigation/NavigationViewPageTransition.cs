@@ -84,6 +84,14 @@ public class NavigationViewPageTransition : IPageTransition
         FillMode = FillMode.None,
     };
 
+    private static readonly CrossFade ReducedMotionTransition = new()
+    {
+        Duration = MotionAssist.ReducedFadeDuration,
+        FadeInEasing = MotionAssist.ReducedFadeEasing,
+        FadeOutEasing = MotionAssist.ReducedFadeEasing,
+        FillMode = FillMode.None,
+    };
+
     private ActiveTransitionSession? _activeSession;
     private double? _interruptedDividerX;
 
@@ -97,6 +105,13 @@ public class NavigationViewPageTransition : IPageTransition
 
         if (cancellationToken.IsCancellationRequested)
         {
+            return;
+        }
+
+        if ((to ?? from) is { } target && MotionAssist.GetIsReducedMotion(target))
+        {
+            _interruptedDividerX = null;
+            await ((IPageTransition)ReducedMotionTransition).Start(from, to, forward, cancellationToken);
             return;
         }
 

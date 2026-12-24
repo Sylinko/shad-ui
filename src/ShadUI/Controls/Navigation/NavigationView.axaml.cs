@@ -455,7 +455,7 @@ public class NavigationView : TemplatedControl
             forward ? distance : 0d,
             forward ? 0d : distance);
 
-        if (_topLevel is { } topLevel)
+        if (_topLevel is { } topLevel && !MotionAssist.GetIsReducedMotion(this))
         {
             topLevel.RequestAnimationFrame(OnCompactAnimationTick);
             return;

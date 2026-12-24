@@ -63,6 +63,22 @@ public class BetterPageSlide : IPageTransition
         if (to != null)
         {
             to.IsVisible = true;
+            if (MotionAssist.GetIsReducedMotion(to))
+            {
+                var reducedFade = new Animation
+                {
+                    Easing = MotionAssist.ReducedFadeEasing,
+                    Children =
+                    {
+                        new KeyFrame { Setters = { new Setter { Property = Visual.OpacityProperty, Value = 0d } }, Cue = new Cue(0d) },
+                        new KeyFrame { Setters = { new Setter { Property = Visual.OpacityProperty, Value = 1d } }, Cue = new Cue(1d) }
+                    },
+                    Duration = MotionAssist.ReducedFadeDuration
+                };
+                await reducedFade.RunAsync(to, cancellationToken);
+                return;
+            }
+
             var translateAnimation = new Animation
             {
                 Easing = SlideEasing,

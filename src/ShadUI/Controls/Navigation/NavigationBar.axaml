@@ -39,8 +39,11 @@
         </shadui:SmoothBorder>
       </ControlTemplate>
     </Setter>
-    <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Style Selector="^:pressed[(shadui|MotionAssist.IsReducedMotion)=False] /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="RenderTransform" Value="scale(0.95, 0.95)"/>
+    </Style>
+    <Style Selector="^[(shadui|MotionAssist.IsReducedMotion)=True] /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Transitions" Value="{x:Null}"/>
     </Style>
     <Style Selector="^:pointerover /template/ shadui|SmoothBorder#BackgroundBorder">
       <Setter Property="Background" Value="{DynamicResource GhostHoverColor50}"/>
@@ -169,6 +172,28 @@
       </Style>
       <Style Selector="^ /template/ ContentPresenter#PART_FooterPresenter">
         <Setter Property="DockPanel.Dock" Value="Right"/>
+      </Style>
+    </Style>
+
+    <Style Selector="^[(shadui|MotionAssist.IsReducedMotion)=True]">
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition
+            Easing="CubicEaseOut" Property="Opacity"
+            Duration="0:0:0.10"/>
+        </Transitions>
+      </Setter>
+      <Style Selector="^ /template/ shadui|ExpandableDecorator#PART_ExpandableDecorator">
+        <Setter Property="Transitions" Value="{x:Null}"/>
+      </Style>
+      <Style Selector="^ /template/ shadui|SmoothBorder#PART_ItemsBorder">
+        <Setter Property="Transitions">
+          <Transitions>
+            <BrushTransition
+              Property="Background"
+              Duration="0:0:0.10"/>
+          </Transitions>
+        </Setter>
       </Style>
     </Style>
   </ControlTheme>

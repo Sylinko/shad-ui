@@ -69,7 +69,28 @@ public class DelayFromIndexBehavior : Behavior<Control>
 
     protected override void OnAttachedToVisualTree()
     {
+        if (AssociatedObject is not null)
+        {
+            AssociatedObject.PropertyChanged += HandleAssociatedPropertyChanged;
+        }
+
         ApplyDelay();
+    }
+
+    protected override void OnDetachedFromVisualTree()
+    {
+        if (AssociatedObject is not null)
+        {
+            AssociatedObject.PropertyChanged -= HandleAssociatedPropertyChanged;
+        }
+    }
+
+    private void HandleAssociatedPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+    {
+        if (e.Property == MotionAssist.IsReducedMotionProperty)
+        {
+            ApplyDelay();
+        }
     }
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
@@ -87,8 +108,13 @@ public class DelayFromIndexBehavior : Behavior<Control>
 
     private void ApplyDelay()
     {
+        var isReducedMotion = AssociatedObject is not null
+            ? MotionAssist.GetIsReducedMotion(AssociatedObject)
+            : MotionAssist.IsReducedMotion;
         var index = Math.Max(Index, 0);
-        var delay = TimeSpan.FromMilliseconds(Base.TotalMilliseconds + index * Multiplier.TotalMilliseconds);
+        var delay = isReducedMotion
+            ? TimeSpan.Zero
+            : TimeSpan.FromMilliseconds(Base.TotalMilliseconds + index * Multiplier.TotalMilliseconds);
 
         switch (Target)
         {

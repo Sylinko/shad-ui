@@ -69,7 +69,30 @@
               <Style Selector="^ StackPanel#Content">
                 <Setter Property="Opacity" Value="0"/>
                 <Setter Property="IsHitTestVisible" Value="False"/>
-                <Setter Property="RenderTransform" Value="scale(0.70)"/>
+              </Style>
+            </Style>
+            <Style Selector="shadui|BusyArea[IsBusy=False][(shadui|MotionAssist.IsReducedMotion)=False] StackPanel#Content">
+              <Setter Property="RenderTransform" Value="scale(0.70)"/>
+            </Style>
+            <Style Selector="shadui|BusyArea[(shadui|MotionAssist.IsReducedMotion)=True]">
+              <Style Selector="^ Border#AreaBackground">
+                <Setter Property="Transitions">
+                  <Transitions>
+                    <DoubleTransition
+                      Easing="CubicEaseOut" Property="Opacity"
+                      Duration="0:0:0.10"/>
+                  </Transitions>
+                </Setter>
+              </Style>
+              <Style Selector="^ StackPanel#Content">
+                <Setter Property="RenderTransform" Value="scale(1)"/>
+                <Setter Property="Transitions">
+                  <Transitions>
+                    <DoubleTransition
+                      Easing="CubicEaseOut" Property="Opacity"
+                      Duration="0:0:0.10"/>
+                  </Transitions>
+                </Setter>
               </Style>
             </Style>
           </Panel.Styles>

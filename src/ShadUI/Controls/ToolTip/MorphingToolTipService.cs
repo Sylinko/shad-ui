@@ -586,6 +586,14 @@ internal sealed class MorphingToolTipService : IDisposable
 
         SnapGeometry(placement.VisualTopLeft, cardSize);
 
+        if (MotionAssist.GetIsReducedMotion(root))
+        {
+            StopAllAnimations();
+            _shadowHost.Opacity = 1.0;
+            _state = MorphingToolTipState.Open;
+            return;
+        }
+
         StartFadeToOpen(isColdOpen: true);
         _isAnimatingCrossFade = false;
         _state = MorphingToolTipState.Opening;
@@ -623,6 +631,17 @@ internal sealed class MorphingToolTipService : IDisposable
         _activeAnchorRect = anchorRect;
         var placement = ComputePlacement(root, target, anchorRect, pointerPos, targetCardSize);
         _currentEdge = placement.Edge;
+
+        if (MotionAssist.GetIsReducedMotion(root))
+        {
+            _outgoingScope.IsVisible = false;
+            ClearPresenter(_outgoingPresenter, _outgoingScope);
+            StopAllAnimations();
+            SnapGeometry(placement.VisualTopLeft, targetCardSize);
+            _shadowHost.Opacity = 1.0;
+            _state = MorphingToolTipState.Open;
+            return;
+        }
 
         var now = _stopwatch.Elapsed;
         var oldCenter = new Rect(oldVisualTopLeft, oldCardSize).Center;
@@ -704,6 +723,12 @@ internal sealed class MorphingToolTipService : IDisposable
     private void BeginClosing()
     {
         CancelDeadline();
+        if (_currentAnchorRoot is { } root && MotionAssist.GetIsReducedMotion(root))
+        {
+            DismissImmediately();
+            return;
+        }
+
         _shadowHost.RenderTransformOrigin = GetTransformOrigin(_currentEdge);
         var now = _stopwatch.Elapsed;
         _fadeAnimStart = now;
@@ -1164,7 +1189,7 @@ internal sealed class MorphingToolTipService : IDisposable
 
         var currentCenter = new Rect(_currentVisualTopLeft, _currentCardSize).Center;
         var targetCenter = new Rect(placement.VisualTopLeft, cardSize).Center;
-        if (MorphingToolTipGeometry.ShouldGlide(currentCenter, targetCenter))
+        if (!MotionAssist.GetIsReducedMotion(root) && MorphingToolTipGeometry.ShouldGlide(currentCenter, targetCenter))
         {
             StartGeometryAnimation(
                 placement.VisualTopLeft,

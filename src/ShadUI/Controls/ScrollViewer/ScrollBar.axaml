@@ -53,6 +53,15 @@
       </ControlTemplate>
     </Setter>
   </Style>
+  <Style Selector="ScrollBar:vertical[(shadui|MotionAssist.IsReducedMotion)=True] Border#ThumbBarVertical">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition
+          Property="Background"
+          Duration="0:0:0.10"/>
+      </Transitions>
+    </Setter>
+  </Style>
   <Style Selector="ScrollBar.Stack:vertical">
     <Setter Property="HorizontalAlignment" Value="Stretch"/>
     <Setter Property="Width" Value="NaN"/>
@@ -169,6 +178,15 @@
           </Grid>
         </Border>
       </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="ScrollBar:horizontal[(shadui|MotionAssist.IsReducedMotion)=True] Border#ThumbBarHorizontal">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition
+          Property="Background"
+          Duration="0:0:0.10"/>
+      </Transitions>
     </Setter>
   </Style>
 

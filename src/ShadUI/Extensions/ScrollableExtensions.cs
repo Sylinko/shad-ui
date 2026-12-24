@@ -30,4 +30,12 @@ internal static class ScrollableExtensions
         implicitAnimationCollection["Offset"] = animationGroup;
         compositionVisual.ImplicitAnimations = implicitAnimationCollection;
     }
+
+    /// <summary>
+    /// Removes the implicit offset scroll animation from the visual.
+    /// </summary>
+    public static void ClearScrollable(this CompositionVisual? compositionVisual)
+    {
+        compositionVisual?.ImplicitAnimations?.Remove("Offset");
+    }
 }

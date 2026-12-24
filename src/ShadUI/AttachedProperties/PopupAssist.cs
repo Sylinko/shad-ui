@@ -205,6 +205,31 @@ public static class PopupAssist
         private void StartOpenAnimation(Control child, CompositionVisual visual, int generation)
         {
             StopTimer();
+            var isReducedMotion = MotionAssist.GetIsReducedMotion(_popup) || MotionAssist.GetIsReducedMotion(child);
+            var compositor = visual.Compositor;
+
+            visual.StopAnimation("Opacity");
+            visual.StopAnimation("Translation");
+            visual.StopAnimation("Scale");
+
+            // Base values stay at their settled target so SynchronizeCompositionProperties equality checks
+            // never cancel running Composition animations mid-flight.
+            visual.Opacity = 1f;
+            visual.Translation = Vector3.Zero;
+            visual.Scale = Vector3.One;
+
+            var opacityAnimation = compositor.CreateScalarKeyFrameAnimation();
+            opacityAnimation.Target = "Opacity";
+            opacityAnimation.Duration = isReducedMotion ? MotionAssist.ReducedFadeDuration : OpacityDuration;
+            opacityAnimation.InsertKeyFrame(0f, 0f);
+            opacityAnimation.InsertKeyFrame(1f, 1f, isReducedMotion ? MotionAssist.ReducedFadeEasing : EaseOut);
+            visual.StartAnimation("Opacity", opacityAnimation);
+
+            if (isReducedMotion)
+            {
+                return;
+            }
+
             if (!_appliedCacheMode && child.CacheMode is null)
             {
                 child.CacheMode = new BitmapCache();
@@ -240,23 +265,6 @@ public static class PopupAssist
                     new Vector3(0.985f, 0.96f, 1f))
             };
 
-            var compositor = visual.Compositor;
-
-            visual.StopAnimation("Opacity");
-            visual.StopAnimation("Translation");
-            visual.StopAnimation("Scale");
-
-            // Base values stay at their settled target so SynchronizeCompositionProperties equality checks
-            // never cancel running Composition animations mid-flight.
-            visual.Opacity = 1f;
-            var opacityAnimation = compositor.CreateScalarKeyFrameAnimation();
-            opacityAnimation.Target = "Opacity";
-            opacityAnimation.Duration = OpacityDuration;
-            opacityAnimation.InsertKeyFrame(0f, 0f);
-            opacityAnimation.InsertKeyFrame(1f, 1f, EaseOut);
-            visual.StartAnimation("Opacity", opacityAnimation);
-
-            visual.Translation = Vector3.Zero;
             var translationAnimation = compositor.CreateVector3KeyFrameAnimation();
             translationAnimation.Target = "Translation";
             translationAnimation.Duration = MotionDuration;
@@ -265,7 +273,6 @@ public static class PopupAssist
             visual.StartAnimation("Translation", translationAnimation);
 
             visual.CenterPoint = centerPoint;
-            visual.Scale = Vector3.One;
             var scaleAnimation = compositor.CreateVector3KeyFrameAnimation();
             scaleAnimation.Target = "Scale";
             scaleAnimation.Duration = MotionDuration;

@@ -20,6 +20,7 @@ public static class ItemsPresenterAssist
     static ItemsPresenterAssist()
     {
         AnimatedScrollProperty.Changed.AddClassHandler<ItemsPresenter>(HandleAnimatedScrollChanged);
+        MotionAssist.IsReducedMotionProperty.Changed.AddClassHandler<ItemsPresenter>(HandleReducedMotionChanged);
     }
 
     private static void HandleAnimatedScrollChanged(ItemsPresenter interactElem,
@@ -30,13 +31,38 @@ public static class ItemsPresenterAssist
         {
             interactElem.AttachedToVisualTree += HandleAttachedToVisualTree;
         }
+        else
+        {
+            ElementComposition.GetElementVisual(interactElem).ClearScrollable();
+        }
+    }
+
+    private static void HandleReducedMotionChanged(ItemsPresenter interactElem, AvaloniaPropertyChangedEventArgs args)
+    {
+        if (GetAnimatedScroll(interactElem))
+        {
+            ApplyScrollAnimation(interactElem);
+        }
     }
 
     private static void HandleAttachedToVisualTree(object? sender, VisualTreeAttachmentEventArgs e)
     {
         if (sender is ItemsPresenter interactElem)
         {
-            ElementComposition.GetElementVisual(interactElem).MakeScrollable();
+            ApplyScrollAnimation(interactElem);
+        }
+    }
+
+    private static void ApplyScrollAnimation(ItemsPresenter interactElem)
+    {
+        var visual = ElementComposition.GetElementVisual(interactElem);
+        if (MotionAssist.GetIsReducedMotion(interactElem))
+        {
+            visual.ClearScrollable();
+        }
+        else
+        {
+            visual.MakeScrollable();
         }
     }
 

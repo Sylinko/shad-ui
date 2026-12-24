@@ -128,6 +128,12 @@ public class CompositionAnimationAction : AvaloniaObject, IAction
         var visual = ElementComposition.GetElementVisual(control);
         if (visual == null) return false;
 
+        if (MotionAssist.GetIsReducedMotion(control))
+        {
+            ApplyEndValue(visual);
+            return true;
+        }
+
         var compositor = visual.Compositor;
         var targetName = Target.ToString();
         var animation = CompositionUtils.CreateKeyFrameAnimation(compositor, Target);
@@ -175,6 +181,42 @@ public class CompositionAnimationAction : AvaloniaObject, IAction
 
         visual.StartAnimation(targetName, animation);
         return true;
+    }
+
+    private void ApplyEndValue(CompositionVisual visual)
+    {
+        if (EndValue is null) return;
+
+        switch (Target)
+        {
+            case CompositionAnimationTarget.Visible when TryParseBoolean(EndValue, out var visible):
+                visual.Visible = visible;
+                break;
+            case CompositionAnimationTarget.ClipToBounds when TryParseBoolean(EndValue, out var clip):
+                visual.ClipToBounds = clip;
+                break;
+            case CompositionAnimationTarget.Opacity when TryParseFloat(EndValue, out var opacity):
+                visual.Opacity = opacity;
+                break;
+            case CompositionAnimationTarget.RotationAngle when TryParseFloat(EndValue, out var angle):
+                visual.RotationAngle = angle;
+                break;
+            case CompositionAnimationTarget.Size when TryParseVector2(EndValue, out var size):
+                visual.Size = size;
+                break;
+            case CompositionAnimationTarget.AnchorPoint when TryParseVector2(EndValue, out var anchor):
+                visual.AnchorPoint = anchor;
+                break;
+            case CompositionAnimationTarget.Offset when TryParseVector3(EndValue, out var offset):
+                visual.Offset = offset;
+                break;
+            case CompositionAnimationTarget.CenterPoint when TryParseVector3(EndValue, out var center):
+                visual.CenterPoint = center;
+                break;
+            case CompositionAnimationTarget.Scale when TryParseVector3(EndValue, out var scale):
+                visual.Scale = scale;
+                break;
+        }
     }
 
     private void ConfigureBooleanAnimation(BooleanKeyFrameAnimation? animation)

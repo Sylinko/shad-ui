@@ -111,5 +111,34 @@
     <Style Selector="^:pointerover:not(:disabled)">
       <Setter Property="Cursor" Value="Hand"/>
     </Style>
+    <Style Selector="^[(shadui|MotionAssist.IsReducedMotion)=True]">
+      <Style Selector="^ /template/ Border#PART_Track">
+        <Setter Property="Transitions">
+          <Transitions>
+            <BrushTransition
+              Property="Background"
+              Duration="0:0:0.10"/>
+          </Transitions>
+        </Setter>
+      </Style>
+      <Style Selector="^ /template/ shadui|SwitchThumbPresenter#PART_ThumbPresenter">
+        <Setter Property="Transitions" Value="{x:Null}"/>
+      </Style>
+      <Style Selector="^ /template/ Border#PART_Thumb">
+        <Setter Property="Transitions">
+          <Transitions>
+            <DoubleTransition
+              Easing="CubicEaseOut" Property="Opacity"
+              Duration="0:0:0.10"/>
+            <BrushTransition
+              Property="Background"
+              Duration="0:0:0.10"/>
+          </Transitions>
+        </Setter>
+      </Style>
+      <Style Selector="^:pressed /template/ Border#PART_Thumb">
+        <Setter Property="Width" Value="16"/>
+      </Style>
+    </Style>
   </ControlTheme>
 </ResourceDictionary>

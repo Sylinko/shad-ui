@@ -49,8 +49,17 @@
     <Style Selector="^:selected:pointerover /template/ shadui|SmoothBorder#BackgroundBorder">
       <Setter Property="Background" Value="{DynamicResource PrimaryColor50}"/>
     </Style>
-    <Style Selector="^:pressed /template/ shadui|SmoothBorder#BackgroundBorder">
+    <Style Selector="^:pressed[(shadui|MotionAssist.IsReducedMotion)=False] /template/ shadui|SmoothBorder#BackgroundBorder">
       <Setter Property="RenderTransform" Value="scale(0.99, 0.99)"/>
+    </Style>
+    <Style Selector="^[(shadui|MotionAssist.IsReducedMotion)=True] /template/ shadui|SmoothBorder#BackgroundBorder">
+      <Setter Property="Transitions">
+        <Transitions>
+          <BrushTransition
+            Property="Background"
+            Duration="0:0:0.10"/>
+        </Transitions>
+      </Setter>
     </Style>
   </ControlTheme>
 

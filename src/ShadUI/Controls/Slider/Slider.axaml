@@ -126,11 +126,20 @@
       <Setter Property="Opacity" Value="0.3"/>
       <Setter Property="Margin" Value="-4"/>
     </Style>
-    <Style Selector="^:pressed">
+    <Style Selector="^:pressed[(shadui|MotionAssist.IsReducedMotion)=False]">
       <Setter Property="RenderTransform">
         <Setter.Value>
           <ScaleTransform ScaleX="0.95" ScaleY="0.95"/>
         </Setter.Value>
+      </Setter>
+    </Style>
+    <Style Selector="^[(shadui|MotionAssist.IsReducedMotion)=True] /template/ shadui|SmoothBorder#Halo">
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition
+            Easing="CubicEaseOut" Property="Opacity"
+            Duration="0:0:0.10"/>
+        </Transitions>
       </Setter>
     </Style>
     <Style Selector="^:pointerover">

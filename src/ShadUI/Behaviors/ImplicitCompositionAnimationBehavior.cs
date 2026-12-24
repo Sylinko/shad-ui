@@ -32,6 +32,7 @@ public class ImplicitCompositionAnimationBehavior : Behavior<Control>
         if (AssociatedObject != null)
         {
             AssociatedObject.AttachedToVisualTree += OnAttachedToVisualTree;
+            AssociatedObject.PropertyChanged += OnAssociatedPropertyChanged;
             UpdateAnimations();
         }
     }
@@ -42,12 +43,21 @@ public class ImplicitCompositionAnimationBehavior : Behavior<Control>
         if (AssociatedObject != null)
         {
             AssociatedObject.AttachedToVisualTree -= OnAttachedToVisualTree;
+            AssociatedObject.PropertyChanged -= OnAssociatedPropertyChanged;
         }
     }
 
     private void OnAttachedToVisualTree(object? sender, VisualTreeAttachmentEventArgs e)
     {
         UpdateAnimations();
+    }
+
+    private void OnAssociatedPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+    {
+        if (e.Property == MotionAssist.IsReducedMotionProperty)
+        {
+            UpdateAnimations();
+        }
     }
 
     private void UpdateAnimations()
@@ -57,6 +67,20 @@ public class ImplicitCompositionAnimationBehavior : Behavior<Control>
         // Get the CompositionVisual for the control
         var visual = ElementComposition.GetElementVisual(AssociatedObject);
         if (visual == null) return;
+
+        if (MotionAssist.GetIsReducedMotion(AssociatedObject))
+        {
+            if (visual.ImplicitAnimations is not { } existingAnimations) return;
+            foreach (var animationDefinition in Animations)
+            {
+                if (animationDefinition.Target != CompositionAnimationTarget.None)
+                {
+                    existingAnimations.Remove(animationDefinition.Target.ToString());
+                }
+            }
+
+            return;
+        }
 
         var compositor = visual.Compositor;
 

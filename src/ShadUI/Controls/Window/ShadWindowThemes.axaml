@@ -87,6 +87,12 @@
     <Style Selector="^ /template/ Panel#PART_DialogBackgroundRoot.DialogBackgroundCovered">
       <Setter Property="Effect" Value="blur(7)"/>
     </Style>
+    <Style Selector="^[(shadui|MotionAssist.IsReducedMotion)=True] /template/ Panel#PART_DialogBackgroundRoot">
+      <Setter Property="Transitions" Value="{x:Null}"/>
+    </Style>
+    <Style Selector="^[(shadui|MotionAssist.IsReducedMotion)=True] /template/ Panel#PART_DialogBackgroundRoot.DialogBackgroundCovered">
+      <Setter Property="Effect" Value="{x:Null}"/>
+    </Style>
     <Style Selector="^[IsTitleBarOverlay=True] /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="Margin" Value="0"/>
     </Style>

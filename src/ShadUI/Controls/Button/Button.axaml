@@ -110,11 +110,28 @@
     <Style Selector="^:pointerover /template/ shadui|SmoothBorder#BackgroundBorder">
       <Setter Property="Background" Value="{TemplateBinding shadui:ButtonAssist.HoverBackground}"/>
     </Style>
-    <Style Selector="^:pressed:not(.NoScale) /template/ shadui|ButtonContentPresenter#PART_Container">
+    <Style Selector="^[(shadui|MotionAssist.IsReducedMotion)=False]:pressed:not(.NoScale) /template/ shadui|ButtonContentPresenter#PART_Container">
       <Setter Property="RenderTransform" Value="scale(0.95, 0.95)"/>
     </Style>
     <Style Selector="^:pressed.NoScale /template/ shadui|SmoothBorder#BackgroundBorder">
       <Setter Property="Background" Value="{TemplateBinding shadui:ButtonAssist.PressedBackground}"/>
+    </Style>
+    <Style Selector="^[(shadui|MotionAssist.IsReducedMotion)=True]:pressed /template/ shadui|SmoothBorder#BackgroundBorder">
+      <Setter Property="Background" Value="{TemplateBinding shadui:ButtonAssist.PressedBackground}"/>
+    </Style>
+    <Style Selector="^[(shadui|MotionAssist.IsReducedMotion)=True]">
+      <Style Selector="^ /template/ shadui|SmoothBorder#BackgroundBorder">
+        <Setter Property="Transitions">
+          <Transitions>
+            <BrushTransition
+              Property="Background"
+              Duration="0:0:0.10"/>
+            <BrushTransition
+              Property="TextElement.Foreground"
+              Duration="0:0:0.10"/>
+          </Transitions>
+        </Setter>
+      </Style>
     </Style>
 
     <!--  Outline  -->

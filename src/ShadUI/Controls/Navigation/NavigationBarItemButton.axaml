@@ -118,8 +118,17 @@
         <Setter Property="Background" Value="Transparent"/>
       </Style>
     </Style>
-    <Style Selector="^:pressed /template/ StackPanel#PART_StackPanelContainer">
+    <Style Selector="^:pressed[(shadui|MotionAssist.IsReducedMotion)=False] /template/ StackPanel#PART_StackPanelContainer">
       <Setter Property="RenderTransform" Value="scale(0.95, 0.95)"/>
+    </Style>
+    <Style Selector="^[(shadui|MotionAssist.IsReducedMotion)=True]">
+      <Style Selector="^ /template/ StackPanel#PART_StackPanelContainer">
+        <Setter Property="Transitions" Value="{x:Null}"/>
+      </Style>
+      <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Transitions" Value="{x:Null}"/>
+        <Setter Property="RenderTransform" Value="translate(0, 0)"/>
+      </Style>
     </Style>
   </ControlTheme>
 </ResourceDictionary>

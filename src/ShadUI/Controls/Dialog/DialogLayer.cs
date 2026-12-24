@@ -80,7 +80,8 @@ public sealed class DialogLayer : ContentControl
         Classes.Set("last", isLast);
         Classes.Add("closing");
         Classes.Remove("open");
-        _exitTimer = DispatcherTimer.RunOnce(release, TimeSpan.FromMilliseconds(160));
+        var delay = MotionAssist.GetIsReducedMotion(this) ? MotionAssist.ReducedFadeDuration : TimeSpan.FromMilliseconds(160);
+        _exitTimer = DispatcherTimer.RunOnce(release, delay);
     }
 
     internal void Release()
